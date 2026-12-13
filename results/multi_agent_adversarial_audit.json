@@ -1,90 +1,82 @@
 {
-  "generated_utc": "2026-12-13T21:16:00Z",
+  "generated_utc": "2026-12-13T21:54:00Z",
+  "toolkit_version": "0.2.0",
   "panel_summary": {
     "auditors_total": 3,
     "auditors_passed": 3,
     "overall_verdict": "PASS",
     "remaining_critical_findings": 0,
     "remaining_moderate_findings": 0,
-    "remediation_rounds_completed": 3
+    "disciplines_verified": 17,
+    "lean_files_verified": 19,
+    "lean_headline_theorems_verified": 78,
+    "executable_engines_verified": 17,
+    "cuda_gpu_sweeps_verified": 3
   },
   "auditors": [
     {
       "auditor": "Auditor_1_Lean4_Formal_Soundness",
-      "round_1_verdict": "FAIL",
-      "round_1_counts": {"critical": 4, "moderate": 6, "minor": 5},
-      "final_round": 2,
+      "v0_1_0_rounds": {"round_1": "FAIL (4 Crit, 6 Mod)", "round_2": "PASS (35 thms)"},
+      "v0_2_0_rounds": {"round_1": "FAIL (0 Crit, 2 Mod)", "round_2": "PASS (78 thms)"},
       "final_verdict": "PASS",
-      "headline_theorems_checked": 35,
+      "lean_files_checked": 19,
+      "headline_theorems_checked": 78,
       "lake_build_rc": 0,
-      "leanchecker_fresh_rc": 0,
+      "leanchecker_fresh_m08_rc": 0,
+      "leanchecker_fresh_m19_rc": 0,
       "external_imports": 0,
       "sorry_count": 0,
       "native_decide_count": 0,
       "custom_axiom_count": 0,
-      "key_remediations_verified": [
-        "M01: Replaced circular TensorRankModel with constructive BilinearScheme, bilinear_rank_retraction, bilinear_rank_kronecker, and honest strassen_pow_lt_naive.",
-        "M02: Upgraded K_4 coboundary expansion to sharp constant h_1=2 (2*dist = weight(d1 w) identically); replaced trivial false!=true with 6-vertex 2-regular graph 2-lift 1-WL non-isomorphism (C_3 u C_3 vs C_6).",
-        "M03: Formalized explicit pointSensitivity3 (1 vs 3) alongside Walsh-Hadamard orthogonality, inversion, Parseval, and degree-1 energy bound <= 64.",
-        "M04: Added explicit primal feasibility hypotheses to primal_dual_zero_gap_optimal alongside arbitrary-dim adjoint, LP weak duality, and Farkas refutation.",
-        "M05: Formalized NatPseudoMetric + 1-Lipschitz trajectory drift + concrete Z^4 SO(4) rot90_xy_isometric; formalized complex Vec2C operator norm ||J_2||=1 and complex numerical radius w(J_2)=1/2 (sharp Crouzeix ratio 2) alongside Hall-Wagner 2x2 identity.",
-        "M06: Generalized frustrated/unfrustrated triangle energy separation to all 8 +-1 sign patterns; upgraded Bell non-separability to ComplexZ^2 with arbitrary nonzero scale s (Q(i)^2 x Q(i)^2); replaced boolean tautology with arbitrary-dimension Pythagorean L_2 truncation conservation.",
-        "M07: Formalized general CNF AST unit-propagation equisatisfiability (iff); replaced x+(-x)=0 with prime-weighted cleared-denominator Ostrowski/adelic product formula and valuation additivity."
+      "v0_2_0_remediations_verified": [
+        "M11: Replaced 5-tuple Platonic check (and fixed pi/3 vs pi/30 typo) with universal Descartes / Discrete Gauss-Bonnet theorem over arbitrary closed polyhedra (descartes_discrete_gauss_bonnet_universal) + full Platonic incidence & pi/30 angle verification.",
+        "M17: Replaced hardcoded surface triples (and corrected false (9,27,18) torus minimality) with concrete explicit simplicial triangle lists for S^2 (4,6,4), Mobius-Csaszar minimal K_7 torus T^2 (7,21,14), and hemi-icosahedron RP^2 (6,15,10) verifying every edge lies in exactly 2 triangles directly in Lean kernel (simplicial_triangulations_euler_distinct); externally confirmed single-cycle vertex links & orientability.",
+        "M10/M18/M19: Aligned Plucker scaling header, abstract chain complex (d0, d1, phi) notation, and exact 16-domain + M18 = 17 core modules (19 Lean files, 78 theorems) accounting."
       ],
       "critical_findings": [],
-      "moderate_findings": [],
-      "minor_notes_count": 5
+      "moderate_findings": []
     },
     {
       "auditor": "Auditor_2_MathPy_Epistemic_Fidelity",
-      "round_1_verdict": "FAIL",
-      "round_1_counts": {"critical": 2, "moderate": 4, "minor": 4},
-      "round_2_verdict": "FAIL",
-      "round_2_counts": {"critical": 0, "moderate": 2, "minor": 3},
-      "final_round": 3,
+      "v0_1_0_rounds": {"round_1": "FAIL (2 Crit, 4 Mod)", "round_2": "FAIL (0 Crit, 2 Mod)", "round_3": "PASS"},
+      "v0_2_0_rounds": {"round_1": "PASS (0 Crit, 0 Mod)"},
       "final_verdict": "PASS",
+      "disciplines_verified": 17,
       "families_audited": 379,
       "active_papers_reconciled": 748,
       "withdrawn_papers_logged": 3,
       "comparator_challenges_on_disk": {"total": 456, "missing": 0},
       "lean_files_audited": 211642,
       "preprint_py_entrypoints_audited": 91,
-      "key_remediations_verified": [
-        "Eliminated all 4 hallucinated missing-on-disk claims (Families 168, 244, 249, 254; verified 0/456 missing Comparator solutions on disk).",
-        "Recorded all 3 withdrawn Family 032 manuscripts from history.md (Oct 6-7, 2026; sign error I_new = -2m != 0 invalidating Eliashberg-Murphy cancellation).",
-        "Reconciled exact 748 active paper counts across all 379 families (fixing Family 107 -> 3 papers / Oct 2 2026 date and Family 337 -> 2 papers with exact titles and lean/docs/337.md formalization direction).",
-        "Reconciled all 17 discipline syntheses programmatically against families[] and CONTENTS.md (110 COMPARATOR_AND_LEAN_DOC, 142 PARTIAL_WITH_GAPS, 127 UNFORMALIZED).",
-        "Fixed preprint verifier root-cause precedence (#83, #84 -> WINDOWS_CRLF_MANIFEST_HASH_MISMATCH=22, REQUIRES_CLI_ARGS=10, sum=55 == 49+6), scrubbed user-home paths, and verified 100% JSON round-trip SHA-256 hashes."
-      ],
+      "engines_live_reproduced": 17,
+      "gpu_sweeps_live_reproduced": 3,
+      "json_roundtrip_sha256_verified": true,
+      "user_home_leaks_found": 0,
       "critical_findings": [],
-      "moderate_findings": [],
-      "minor_notes_count": 1
+      "moderate_findings": []
     },
     {
       "auditor": "Auditor_3_Toolkit_Numerical_Security",
-      "round_1_verdict": "FAIL",
-      "round_1_counts": {"critical": 0, "moderate": 5, "minor": 4},
-      "final_round": 2,
+      "v0_1_0_rounds": {"round_1": "FAIL (0 Crit, 5 Mod)", "round_2": "PASS"},
+      "v0_2_0_rounds": {"round_1": "FAIL (0 Crit, 1 Mod)", "round_2": "PASS (0 Crit, 0 Mod, 0 Minor)"},
       "final_verdict": "PASS",
       "unittest_rc": 0,
-      "unit_tests_passed": 14,
+      "unit_tests_passed": 18,
+      "engines_verified": 17,
       "receipt_deterministic": true,
       "json_roundtrip_sha256_verified": true,
       "adversarial_probes_passed": true,
       "secrets_found": 0,
       "user_home_leaks_found": 0,
-      "key_remediations_verified": [
-        "M01: Fixed strassen_matmul mixed-dtype promotion (np.result_type) and rectangular/non-power-of-2 fallback.",
-        "M02: Fixed K_3 coboundary pass threshold (min_nonzero_curv >= n_vertices - 2) and prime p = 1 (mod 4) validation.",
-        "M04: Implemented scale-invariant normalized Farkas LP (0/300 failures on random Gaussian LPs + tiny-scale 1e-10 infeasible certified), removed 8-decimal certificate rounding, and added presolve=False fallback.",
-        "M05: Enforced det(Q) = +1 (genuine SO(4) rotations) on both CPU and CUDA 4096-batch sweeps.",
-        "M06: Added 2D square/symmetric/zero-diagonal validation on exact_ising_ground_state.",
-        "M07: Fixed overflow-free log & arbitrary-precision integer adelic product formula (tested up to 2**10000 / 3**6309), literal range validation, and stringified JSON keys for round-trip SHA-256 invariance.",
-        "Packaging: Added README.md and MIT LICENSE; moved matplotlib to optional paper dependencies."
+      "v0_2_0_remediations_verified": [
+        "M10: Fixed audit_quadratic_discriminant_exact(a=0, b!=0, c) degenerate linear classification to LINEAR_SINGLE_RATIONAL_ROOT (plus DEGENERATE_IDENTITY / DEGENERATE_NO_ROOT) with full regression tests.",
+        "M09/M15: Added empty 0x0 matrix ValueError validation on verify_lie_jacobi and verify_orthogonal_projection_split.",
+        "M13: Fixed S_3 standard 2D irrep exact homomorphism (defect 2.52e-16 -> quadratic Ulam convergence in 2 iterations to machine zero), allowed already-exact representations to pass ulam_rectify_s3_rep, and aligned Kazhdan group-convolution docstring.",
+        "M17/M18/Experiments: Updated Mobius-Csaszar T^2 minimal Euler check, added require_strict_mixing flag, and aligned all comments/docstrings cleanly."
       ],
       "critical_findings": [],
       "moderate_findings": [],
-      "minor_notes_count": 4
+      "minor_findings": []
     }
   ]
 }

@@ -1,10 +1,14 @@
 {
-  "generated_utc": "2026-12-13T21:13:38Z",
-  "core_7_modules": {
-    "generated_utc": "2026-12-13T21:13:35Z",
+  "toolkit_version": "0.2.0",
+  "generated_utc": "2026-12-13T21:48:17Z",
+  "core_17_engines": {
+    "toolkit_version": "0.2.0",
+    "generated_utc": "2026-12-13T21:48:13Z",
+    "total_engines": 17,
+    "all_17_engines_passed": true,
     "all_7_modules_passed": true,
-    "elapsed_s": 0.479,
-    "receipt_sha256": "6248e4fa7acc3900876fa84458db0a97b3a21d71620acbdd4c2e6965ab08a010",
+    "elapsed_s": 0.808,
+    "receipt_sha256": "2dfa505c8348a4727388b445db1cd3204cbfea96c500f70422255f7a3c6453d7",
     "modules": {
       "M01_tensor_bilinear_rank": {
         "karatsuba_complex_muls": 3,
@@ -227,6 +231,322 @@
           "guidance": "Sub-quadratic memory regime (Family 140): expect higher sample complexity unless exploiting low-rank / structured H-LoRA/O-LoRA + wake-sleep replay."
         },
         "passed": true
+      },
+      "M09_algebra_homological_rings": {
+        "max_jacobi_2x2_100_trials": 3.076740298213702e-15,
+        "max_jacobi_8x8_20_trials": 4.451814363771319e-14,
+        "max_cayley_hamilton_2x2": 1.2262814116578437e-15,
+        "max_det_multiplicativity_err": 2.248201624865942e-15,
+        "rank_deficient_kernel": {
+          "shape": [
+            3,
+            4
+          ],
+          "rank": 2,
+          "nullity": 2,
+          "rank_plus_nullity_eq_n": true,
+          "injective": false,
+          "kernel_residual": 2.6795273524776e-15,
+          "passed": true
+        },
+        "injective_kernel": {
+          "shape": [
+            3,
+            2
+          ],
+          "rank": 2,
+          "nullity": 0,
+          "rank_plus_nullity_eq_n": true,
+          "injective": true,
+          "kernel_residual": 0.0,
+          "passed": true
+        },
+        "passed": true
+      },
+      "M10_algebraic_complex_geometry": {
+        "max_klein_quadric_err_200_trials": 1.4210854715202004e-14,
+        "max_projective_scaling_err": 3.552713678800501e-15,
+        "non_decomposable_2form_klein": 1.0,
+        "discriminant_no_root": {
+          "a": 2,
+          "b": 1,
+          "c": 3,
+          "discriminant": -23,
+          "status": "NO_REAL_OR_RATIONAL_ROOT"
+        },
+        "discriminant_rational": {
+          "a": 1,
+          "b": -5,
+          "c": 6,
+          "discriminant": 1,
+          "status": "TWO_RATIONAL_ROOTS"
+        },
+        "discriminant_irrational": {
+          "a": 1,
+          "b": 0,
+          "c": -2,
+          "discriminant": 8,
+          "status": "TWO_IRRATIONAL_REAL_ROOTS"
+        },
+        "zariski_union_intersection_exact": true,
+        "passed": true
+      },
+      "M11_convex_metric_diff_geometry": {
+        "max_sl2_symplectic_err_200_trials": 5.551115123125783e-15,
+        "max_cat0_parallelogram_err_32d": 1.1368683772161603e-13,
+        "max_lagrange_cauchy_schwarz_err_32d": 9.094947017729282e-13,
+        "platonic_gauss_bonnet": [
+          {
+            "solid": "Tetrahedron",
+            "V": 4,
+            "E": 6,
+            "F": 4,
+            "euler_chi": 2,
+            "total_curvature_over_pi": 4.0,
+            "gauss_bonnet_err": 0.0,
+            "passed": true
+          },
+          {
+            "solid": "Cube",
+            "V": 8,
+            "E": 12,
+            "F": 6,
+            "euler_chi": 2,
+            "total_curvature_over_pi": 4.0,
+            "gauss_bonnet_err": 0.0,
+            "passed": true
+          },
+          {
+            "solid": "Octahedron",
+            "V": 6,
+            "E": 12,
+            "F": 8,
+            "euler_chi": 2,
+            "total_curvature_over_pi": 4.0,
+            "gauss_bonnet_err": 1.7763568394002505e-15,
+            "passed": true
+          },
+          {
+            "solid": "Dodecahedron",
+            "V": 20,
+            "E": 30,
+            "F": 12,
+            "euler_chi": 2,
+            "total_curvature_over_pi": 4.0,
+            "gauss_bonnet_err": 0.0,
+            "passed": true
+          },
+          {
+            "solid": "Icosahedron",
+            "V": 12,
+            "E": 30,
+            "F": 20,
+            "euler_chi": 2,
+            "total_curvature_over_pi": 4.0,
+            "gauss_bonnet_err": 7.105427357601002e-15,
+            "passed": true
+          }
+        ],
+        "mahler_2d_exact_volumes": {
+          "symmetric_square_x_crosspolytope": 8.0,
+          "euclidean_disk_x_disk": 9.869604,
+          "nonsymmetric_simplex_x_polar": 6.75,
+          "symmetric_mahler_min_is_8": true
+        },
+        "passed": true
+      },
+      "M12_dynamical_ergodic_theory": {
+        "birkhoff_N": 1000,
+        "birkhoff_telescoping_err": 1.1102230246251565e-15,
+        "birkhoff_ergodic_mean_abs": 7.7e-05,
+        "arnold_cat_integer_inverse_exact": true,
+        "arnold_cat_periods_mod_m": {
+          "2": 3,
+          "3": 4,
+          "4": 3,
+          "5": 10,
+          "7": 8,
+          "10": 30,
+          "16": 12
+        },
+        "poincare_N64_max_return": 40,
+        "poincare_all_within_N": true,
+        "lyapunov_descent_steps": 6,
+        "passed": true
+      },
+      "M13_group_theory_representations": {
+        "s3_order": 6,
+        "a3_kernel_order": 3,
+        "s3_non_abelian": true,
+        "sign_homomorphism_exact": true,
+        "max_haar_left_invariance_err": 0.0,
+        "ulam_s3_rectification": {
+          "initial_homomorphism_defect": 0.0701255,
+          "rectified_homomorphism_defect": 9.242112986403715e-16,
+          "defect_reduction_ratio_x": 75876048204096.73,
+          "passed": true
+        },
+        "passed": true
+      },
+      "M14_number_theory_arithmetic": {
+        "bezout_1071_462": {
+          "a": 1071,
+          "b": 462,
+          "gcd": 21,
+          "u": -3,
+          "v": 7,
+          "certified": true
+        },
+        "bezout_fib180_certified": true,
+        "bezout_fib180_gcd": 1,
+        "euclid_prime_above_10": {
+          "N": 10,
+          "prime_p": 11,
+          "p_gt_N": true,
+          "divides_Nfact_plus_1": true,
+          "passed": true
+        },
+        "pell_d2_12terms": {
+          "d": 2,
+          "n_terms": 12,
+          "first_solution": [
+            3,
+            2
+          ],
+          "last_solution_digits": 9,
+          "all_exact_pell_1": true,
+          "passed": true
+        },
+        "pell_d7_10terms": {
+          "d": 7,
+          "n_terms": 10,
+          "first_solution": [
+            8,
+            3
+          ],
+          "last_solution_digits": 12,
+          "all_exact_pell_1": true,
+          "passed": true
+        },
+        "lagrange_four_square_exact": true,
+        "passed": true
+      },
+      "M15_operator_algebras_tracial": {
+        "star_algebra_8x8": {
+          "dim": 8,
+          "star_antimul_err": 4.139234878363789e-15,
+          "trace_cyclicity_err": 2.808666774861361e-15,
+          "normalized_trace_AstarA_re": 10.137791263442024,
+          "normalized_trace_AstarA_im_abs": 1.4692810353503635e-17,
+          "commutator_trace_abs": 1.831026719408895e-15,
+          "passed": true
+        },
+        "orthogonal_projection_rank3_in_C8": {
+          "self_adjoint_err": 9.747970671580844e-17,
+          "idempotent_err": 4.994074123520932e-16,
+          "complement_orth_err": 5.109739994687846e-16,
+          "pythagorean_err": 3.552713678800501e-15,
+          "passed": true
+        },
+        "commutator_frobenius_dist_sq_to_I": 2891.163541,
+        "commutator_dist_sq_ge_dim8": true,
+        "passed": true
+      },
+      "M16_pde_harmonic_analysis": {
+        "graph_laplacian_12node": {
+          "n_nodes": 12,
+          "greens_identity_err": 1.4210854715202004e-14,
+          "self_adjoint_err": 3.552713678800501e-15,
+          "dirichlet_energy_u": 102.970843,
+          "mass_conservation_err": 2.6645352591003757e-15,
+          "passed": true
+        },
+        "heat_2d_16x16_dissipation": {
+          "grid": "16x16",
+          "steps": 40,
+          "alpha": 0.15,
+          "mass_drift": 7.105427357601002e-15,
+          "initial_l2_energy": 225.88047,
+          "final_l2_energy": 1.193587,
+          "energy_decay_ratio": 0.005284,
+          "monotone_l2_decay": true,
+          "passed": true
+        },
+        "dual_grid_cauchy_riemann_z2": {
+          "max_cr1_err": 0.0,
+          "max_cr2_err": 0.0,
+          "max_laplacian_u_err": 0.0,
+          "max_laplacian_v_err": 0.0,
+          "passed": true
+        },
+        "passed": true
+      },
+      "M17_prob_statmech_topology": {
+        "markov_inequality_holds": true,
+        "markov_lhs": 0.54,
+        "markov_rhs": 1.798108,
+        "jensen_variance_identity_err": 3.1086244689504383e-15,
+        "markov_chain_8state_contraction": {
+          "states": 8,
+          "steps": 20,
+          "initial_tv": 1.0,
+          "final_tv": 9.367506770274758e-16,
+          "mass_conservation_err": 2.220446049250313e-16,
+          "monotone_tv_contraction": true,
+          "passed": true
+        },
+        "s2_simplicial_homology": {
+          "d1_comp_d2_norm": 0.0,
+          "betti_R": [
+            1,
+            0,
+            1
+          ],
+          "euler_poincare_chi": 2,
+          "passed": true
+        },
+        "closed_surface_euler_classification": {
+          "S2_chi": 2,
+          "T2_minimal_K7_chi": 0,
+          "RP2_minimal_K6_chi": 1,
+          "all_pairwise_distinct": true
+        },
+        "passed": true
+      },
+      "M18_unified_meta_unification": {
+        "disciplines_unified": 17,
+        "engines_orchestrated": 17,
+        "lean_modules_verified": 19,
+        "functor_det_transport_ok": true,
+        "adjunction_triangle_identities": {
+          "galois_hom_iff_exact": true,
+          "unit_inflation_exact": true,
+          "counit_deflation_exact": true,
+          "triangle_identity_1_FGF_eq_F": true,
+          "triangle_identity_2_GFG_eq_G": true,
+          "passed": true
+        },
+        "abstract_chain_map_s2": {
+          "complex_A_d1d0_err": 0.0,
+          "complex_B_d1d0_err": 0.0,
+          "chain_map_comm0_err": 0.0,
+          "chain_map_comm1_err": 0.0,
+          "passed": true
+        },
+        "unified_contractive_lyapunov_envelope": {
+          "horizon_T": 64,
+          "perturbed_drift": 0.00241545,
+          "linear_cap_T_eps": 0.064,
+          "drift_within_cap": true,
+          "lyapunov_monotone_nonincreasing": true,
+          "initial_energy_V0": 7.5,
+          "final_energy_VT": 0.564936,
+          "gated_accepted": 10,
+          "gated_rejected_poison": 10,
+          "gated_safe_and_nonregressing": true,
+          "passed": true
+        },
+        "passed": true
       }
     }
   },
@@ -235,7 +555,7 @@
     "gpu_name": "NVIDIA GeForce RTX 4070 Ti SUPER",
     "batch_trajectories": 4096,
     "step_eps": 0.0001,
-    "elapsed_s": 0.407,
+    "elapsed_s": 0.4545,
     "all_within_linear_cap": true,
     "curve": [
       {
@@ -293,6 +613,115 @@
         "within_linear_cap": true
       }
     ]
+  },
+  "gpu_pde_and_markov_sweeps": {
+    "device": "cuda",
+    "gpu_name": "NVIDIA GeForce RTX 4070 Ti SUPER",
+    "m16_heat_128x128_200steps": {
+      "elapsed_s": 0.0319,
+      "mass_drift": 0.0,
+      "monotone_energy_decay": true,
+      "energy_decay_pct": 99.85,
+      "curve": [
+        {
+          "step": 0,
+          "l2_energy": 16044.6956
+        },
+        {
+          "step": 5,
+          "l2_energy": 620.8904
+        },
+        {
+          "step": 10,
+          "l2_energy": 321.5125
+        },
+        {
+          "step": 20,
+          "l2_energy": 168.741
+        },
+        {
+          "step": 40,
+          "l2_energy": 91.319
+        },
+        {
+          "step": 80,
+          "l2_energy": 50.3958
+        },
+        {
+          "step": 120,
+          "l2_energy": 35.8268
+        },
+        {
+          "step": 160,
+          "l2_energy": 28.3954
+        },
+        {
+          "step": 200,
+          "l2_energy": 23.9323
+        }
+      ],
+      "passed": true
+    },
+    "m17_markov_61state_paley_vs_ring_40steps": {
+      "elapsed_s": 0.0126,
+      "mass_conservation_err": 3.774758283725532e-15,
+      "monotone_tv_contraction": true,
+      "final_paley61_tv": 2e-10,
+      "final_ring61_tv": 0.99879636,
+      "curve": [
+        {
+          "step": 0,
+          "paley61_tv": 1.0,
+          "ring61_tv": 1.0
+        },
+        {
+          "step": 1,
+          "paley61_tv": 0.75,
+          "ring61_tv": 1.0
+        },
+        {
+          "step": 2,
+          "paley61_tv": 0.5,
+          "ring61_tv": 1.0
+        },
+        {
+          "step": 4,
+          "paley61_tv": 0.1895659722,
+          "ring61_tv": 1.0
+        },
+        {
+          "step": 8,
+          "paley61_tv": 0.0213096589,
+          "ring61_tv": 1.0
+        },
+        {
+          "step": 12,
+          "paley61_tv": 0.0021500051,
+          "ring61_tv": 1.0
+        },
+        {
+          "step": 16,
+          "paley61_tv": 0.0002099737,
+          "ring61_tv": 0.99999999
+        },
+        {
+          "step": 24,
+          "paley61_tv": 1.953e-06,
+          "ring61_tv": 0.99998743
+        },
+        {
+          "step": 32,
+          "paley61_tv": 1.8e-08,
+          "ring61_tv": 0.99977056
+        },
+        {
+          "step": 40,
+          "paley61_tv": 2e-10,
+          "ring61_tv": 0.99879636
+        }
+      ],
+      "passed": true
+    }
   },
   "scaling_sweeps": {
     "strassen_scaling": [
@@ -626,6 +1055,162 @@
         "guidance": "Sub-quadratic memory regime (Family 140): expect higher sample complexity unless exploiting low-rank / structured H-LoRA/O-LoRA + wake-sleep replay.",
         "config_label": "Qwen2.5-72B O-LoRA r=16 (8x)"
       }
+    ],
+    "arnold_cat_periods_2_to_32": [
+      {
+        "m": 2,
+        "period": 3
+      },
+      {
+        "m": 3,
+        "period": 4
+      },
+      {
+        "m": 4,
+        "period": 3
+      },
+      {
+        "m": 5,
+        "period": 10
+      },
+      {
+        "m": 6,
+        "period": 12
+      },
+      {
+        "m": 7,
+        "period": 8
+      },
+      {
+        "m": 8,
+        "period": 6
+      },
+      {
+        "m": 9,
+        "period": 12
+      },
+      {
+        "m": 10,
+        "period": 30
+      },
+      {
+        "m": 11,
+        "period": 5
+      },
+      {
+        "m": 12,
+        "period": 12
+      },
+      {
+        "m": 13,
+        "period": 14
+      },
+      {
+        "m": 14,
+        "period": 24
+      },
+      {
+        "m": 15,
+        "period": 20
+      },
+      {
+        "m": 16,
+        "period": 12
+      },
+      {
+        "m": 17,
+        "period": 18
+      },
+      {
+        "m": 18,
+        "period": 12
+      },
+      {
+        "m": 19,
+        "period": 9
+      },
+      {
+        "m": 20,
+        "period": 30
+      },
+      {
+        "m": 21,
+        "period": 8
+      },
+      {
+        "m": 22,
+        "period": 15
+      },
+      {
+        "m": 23,
+        "period": 24
+      },
+      {
+        "m": 24,
+        "period": 12
+      },
+      {
+        "m": 25,
+        "period": 50
+      },
+      {
+        "m": 26,
+        "period": 42
+      },
+      {
+        "m": 27,
+        "period": 36
+      },
+      {
+        "m": 28,
+        "period": 24
+      },
+      {
+        "m": 29,
+        "period": 7
+      },
+      {
+        "m": 30,
+        "period": 60
+      },
+      {
+        "m": 31,
+        "period": 15
+      },
+      {
+        "m": 32,
+        "period": 24
+      }
+    ],
+    "s3_ulam_rectification_curve": [
+      {
+        "iter": 0,
+        "max_defect": 0.025412849767800675
+      },
+      {
+        "iter": 1,
+        "max_defect": 8.911453901383505e-07
+      },
+      {
+        "iter": 2,
+        "max_defect": 4.942338019217307e-16
+      },
+      {
+        "iter": 3,
+        "max_defect": 6.661338147750938e-16
+      },
+      {
+        "iter": 4,
+        "max_defect": 9.242112986403715e-16
+      },
+      {
+        "iter": 5,
+        "max_defect": 9.242112986403715e-16
+      },
+      {
+        "iter": 6,
+        "max_defect": 9.242112986403715e-16
+      }
     ]
   },
   "das_unified_ql_agi_crosslink": {
@@ -642,5 +1227,5 @@
     ]
   },
   "all_passed": true,
-  "master_benchmark_sha256": "b04271019b280c92978b27921fc75c64eef90c39db7defab14455fa1ae7bbe35"
+  "master_benchmark_sha256": "5b48bed1865c32589694786d398764bfa666614d9160ff00dd9f80c8d84293ff"
 }

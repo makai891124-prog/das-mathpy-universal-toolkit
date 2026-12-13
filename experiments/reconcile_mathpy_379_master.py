@@ -1,6 +1,6 @@
 """Ground-truth reconciler for `mathpy_379_families_master_cross_study.json` and `mathpy_lean_static_audit.json`.
 
-Cross-checks raw `D:\\manhua\\mathpy\\CONTENTS.md`, `history.md`, `lean/formalization.yaml`,
+Cross-checks raw `mathpy/CONTENTS.md`, `history.md`, `lean/formalization.yaml`,
 and all 456 `ComparatorChallenges/*.json` solution modules on disk to eliminate every count
 mismatch, hallucinated missing-file claim, omitted retraction, and unhedged epistemic phrasing.
 """

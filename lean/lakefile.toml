@@ -1,6 +1,6 @@
 name = "das_mathpy_universal_toolkit"
-version = "0.1.0"
-defaultTargets = ["M08_UnifiedMetaAudit"]
+version = "0.2.0"
+defaultTargets = ["M08_UnifiedMetaAudit", "M19_UnifiedFullMetaAudit"]
 
 [[lean_lib]]
 name = "M01_TensorBilinearRank"
@@ -25,3 +25,36 @@ name = "M07_LogicSearchMemoryBarriers"
 
 [[lean_lib]]
 name = "M08_UnifiedMetaAudit"
+
+[[lean_lib]]
+name = "M09_AlgebraHomologicalRings"
+
+[[lean_lib]]
+name = "M10_AlgebraicComplexGeometry"
+
+[[lean_lib]]
+name = "M11_ConvexMetricDifferentialGeom"
+
+[[lean_lib]]
+name = "M12_DynamicalErgodicTheory"
+
+[[lean_lib]]
+name = "M13_GroupTheoryRepresentations"
+
+[[lean_lib]]
+name = "M14_NumberTheoryArithmetic"
+
+[[lean_lib]]
+name = "M15_OperatorAlgebrasFreeProb"
+
+[[lean_lib]]
+name = "M16_PDEHarmonicAnalysis"
+
+[[lean_lib]]
+name = "M17_ProbabilityStatMechTopology"
+
+[[lean_lib]]
+name = "M18_UnifiedMetaUnification"
+
+[[lean_lib]]
+name = "M19_UnifiedFullMetaAudit"

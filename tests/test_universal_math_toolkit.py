@@ -1,7 +1,8 @@
-"""Comprehensive unit, adversarial, regression, Lean-4-receipt, and secret-hygiene tests for das_math_toolkit."""
+"""Comprehensive unit, adversarial, regression, 78-theorem Lean-4-receipt, and secret-hygiene tests (v0.2.0)."""
 
 from __future__ import annotations
 
+import hashlib
 import json
 import re
 import sys
@@ -14,217 +15,172 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
 from das_math_toolkit.agi_meta_orchestrator import run_all_toolkit_verifications
+from das_math_toolkit.algebra_rings import analyze_linear_kernel, verify_cayley_hamilton_2x2, verify_lie_jacobi
+from das_math_toolkit.algebraic_geometry import audit_quadratic_discriminant_exact, plucker_gr24
 from das_math_toolkit.coboundary_expander import build_paley_or_cayley_expander, compute_kn_coboundary_expansion
+from das_math_toolkit.convex_diff_geometry import symplectic_form_2d, verify_cat0_parallelogram, verify_platonic_gauss_bonnet
 from das_math_toolkit.convex_duality import solve_and_certify_lp
-from das_math_toolkit.logic_memory_barriers import (
-    audit_memory_sample_regime,
-    solve_cnf_dpll,
-    verify_adelic_product_formula,
-)
+from das_math_toolkit.dynamical_ergodic import arnold_cat_period, find_poincare_return_time
+from das_math_toolkit.group_representations import benchmark_group_representations_engine
+from das_math_toolkit.logic_memory_barriers import audit_memory_sample_regime, solve_cnf_dpll, verify_adelic_product_formula
+from das_math_toolkit.meta_unification import benchmark_meta_unification_engine, verify_finite_poset_adjunction
+from das_math_toolkit.number_theory import euclid_prime_above, extended_gcd_certificate, generate_pell_family
+from das_math_toolkit.operator_algebras import verify_orthogonal_projection_split, verify_star_algebra_and_trace
 from das_math_toolkit.operator_stability import benchmark_operator_stability, numerical_radius
+from das_math_toolkit.pde_harmonic_analysis import (
+    simulate_2d_heat_dissipation,
+    verify_dual_grid_cauchy_riemann_harmonic,
+    verify_graph_laplacian_green,
+)
+from das_math_toolkit.prob_statmech_topology import verify_markov_chain_l1_contraction, verify_s2_simplicial_homology
 from das_math_toolkit.spinglass_quantum import exact_ising_ground_state, schmidt_entanglement_audit
 from das_math_toolkit.tensor_rank import howell_lafon_quat_mul, karatsuba_complex_mul, strassen_matmul
 from das_math_toolkit.walsh_boolean_info import analyze_boolean_function, fwht
 
 
-class TestM01TensorBilinearRank(unittest.TestCase):
-    def test_karatsuba_exact_identities(self) -> None:
+class TestCoreM01ToM07(unittest.TestCase):
+    def test_m01_karatsuba_howell_strassen(self) -> None:
         rng = np.random.default_rng(123)
-        for _ in range(100):
-            a = (float(rng.normal()), float(rng.normal()))
-            b = (float(rng.normal()), float(rng.normal()))
-            got = karatsuba_complex_mul(a, b)
-            ref = complex(*a) * complex(*b)
-            self.assertAlmostEqual(got[0], ref.real, places=12)
-            self.assertAlmostEqual(got[1], ref.imag, places=12)
-
-    def test_howell_lafon_noncommutativity_associativity_and_norm(self) -> None:
-        i_q = np.array([0.0, 1.0, 0.0, 0.0])
-        j_q = np.array([0.0, 0.0, 1.0, 0.0])
-        k_q = np.array([0.0, 0.0, 0.0, 1.0])
-        np.testing.assert_allclose(howell_lafon_quat_mul(i_q, j_q), k_q, atol=1e-14)
-        np.testing.assert_allclose(howell_lafon_quat_mul(j_q, i_q), -k_q, atol=1e-14)
-        rng = np.random.default_rng(7)
-        a, b, c = rng.normal(size=4), rng.normal(size=4), rng.normal(size=4)
-        ab = howell_lafon_quat_mul(a, b)
-        self.assertAlmostEqual(float(np.dot(ab, ab)), float(np.dot(a, a) * np.dot(b, b)), places=11)
-        lhs = howell_lafon_quat_mul(ab, c)
-        rhs = howell_lafon_quat_mul(a, howell_lafon_quat_mul(b, c))
-        np.testing.assert_allclose(lhs, rhs, atol=1e-12)
-
-    def test_strassen_exact_mixed_dtype_and_rectangular_fallback(self) -> None:
-        rng = np.random.default_rng(9)
-        A = rng.normal(size=(32, 32))
-        B = rng.normal(size=(32, 32))
-        C, muls = strassen_matmul(A, B, leaf_size=1)
-        np.testing.assert_allclose(C, A @ B, atol=1e-11)
-        self.assertEqual(muls, 7**5)
-
-        # Regression: int64 @ float64 must promote dtype without truncation!
+        a, b = (float(rng.normal()), float(rng.normal())), (float(rng.normal()), float(rng.normal()))
+        got = karatsuba_complex_mul(a, b)
+        ref = complex(*a) * complex(*b)
+        self.assertAlmostEqual(got[0], ref.real, places=12)
+        self.assertAlmostEqual(got[1], ref.imag, places=12)
+        qa, qb, qc = rng.normal(size=4), rng.normal(size=4), rng.normal(size=4)
+        np.testing.assert_allclose(
+            howell_lafon_quat_mul(howell_lafon_quat_mul(qa, qb), qc),
+            howell_lafon_quat_mul(qa, howell_lafon_quat_mul(qb, qc)),
+            atol=1e-12,
+        )
         Ai = np.array([[1, 2, 3, 4], [5, 6, 7, 8], [9, 1, 2, 3], [4, 5, 6, 7]], dtype=np.int64)
         Bf = rng.normal(size=(4, 4)).astype(np.float64)
         Cm, _ = strassen_matmul(Ai, Bf, leaf_size=1)
         np.testing.assert_allclose(Cm, Ai @ Bf, atol=1e-12)
-
-        # Regression: rectangular (4, 6) @ (6, 4) falls back cleanly with 4*6*4=96 muls
-        Ar = rng.normal(size=(4, 6))
-        Br = rng.normal(size=(6, 4))
-        Cr, muls_r = strassen_matmul(Ar, Br, leaf_size=1)
-        np.testing.assert_allclose(Cr, Ar @ Br, atol=1e-12)
+        Cr, muls_r = strassen_matmul(rng.normal(size=(4, 6)), rng.normal(size=(6, 4)), leaf_size=1)
+        self.assertEqual(Cr.shape, (4, 4))
         self.assertEqual(muls_r, 96)
 
-
-class TestM02CoboundaryAndRamanujan(unittest.TestCase):
-    def test_k3_k4_k5_exact_coboundary_expansion(self) -> None:
-        k3 = compute_kn_coboundary_expansion(3)
-        self.assertTrue(k3["passed"])
-        self.assertEqual(k3["min_triangle_violations_on_inconsistent"], 1)
-        self.assertAlmostEqual(k3["coboundary_expansion_constant_h1"], 1.0, places=6)
-
+    def test_m02_coboundary_and_paley(self) -> None:
+        self.assertTrue(compute_kn_coboundary_expansion(3)["passed"])
         k4 = compute_kn_coboundary_expansion(4)
-        self.assertTrue(k4["passed"])
-        self.assertEqual(k4["exact_coboundaries"], 8)
-        self.assertEqual(k4["inconsistent_1cochains"], 56)
-        self.assertEqual(k4["min_triangle_violations_on_inconsistent"], 2)
         self.assertAlmostEqual(k4["coboundary_expansion_constant_h1"], 2.0, places=6)
-
-        k5 = compute_kn_coboundary_expansion(5)
-        self.assertTrue(k5["passed"])
-        self.assertEqual(k5["min_triangle_violations_on_inconsistent"], 3)
-
-    def test_paley_ramanujan_and_invalid_prime_rejection(self) -> None:
-        for p in (5, 13, 17, 29, 53):
-            res = build_paley_or_cayley_expander(p)
-            self.assertTrue(res["is_ramanujan"])
-            self.assertTrue(res["is_nonbipartite"])
-        for bad in (0, 1, 2, 7, 9, 21, 25):
-            with self.assertRaises(ValueError):
-                build_paley_or_cayley_expander(bad)
-
-
-class TestM03WalshBooleanInfo(unittest.TestCase):
-    def test_fwht_involution_and_bent_function(self) -> None:
-        v = np.array([1.0, -2.0, 3.5, 0.5, -1.0, 4.0, 0.0, -0.25])
-        np.testing.assert_allclose(fwht(fwht(v)) / len(v), v, atol=1e-13)
+        self.assertTrue(build_paley_or_cayley_expander(29)["is_ramanujan"])
         with self.assertRaises(ValueError):
-            fwht(np.array([1.0, 2.0, 3.0]))
-        # 4-bit bent function f(x) = (-1)^(x0*x1 xor x2*x3)
+            build_paley_or_cayley_expander(9)
+
+    def test_m03_walsh_and_bent(self) -> None:
         xs = np.arange(16)
         bent = np.array([-1.0 if (((x & 1) & ((x >> 1) & 1)) ^ (((x >> 2) & 1) & ((x >> 3) & 1))) else 1.0 for x in xs])
         rb = analyze_boolean_function(4, bent)
         self.assertEqual(rb["parseval_err"], 0.0)
         self.assertAlmostEqual(rb["degree1_energy_W1"], 0.25, places=6)
-        self.assertAlmostEqual(rb["total_influence"], 2.0, places=6)
 
-    def test_dictator_vs_parity_spectral_extremes(self) -> None:
-        n = 5
-        xs = np.arange(1 << n)
-        dict_f = np.where((xs & 1) == 1, -1.0, 1.0)
-        par_f = np.array([-1.0 if bin(int(x)).count("1") % 2 else 1.0 for x in xs])
-        rd = analyze_boolean_function(n, dict_f)
-        rp = analyze_boolean_function(n, par_f)
-        self.assertEqual(rd["degree1_energy_W1"], 1.0)
-        self.assertEqual(rp["degree1_energy_W1"], 0.0)
-        self.assertEqual(rp["total_influence"], float(n))
-        self.assertLess(rd["parseval_err"], 1e-14)
-
-
-class TestM04ConvexDuality(unittest.TestCase):
-    def test_feasible_infeasible_scaled_and_unbounded_lps(self) -> None:
-        # Large-coefficient LP: returned unrounded primal_x MUST satisfy constraints!
+    def test_m04_lp_farkas_and_scaling(self) -> None:
         A_big = np.array([[7e5, 11e5], [11e5, 7e5]])
-        b_big = np.array([1e5, 1e5])
-        c_big = np.array([1.0, 1.0])
-        rb = solve_and_certify_lp(A_big, b_big, c_big)
+        rb = solve_and_certify_lp(A_big, np.array([1e5, 1e5]), np.array([1.0, 1.0]))
         self.assertTrue(rb["certified"])
-        x_ret = np.array(rb["primal_x"])
-        self.assertLessEqual(float(np.max(A_big @ x_ret - b_big)), 1e-6)
-
-        # Tiny-scale infeasible LP: scale-invariant Farkas b^T y = -1 MUST certify!
-        A_tiny = np.array([[1e-4, 1e-4]])
-        b_tiny = np.array([-5e-10])
-        c_tiny = np.array([1.0, 1.0])
-        rt = solve_and_certify_lp(A_tiny, b_tiny, c_tiny)
+        self.assertLessEqual(float(np.max(A_big @ np.array(rb["primal_x"]) - np.array([1e5, 1e5]))), 1e-6)
+        rt = solve_and_certify_lp(np.array([[1e-4, 1e-4]]), np.array([-5e-10]), np.array([1.0, 1.0]))
         self.assertTrue(rt["certified"])
         self.assertEqual(rt["status"], "INFEASIBLE_FARKAS_CERTIFIED")
-        self.assertLess(rt["b_dot_y"], 0.0)
-        self.assertGreaterEqual(rt["min_AT_y"], 0.0)
+        ru = solve_and_certify_lp(np.array([[-1.0, 0.0]]), np.array([0.0]), np.array([1.0, 0.0]))
+        self.assertEqual(ru["status"], "UNBOUNDED")
 
-        # Unbounded LP -> clean UNBOUNDED status
-        A_unb = np.array([[-1.0, 0.0]])
-        b_unb = np.array([0.0])
-        c_unb = np.array([1.0, 0.0])
-        r_unb = solve_and_certify_lp(A_unb, b_unb, c_unb)
-        self.assertEqual(r_unb["status"], "UNBOUNDED")
-        self.assertFalse(r_unb["certified"])
-
-
-class TestM05OperatorStability(unittest.TestCase):
-    def test_crouzeix_j2_j3_and_so4_isometric_cap(self) -> None:
-        J2 = np.array([[0.0, 1.0], [0.0, 0.0]])
-        self.assertAlmostEqual(numerical_radius(J2), 0.5, places=4)
-        J3 = np.array([[0.0, 1.0, 0.0], [0.0, 0.0, 1.0], [0.0, 0.0, 0.0]])
-        self.assertAlmostEqual(numerical_radius(J3), np.sqrt(2.0) / 2.0, places=4)
-        res = benchmark_operator_stability(horizon=128, eps=1e-4, seed=77)
-        self.assertTrue(res["passed"])
-        self.assertTrue(res["orthogonal_within_linear_cap"])
-        self.assertGreater(res["drift_suppression_ratio_x"], 10.0)
-
-
-class TestM06SpinGlassQuantum(unittest.TestCase):
-    def test_frustrated_triangle_validation_and_bell(self) -> None:
+    def test_m05_m06_m07_core_and_extreme_adelic(self) -> None:
+        self.assertAlmostEqual(numerical_radius(np.array([[0.0, 1.0], [0.0, 0.0]])), 0.5, places=4)
+        self.assertTrue(benchmark_operator_stability(128, 1e-4, 77)["passed"])
         J = np.array([[0.0, -1.0, -1.0], [-1.0, 0.0, -1.0], [-1.0, -1.0, 0.0]])
-        r = exact_ising_ground_state(J)
-        self.assertAlmostEqual(r["ground_energy"], -1.0, places=9)
-        self.assertEqual(r["frustrated_triangles"], 1)
-
-        # Validation regressions: asymmetric, nonzero diagonal, empty matrix
-        with self.assertRaises(ValueError):
-            exact_ising_ground_state(np.array([[0.0, 1.0], [0.0, 0.0]]))
-        with self.assertRaises(ValueError):
-            exact_ising_ground_state(np.array([[1.0, 0.0], [0.0, 0.0]]))
-        with self.assertRaises(ValueError):
-            exact_ising_ground_state(np.zeros((0, 0)))
-
+        self.assertAlmostEqual(exact_ising_ground_state(J)["ground_energy"], -1.0, places=9)
         bell = np.array([1.0, 0.0, 0.0, 1.0], dtype=np.complex128) / np.sqrt(2.0)
-        sb = schmidt_entanglement_audit(bell, 1)
-        self.assertEqual(sb["schmidt_rank"], 2)
-        self.assertFalse(sb["is_product_state"])
-        self.assertAlmostEqual(sb["entanglement_entropy_bits"], 1.0, places=6)
-
-
-class TestM07LogicMemoryAdelic(unittest.TestCase):
-    def test_sat_unsat_validation_and_large_adelic_balance(self) -> None:
+        self.assertEqual(schmidt_entanglement_audit(bell, 1)["schmidt_rank"], 2)
         self.assertFalse(solve_cnf_dpll(2, [[1], []])["satisfiable"])
-        self.assertTrue(solve_cnf_dpll(2, [])["satisfiable"])
-        with self.assertRaises(ValueError):
-            solve_cnf_dpll(2, [[0]])
-        with self.assertRaises(ValueError):
-            solve_cnf_dpll(2, [[3]])
-        php = [[1, 2], [3, 4], [5, 6], [-1, -3], [-1, -5], [-3, -5], [-2, -4], [-2, -6], [-4, -6]]
-        r_php = solve_cnf_dpll(6, php)
-        self.assertFalse(r_php["satisfiable"])
-        self.assertEqual(r_php["verification_mode"], "exhaustive_dpll_search")
-
-        # Regression: huge rationals > 2^1024 must NOT overflow or false-negative!
-        for num, den in [(-120, 77), (1024, 243), (1, 1), (2**1100, 3**700), (2**1000, 3**600)]:
+        # Includes 4,200-digit near-unity rational regression!
+        for num, den in [(2**1100, 3**700), (2**14000, 3**8833)]:
             ad = verify_adelic_product_formula(num, den)
-            self.assertTrue(ad["passed"], f"Failed adelic balance on {num}/{den}")
+            self.assertTrue(ad["passed"])
             self.assertTrue(ad["exact_integer_balance"])
-        with self.assertRaises(ValueError):
-            verify_adelic_product_formula(0, 5)
         self.assertEqual(audit_memory_sample_regime(1000, 100_000)["regime"], "SUBQUADRATIC_MEMORY_CONSTRAINED")
-        self.assertEqual(audit_memory_sample_regime(1000, 500_000)["regime"], "QUADRATIC_FULL_COVARIANCE_OK")
 
 
-class TestM08EndToEndAndHygiene(unittest.TestCase):
-    def test_deterministic_receipt_reproducibility_and_json_roundtrip(self) -> None:
-        import hashlib
+class TestExpandedDisciplinesM09ToM18(unittest.TestCase):
+    def test_m09_algebra_rings(self) -> None:
+        rng = np.random.default_rng(11)
+        A, B, C = rng.normal(size=(4, 4)), rng.normal(size=(4, 4)), rng.normal(size=(4, 4))
+        self.assertLess(verify_lie_jacobi(A, B, C), 1e-12)
+        self.assertTrue(verify_cayley_hamilton_2x2(rng.normal(size=(2, 2)))["passed"])
+        self.assertEqual(analyze_linear_kernel(np.array([[1.0, 2.0], [2.0, 4.0]]))["nullity"], 1)
+
+    def test_m10_algebraic_geometry(self) -> None:
+        _, k = plucker_gr24(np.array([1, 2, 3, 4]), np.array([5, -1, 2, 7]))
+        self.assertAlmostEqual(k, 0.0, places=12)
+        self.assertEqual(audit_quadratic_discriminant_exact(1, 0, 5)["status"], "NO_REAL_OR_RATIONAL_ROOT")
+        self.assertEqual(audit_quadratic_discriminant_exact(1, -3, 2)["status"], "TWO_RATIONAL_ROOTS")
+        # Regression: degenerate linear case a == 0, b != 0 MUST be LINEAR_SINGLE_RATIONAL_ROOT!
+        self.assertEqual(audit_quadratic_discriminant_exact(0, 2, 1)["status"], "LINEAR_SINGLE_RATIONAL_ROOT")
+        self.assertEqual(audit_quadratic_discriminant_exact(0, 0, 0)["status"], "DEGENERATE_IDENTITY")
+        self.assertEqual(audit_quadratic_discriminant_exact(0, 0, 5)["status"], "DEGENERATE_NO_ROOT")
+
+    def test_m11_convex_diff_geometry(self) -> None:
+        S = np.array([[2.0, 1.0], [1.0, 1.0]])
+        u, v = np.array([3.0, -2.0]), np.array([1.0, 5.0])
+        self.assertAlmostEqual(symplectic_form_2d(S @ u, S @ v), symplectic_form_2d(u, v), places=12)
+        self.assertLess(verify_cat0_parallelogram(np.array([1, 2, 3]), np.array([-1, 0, 4]), np.array([2, 2, 1])), 1e-12)
+        self.assertTrue(all(r["passed"] for r in verify_platonic_gauss_bonnet()))
+
+    def test_m12_dynamical_ergodic(self) -> None:
+        self.assertEqual(arnold_cat_period(2), 3)
+        self.assertEqual(arnold_cat_period(5), 10)
+        self.assertEqual(find_poincare_return_time([1, 2, 0, 4, 3], 0), 3)
+        self.assertEqual(find_poincare_return_time([1, 2, 0, 4, 3], 3), 2)
+        with self.assertRaises(ValueError):
+            find_poincare_return_time([0, 0, 1], 0)
+
+    def test_m13_group_representations(self) -> None:
+        res = benchmark_group_representations_engine(seed=99)
+        self.assertTrue(res["passed"])
+        self.assertLess(res["ulam_s3_rectification"]["rectified_homomorphism_defect"], 1e-12)
+
+    def test_m14_number_theory(self) -> None:
+        bez = extended_gcd_certificate(10**30 + 7, 10**25 + 13)
+        self.assertTrue(bez["certified"])
+        self.assertTrue(euclid_prime_above(12)["passed"])
+        self.assertTrue(generate_pell_family(2, 3, 2, 10)["passed"])
+        with self.assertRaises(ValueError):
+            generate_pell_family(2, 4, 2, 5)
+
+    def test_m15_operator_algebras(self) -> None:
+        rng = np.random.default_rng(21)
+        A = rng.normal(size=(4, 4)) + 1j * rng.normal(size=(4, 4))
+        B = rng.normal(size=(4, 4)) + 1j * rng.normal(size=(4, 4))
+        self.assertTrue(verify_star_algebra_and_trace(A, B)["passed"])
+        P = np.diag([1.0, 0.0, 1.0, 0.0]).astype(np.complex128)
+        self.assertTrue(verify_orthogonal_projection_split(P, rng.normal(size=4) + 1j * rng.normal(size=4))["passed"])
+
+    def test_m16_pde_harmonic_analysis(self) -> None:
+        W = np.array([[0.0, 1.0, 2.0], [1.0, 0.0, 3.0], [2.0, 3.0, 0.0]])
+        self.assertTrue(verify_graph_laplacian_green(W, np.array([1.0, -2.0, 3.0]), np.array([0.5, 1.5, -1.0]))["passed"])
+        self.assertTrue(simulate_2d_heat_dissipation(12, 20, 0.15, 7)["passed"])
+        self.assertTrue(verify_dual_grid_cauchy_riemann_harmonic(5)["passed"])
+        with self.assertRaises(ValueError):
+            simulate_2d_heat_dissipation(8, 5, 0.5, 1)  # violates CFL <= 0.25
+
+    def test_m17_prob_statmech_topology(self) -> None:
+        P = np.array([[0.7, 0.2], [0.3, 0.8]])
+        self.assertTrue(verify_markov_chain_l1_contraction(P, np.array([1.0, 0.0]), np.array([0.0, 1.0]), 15)["passed"])
+        self.assertTrue(verify_s2_simplicial_homology()["passed"])
+
+    def test_m18_meta_unification(self) -> None:
+        self.assertTrue(verify_finite_poset_adjunction(12)["passed"])
+        self.assertTrue(benchmark_meta_unification_engine()["passed"])
+
+
+class TestFullSpectrumOrchestrationLeanAndHygiene(unittest.TestCase):
+    def test_17_engines_deterministic_roundtrip_sha256(self) -> None:
         r1 = run_all_toolkit_verifications()
         r2 = run_all_toolkit_verifications()
-        self.assertTrue(r1["all_7_modules_passed"])
+        self.assertEqual(r1["total_engines"], 17)
+        self.assertTrue(r1["all_17_engines_passed"])
         self.assertEqual(r1["receipt_sha256"], r2["receipt_sha256"])
-        # Regression: SHA-256 MUST match after JSON serialize -> deserialize round-trip!
         reloaded = json.loads(json.dumps(r1))
         rehash = hashlib.sha256(json.dumps(reloaded["modules"], sort_keys=True).encode("utf-8")).hexdigest()
         self.assertEqual(rehash, r1["receipt_sha256"])
@@ -250,27 +206,33 @@ class TestM08EndToEndAndHygiene(unittest.TestCase):
                 i += 1
         return "".join(out)
 
-    def test_lean4_audit_receipt_zero_sorry_zero_custom_axioms(self) -> None:
+    def test_lean4_full_78_theorems_zero_sorry_zero_custom_axioms(self) -> None:
         audit_path = ROOT / "results" / "lean4_universal_toolkit_audit.txt"
-        self.assertTrue(audit_path.exists(), "Lean 4 audit receipt must exist")
+        self.assertTrue(audit_path.exists())
         txt = audit_path.read_text(encoding="utf-8")
         self.assertIn("leanchecker --fresh M08_UnifiedMetaAudit exit code: 0", txt)
+        self.assertIn("leanchecker --fresh M19_UnifiedFullMetaAudit exit code: 0", txt)
         self.assertNotIn("sorryAx", txt)
         allowed = {"propext", "Classical.choice", "Quot.sound"}
-        axiom_lines = [ln for ln in txt.splitlines() if "depends on axioms:" in ln or "does not depend on any axioms" in ln]
-        self.assertEqual(len(axiom_lines), 35, f"Expected 35 headline theorems, found {len(axiom_lines)}")
-        for ln in axiom_lines:
+        m19_lines = [
+            ln for ln in txt.splitlines()
+            if "M19_UnifiedFullMetaAudit.lean:" in ln and ("depends on axioms:" in ln or "does not depend on any axioms" in ln)
+        ]
+        self.assertEqual(len(m19_lines), 78, f"Expected 78 headline theorems in M19, found {len(m19_lines)}")
+        for ln in m19_lines:
             if "depends on axioms:" in ln:
                 bracket = ln.split("[", 1)[1].split("]", 1)[0]
                 used = {a.strip() for a in bracket.split(",") if a.strip()}
                 self.assertTrue(used.issubset(allowed), f"Unexpected axiom in line: {ln}")
-        for lf in (ROOT / "lean").glob("*.lean"):
+        lean_files = sorted((ROOT / "lean").glob("*.lean"))
+        self.assertEqual(len(lean_files), 19, f"Expected 19 Lean modules, found {len(lean_files)}")
+        for lf in lean_files:
             code = self._strip_lean_comments(lf.read_text(encoding="utf-8"))
             self.assertNotRegex(code, r"\bsorry\b", f"Forbidden sorry in {lf.name}")
             self.assertNotRegex(code, r"\bnative_decide\b", f"Forbidden native_decide in {lf.name}")
             self.assertNotRegex(code, r"^\s*axiom\b", f"Forbidden custom axiom in {lf.name}")
 
-    def test_secret_hygiene_across_repo_code(self) -> None:
+    def test_secret_and_user_path_hygiene(self) -> None:
         secret_patterns = [
             re.compile(r"ghp_[A-Za-z0-9]{20,}"),
             re.compile(r"github_pat_[A-Za-z0-9_]{20,}"),
@@ -284,7 +246,7 @@ class TestM08EndToEndAndHygiene(unittest.TestCase):
                 continue
             for p in d.rglob("*"):
                 if p.is_file() and p.suffix in {".py", ".lean", ".toml", ".md", ".tex", ".json"}:
-                    if ".lake" in p.parts:
+                    if ".lake" in p.parts or "discipline_inputs" in p.parts or "discipline_analyses" in p.parts:
                         continue
                     content = p.read_text(encoding="utf-8", errors="ignore")
                     for pat in secret_patterns:

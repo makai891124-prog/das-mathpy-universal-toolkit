@@ -1,0 +1,5361 @@
+{
+  "generated_utc": "2026-12-13T20:39:40Z",
+  "upstream_lean_toolchain": "leanprover/lean4:v4.34.1",
+  "local_lean_toolchain": "leanprover/lean4:v4.36.0",
+  "toolchain_download_note": "elan fetch of v4.34.1 blocked by Windows Schannel SEC_E_UNTRUSTED_ROOT; full 211k static audit + zero-import leaf live Lean 4.36.0 compilation + 91 preprint Python certificate runs executed locally.",
+  "totals": {
+    "total_lean_files": 211642,
+    "total_lean_lines": 38069145,
+    "total_theorems_and_lemmas": 2800455,
+    "total_defs_and_types": 1587941,
+    "total_sorry_occurrences": 631,
+    "total_sorry_files": 456,
+    "total_admit_occurrences": 206,
+    "total_axiom_declarations": 0,
+    "total_axiom_files": 0,
+    "total_native_decide_occurrences": 0,
+    "total_unsafe_declarations": 1,
+    "total_implemented_by_occurrences": 0,
+    "comparator_json_count": 456,
+    "comparator_permitted_axiom_distribution": {
+      "['Classical.choice', 'Quot.sound', 'propext']": 456
+    },
+    "zero_import_oai_leaf_files_found": 7,
+    "zero_import_leaf_tested_lean436": 7,
+    "zero_import_leaf_compiled_ok_lean436": 7,
+    "elapsed_seconds": 102.29
+  },
+  "by_area": {
+    "OAI/NumberTheory": {
+      "files": 42810,
+      "lines": 6098171,
+      "theorems_and_lemmas": 300152,
+      "defs_and_types": 113190,
+      "sorry_occurrences": 0,
+      "sorry_files": 0,
+      "admit_occurrences": 3,
+      "axiom_declarations": 0,
+      "axiom_files": 0,
+      "native_decide_occurrences": 0,
+      "unsafe_declarations": 0,
+      "implemented_by_occurrences": 0,
+      "sample_sorry_files": [],
+      "sample_axiom_files": [],
+      "sample_native_decide_files": []
+    },
+    "OAI/Analysis": {
+      "files": 29461,
+      "lines": 7136354,
+      "theorems_and_lemmas": 621003,
+      "defs_and_types": 781210,
+      "sorry_occurrences": 0,
+      "sorry_files": 0,
+      "admit_occurrences": 0,
+      "axiom_declarations": 0,
+      "axiom_files": 0,
+      "native_decide_occurrences": 0,
+      "unsafe_declarations": 0,
+      "implemented_by_occurrences": 0,
+      "sample_sorry_files": [],
+      "sample_axiom_files": [],
+      "sample_native_decide_files": []
+    },
+    "OAI/AlgebraicGeometry": {
+      "files": 26725,
+      "lines": 2335956,
+      "theorems_and_lemmas": 96290,
+      "defs_and_types": 42084,
+      "sorry_occurrences": 0,
+      "sorry_files": 0,
+      "admit_occurrences": 2,
+      "axiom_declarations": 0,
+      "axiom_files": 0,
+      "native_decide_occurrences": 0,
+      "unsafe_declarations": 0,
+      "implemented_by_occurrences": 0,
+      "sample_sorry_files": [],
+      "sample_axiom_files": [],
+      "sample_native_decide_files": []
+    },
+    "OAI/Geometry": {
+      "files": 17109,
+      "lines": 3387281,
+      "theorems_and_lemmas": 181091,
+      "defs_and_types": 68776,
+      "sorry_occurrences": 0,
+      "sorry_files": 0,
+      "admit_occurrences": 0,
+      "axiom_declarations": 0,
+      "axiom_files": 0,
+      "native_decide_occurrences": 0,
+      "unsafe_declarations": 0,
+      "implemented_by_occurrences": 0,
+      "sample_sorry_files": [],
+      "sample_axiom_files": [],
+      "sample_native_decide_files": []
+    },
+    "OAI/Combinatorics": {
+      "files": 16647,
+      "lines": 5832669,
+      "theorems_and_lemmas": 723899,
+      "defs_and_types": 165929,
+      "sorry_occurrences": 0,
+      "sorry_files": 0,
+      "admit_occurrences": 0,
+      "axiom_declarations": 0,
+      "axiom_files": 0,
+      "native_decide_occurrences": 0,
+      "unsafe_declarations": 0,
+      "implemented_by_occurrences": 0,
+      "sample_sorry_files": [],
+      "sample_axiom_files": [],
+      "sample_native_decide_files": []
+    },
+    "OAI/Computability": {
+      "files": 16254,
+      "lines": 2868710,
+      "theorems_and_lemmas": 127161,
+      "defs_and_types": 92657,
+      "sorry_occurrences": 0,
+      "sorry_files": 0,
+      "admit_occurrences": 82,
+      "axiom_declarations": 0,
+      "axiom_files": 0,
+      "native_decide_occurrences": 0,
+      "unsafe_declarations": 0,
+      "implemented_by_occurrences": 0,
+      "sample_sorry_files": [],
+      "sample_axiom_files": [],
+      "sample_native_decide_files": []
+    },
+    "OAI/Probability": {
+      "files": 12971,
+      "lines": 2263370,
+      "theorems_and_lemmas": 109678,
+      "defs_and_types": 28562,
+      "sorry_occurrences": 0,
+      "sorry_files": 0,
+      "admit_occurrences": 0,
+      "axiom_declarations": 0,
+      "axiom_files": 0,
+      "native_decide_occurrences": 0,
+      "unsafe_declarations": 0,
+      "implemented_by_occurrences": 0,
+      "sample_sorry_files": [],
+      "sample_axiom_files": [],
+      "sample_native_decide_files": []
+    },
+    "OAI/Hierarchy": {
+      "files": 9819,
+      "lines": 1031510,
+      "theorems_and_lemmas": 34749,
+      "defs_and_types": 25362,
+      "sorry_occurrences": 0,
+      "sorry_files": 0,
+      "admit_occurrences": 102,
+      "axiom_declarations": 0,
+      "axiom_files": 0,
+      "native_decide_occurrences": 0,
+      "unsafe_declarations": 0,
+      "implemented_by_occurrences": 0,
+      "sample_sorry_files": [],
+      "sample_axiom_files": [],
+      "sample_native_decide_files": []
+    },
+    "OAI/MathematicalPhysics": {
+      "files": 6736,
+      "lines": 1288257,
+      "theorems_and_lemmas": 244979,
+      "defs_and_types": 81357,
+      "sorry_occurrences": 0,
+      "sorry_files": 0,
+      "admit_occurrences": 0,
+      "axiom_declarations": 0,
+      "axiom_files": 0,
+      "native_decide_occurrences": 0,
+      "unsafe_declarations": 0,
+      "implemented_by_occurrences": 0,
+      "sample_sorry_files": [],
+      "sample_axiom_files": [],
+      "sample_native_decide_files": []
+    },
+    "OAI/GroupTheory": {
+      "files": 4194,
+      "lines": 544272,
+      "theorems_and_lemmas": 22483,
+      "defs_and_types": 10852,
+      "sorry_occurrences": 0,
+      "sorry_files": 0,
+      "admit_occurrences": 0,
+      "axiom_declarations": 0,
+      "axiom_files": 0,
+      "native_decide_occurrences": 0,
+      "unsafe_declarations": 0,
+      "implemented_by_occurrences": 0,
+      "sample_sorry_files": [],
+      "sample_axiom_files": [],
+      "sample_native_decide_files": []
+    },
+    "OAI/Algorithms": {
+      "files": 3977,
+      "lines": 714297,
+      "theorems_and_lemmas": 33421,
+      "defs_and_types": 23953,
+      "sorry_occurrences": 0,
+      "sorry_files": 0,
+      "admit_occurrences": 0,
+      "axiom_declarations": 0,
+      "axiom_files": 0,
+      "native_decide_occurrences": 0,
+      "unsafe_declarations": 0,
+      "implemented_by_occurrences": 0,
+      "sample_sorry_files": [],
+      "sample_axiom_files": [],
+      "sample_native_decide_files": []
+    },
+    "OAI/RepresentationTheory": {
+      "files": 3408,
+      "lines": 605710,
+      "theorems_and_lemmas": 70515,
+      "defs_and_types": 15016,
+      "sorry_occurrences": 0,
+      "sorry_files": 0,
+      "admit_occurrences": 0,
+      "axiom_declarations": 0,
+      "axiom_files": 0,
+      "native_decide_occurrences": 0,
+      "unsafe_declarations": 0,
+      "implemented_by_occurrences": 0,
+      "sample_sorry_files": [],
+      "sample_axiom_files": [],
+      "sample_native_decide_files": []
+    },
+    "OAI/MeasureTheory": {
+      "files": 3000,
+      "lines": 284654,
+      "theorems_and_lemmas": 11554,
+      "defs_and_types": 2461,
+      "sorry_occurrences": 0,
+      "sorry_files": 0,
+      "admit_occurrences": 0,
+      "axiom_declarations": 0,
+      "axiom_files": 0,
+      "native_decide_occurrences": 0,
+      "unsafe_declarations": 0,
+      "implemented_by_occurrences": 0,
+      "sample_sorry_files": [],
+      "sample_axiom_files": [],
+      "sample_native_decide_files": []
+    },
+    "OAI/LinearAlgebra": {
+      "files": 2981,
+      "lines": 693520,
+      "theorems_and_lemmas": 49317,
+      "defs_and_types": 40285,
+      "sorry_occurrences": 0,
+      "sorry_files": 0,
+      "admit_occurrences": 0,
+      "axiom_declarations": 0,
+      "axiom_files": 0,
+      "native_decide_occurrences": 0,
+      "unsafe_declarations": 0,
+      "implemented_by_occurrences": 0,
+      "sample_sorry_files": [],
+      "sample_axiom_files": [],
+      "sample_native_decide_files": []
+    },
+    "OAI/Algebra": {
+      "files": 2155,
+      "lines": 319010,
+      "theorems_and_lemmas": 16500,
+      "defs_and_types": 9509,
+      "sorry_occurrences": 0,
+      "sorry_files": 0,
+      "admit_occurrences": 0,
+      "axiom_declarations": 0,
+      "axiom_files": 0,
+      "native_decide_occurrences": 0,
+      "unsafe_declarations": 0,
+      "implemented_by_occurrences": 0,
+      "sample_sorry_files": [],
+      "sample_axiom_files": [],
+      "sample_native_decide_files": []
+    },
+    "OAI/Yamabe": {
+      "files": 2081,
+      "lines": 351708,
+      "theorems_and_lemmas": 21341,
+      "defs_and_types": 5522,
+      "sorry_occurrences": 0,
+      "sorry_files": 0,
+      "admit_occurrences": 0,
+      "axiom_declarations": 0,
+      "axiom_files": 0,
+      "native_decide_occurrences": 0,
+      "unsafe_declarations": 0,
+      "implemented_by_occurrences": 0,
+      "sample_sorry_files": [],
+      "sample_axiom_files": [],
+      "sample_native_decide_files": []
+    },
+    "OAI/ThreeFlat": {
+      "files": 1683,
+      "lines": 212758,
+      "theorems_and_lemmas": 8148,
+      "defs_and_types": 6489,
+      "sorry_occurrences": 0,
+      "sorry_files": 0,
+      "admit_occurrences": 17,
+      "axiom_declarations": 0,
+      "axiom_files": 0,
+      "native_decide_occurrences": 0,
+      "unsafe_declarations": 0,
+      "implemented_by_occurrences": 0,
+      "sample_sorry_files": [],
+      "sample_axiom_files": [],
+      "sample_native_decide_files": []
+    },
+    "OAI/Optimization": {
+      "files": 1528,
+      "lines": 162425,
+      "theorems_and_lemmas": 6680,
+      "defs_and_types": 5646,
+      "sorry_occurrences": 0,
+      "sorry_files": 0,
+      "admit_occurrences": 0,
+      "axiom_declarations": 0,
+      "axiom_files": 0,
+      "native_decide_occurrences": 0,
+      "unsafe_declarations": 0,
+      "implemented_by_occurrences": 0,
+      "sample_sorry_files": [],
+      "sample_axiom_files": [],
+      "sample_native_decide_files": []
+    },
+    "OAI/Topology": {
+      "files": 1380,
+      "lines": 184852,
+      "theorems_and_lemmas": 9987,
+      "defs_and_types": 3810,
+      "sorry_occurrences": 0,
+      "sorry_files": 0,
+      "admit_occurrences": 0,
+      "axiom_declarations": 0,
+      "axiom_files": 0,
+      "native_decide_occurrences": 0,
+      "unsafe_declarations": 0,
+      "implemented_by_occurrences": 0,
+      "sample_sorry_files": [],
+      "sample_axiom_files": [],
+      "sample_native_decide_files": []
+    },
+    "OAI/CategoryTheory": {
+      "files": 1194,
+      "lines": 534634,
+      "theorems_and_lemmas": 30766,
+      "defs_and_types": 18034,
+      "sorry_occurrences": 0,
+      "sorry_files": 0,
+      "admit_occurrences": 0,
+      "axiom_declarations": 0,
+      "axiom_files": 0,
+      "native_decide_occurrences": 0,
+      "unsafe_declarations": 0,
+      "implemented_by_occurrences": 0,
+      "sample_sorry_files": [],
+      "sample_axiom_files": [],
+      "sample_native_decide_files": []
+    },
+    "OAI/SetTheory": {
+      "files": 1018,
+      "lines": 267467,
+      "theorems_and_lemmas": 10466,
+      "defs_and_types": 4171,
+      "sorry_occurrences": 0,
+      "sorry_files": 0,
+      "admit_occurrences": 0,
+      "axiom_declarations": 0,
+      "axiom_files": 0,
+      "native_decide_occurrences": 0,
+      "unsafe_declarations": 0,
+      "implemented_by_occurrences": 0,
+      "sample_sorry_files": [],
+      "sample_axiom_files": [],
+      "sample_native_decide_files": []
+    },
+    "OAI/AlgebraicTopology": {
+      "files": 755,
+      "lines": 145795,
+      "theorems_and_lemmas": 7868,
+      "defs_and_types": 4076,
+      "sorry_occurrences": 0,
+      "sorry_files": 0,
+      "admit_occurrences": 0,
+      "axiom_declarations": 0,
+      "axiom_files": 0,
+      "native_decide_occurrences": 0,
+      "unsafe_declarations": 0,
+      "implemented_by_occurrences": 0,
+      "sample_sorry_files": [],
+      "sample_axiom_files": [],
+      "sample_native_decide_files": []
+    },
+    "ComparatorChallenges": {
+      "files": 715,
+      "lines": 150128,
+      "theorems_and_lemmas": 2428,
+      "defs_and_types": 11980,
+      "sorry_occurrences": 631,
+      "sorry_files": 456,
+      "admit_occurrences": 0,
+      "axiom_declarations": 0,
+      "axiom_files": 0,
+      "native_decide_occurrences": 0,
+      "unsafe_declarations": 0,
+      "implemented_by_occurrences": 0,
+      "sample_sorry_files": [
+        "lean/ComparatorChallenges/AbhyankarSathaye.lean",
+        "lean/ComparatorChallenges/AffineBernstein.lean",
+        "lean/ComparatorChallenges/AlgebraicIndependenceEPi.lean",
+        "lean/ComparatorChallenges/AlgebraicIndependenceExpPi.lean",
+        "lean/ComparatorChallenges/AlgorithmicThinTrees.lean",
+        "lean/ComparatorChallenges/AmplitudeDamping.lean",
+        "lean/ComparatorChallenges/ArithmeticHierarchy.lean",
+        "lean/ComparatorChallenges/ArnoldCounterexample.lean"
+      ],
+      "sample_axiom_files": [],
+      "sample_native_decide_files": []
+    },
+    "OAI/Dynamics": {
+      "files": 664,
+      "lines": 187428,
+      "theorems_and_lemmas": 9677,
+      "defs_and_types": 2259,
+      "sorry_occurrences": 0,
+      "sorry_files": 0,
+      "admit_occurrences": 0,
+      "axiom_declarations": 0,
+      "axiom_files": 0,
+      "native_decide_occurrences": 0,
+      "unsafe_declarations": 0,
+      "implemented_by_occurrences": 0,
+      "sample_sorry_files": [],
+      "sample_axiom_files": [],
+      "sample_native_decide_files": []
+    },
+    "OAI/ArithmeticGeometry": {
+      "files": 625,
+      "lines": 53230,
+      "theorems_and_lemmas": 1887,
+      "defs_and_types": 880,
+      "sorry_occurrences": 0,
+      "sorry_files": 0,
+      "admit_occurrences": 0,
+      "axiom_declarations": 0,
+      "axiom_files": 0,
+      "native_decide_occurrences": 0,
+      "unsafe_declarations": 0,
+      "implemented_by_occurrences": 0,
+      "sample_sorry_files": [],
+      "sample_axiom_files": [],
+      "sample_native_decide_files": []
+    },
+    "OAI/RingTheory": {
+      "files": 548,
+      "lines": 127343,
+      "theorems_and_lemmas": 6201,
+      "defs_and_types": 3302,
+      "sorry_occurrences": 0,
+      "sorry_files": 0,
+      "admit_occurrences": 0,
+      "axiom_declarations": 0,
+      "axiom_files": 0,
+      "native_decide_occurrences": 0,
+      "unsafe_declarations": 0,
+      "implemented_by_occurrences": 0,
+      "sample_sorry_files": [],
+      "sample_axiom_files": [],
+      "sample_native_decide_files": []
+    },
+    "OAI/DifferentialTopology": {
+      "files": 371,
+      "lines": 58337,
+      "theorems_and_lemmas": 3892,
+      "defs_and_types": 1348,
+      "sorry_occurrences": 0,
+      "sorry_files": 0,
+      "admit_occurrences": 0,
+      "axiom_declarations": 0,
+      "axiom_files": 0,
+      "native_decide_occurrences": 0,
+      "unsafe_declarations": 0,
+      "implemented_by_occurrences": 0,
+      "sample_sorry_files": [],
+      "sample_axiom_files": [],
+      "sample_native_decide_files": []
+    },
+    "OAI/InformationTheory": {
+      "files": 339,
+      "lines": 73047,
+      "theorems_and_lemmas": 4551,
+      "defs_and_types": 1310,
+      "sorry_occurrences": 0,
+      "sorry_files": 0,
+      "admit_occurrences": 0,
+      "axiom_declarations": 0,
+      "axiom_files": 0,
+      "native_decide_occurrences": 0,
+      "unsafe_declarations": 0,
+      "implemented_by_occurrences": 0,
+      "sample_sorry_files": [],
+      "sample_axiom_files": [],
+      "sample_native_decide_files": []
+    },
+    "OAI/GameTheory": {
+      "files": 303,
+      "lines": 109466,
+      "theorems_and_lemmas": 31470,
+      "defs_and_types": 16181,
+      "sorry_occurrences": 0,
+      "sorry_files": 0,
+      "admit_occurrences": 0,
+      "axiom_declarations": 0,
+      "axiom_files": 0,
+      "native_decide_occurrences": 0,
+      "unsafe_declarations": 0,
+      "implemented_by_occurrences": 0,
+      "sample_sorry_files": [],
+      "sample_axiom_files": [],
+      "sample_native_decide_files": []
+    },
+    "OAI/GeometricTopology": {
+      "files": 125,
+      "lines": 17937,
+      "theorems_and_lemmas": 1189,
+      "defs_and_types": 698,
+      "sorry_occurrences": 0,
+      "sorry_files": 0,
+      "admit_occurrences": 0,
+      "axiom_declarations": 0,
+      "axiom_files": 0,
+      "native_decide_occurrences": 0,
+      "unsafe_declarations": 0,
+      "implemented_by_occurrences": 0,
+      "sample_sorry_files": [],
+      "sample_axiom_files": [],
+      "sample_native_decide_files": []
+    },
+    "OAI/ModelTheory": {
+      "files": 43,
+      "lines": 23907,
+      "theorems_and_lemmas": 1021,
+      "defs_and_types": 794,
+      "sorry_occurrences": 0,
+      "sorry_files": 0,
+      "admit_occurrences": 0,
+      "axiom_declarations": 0,
+      "axiom_files": 0,
+      "native_decide_occurrences": 0,
+      "unsafe_declarations": 0,
+      "implemented_by_occurrences": 0,
+      "sample_sorry_files": [],
+      "sample_axiom_files": [],
+      "sample_native_decide_files": []
+    },
+    "OAI/LieTheory": {
+      "files": 6,
+      "lines": 622,
+      "theorems_and_lemmas": 20,
+      "defs_and_types": 0,
+      "sorry_occurrences": 0,
+      "sorry_files": 0,
+      "admit_occurrences": 0,
+      "axiom_declarations": 0,
+      "axiom_files": 0,
+      "native_decide_occurrences": 0,
+      "unsafe_declarations": 0,
+      "implemented_by_occurrences": 0,
+      "sample_sorry_files": [],
+      "sample_axiom_files": [],
+      "sample_native_decide_files": []
+    },
+    "OAI/Tactic": {
+      "files": 5,
+      "lines": 2190,
+      "theorems_and_lemmas": 50,
+      "defs_and_types": 224,
+      "sorry_occurrences": 0,
+      "sorry_files": 0,
+      "admit_occurrences": 0,
+      "axiom_declarations": 0,
+      "axiom_files": 0,
+      "native_decide_occurrences": 0,
+      "unsafe_declarations": 0,
+      "implemented_by_occurrences": 0,
+      "sample_sorry_files": [],
+      "sample_axiom_files": [],
+      "sample_native_decide_files": []
+    },
+    "OAI/HyperbolicObstruction": {
+      "files": 3,
+      "lines": 327,
+      "theorems_and_lemmas": 16,
+      "defs_and_types": 3,
+      "sorry_occurrences": 0,
+      "sorry_files": 0,
+      "admit_occurrences": 0,
+      "axiom_declarations": 0,
+      "axiom_files": 0,
+      "native_decide_occurrences": 0,
+      "unsafe_declarations": 0,
+      "implemented_by_occurrences": 0,
+      "sample_sorry_files": [],
+      "sample_axiom_files": [],
+      "sample_native_decide_files": []
+    },
+    "OAI/FieldTheory": {
+      "files": 2,
+      "lines": 95,
+      "theorems_and_lemmas": 5,
+      "defs_and_types": 1,
+      "sorry_occurrences": 0,
+      "sorry_files": 0,
+      "admit_occurrences": 0,
+      "axiom_declarations": 0,
+      "axiom_files": 0,
+      "native_decide_occurrences": 0,
+      "unsafe_declarations": 0,
+      "implemented_by_occurrences": 0,
+      "sample_sorry_files": [],
+      "sample_axiom_files": [],
+      "sample_native_decide_files": []
+    },
+    "OAI.lean": {
+      "files": 1,
+      "lines": 932,
+      "theorems_and_lemmas": 0,
+      "defs_and_types": 0,
+      "sorry_occurrences": 0,
+      "sorry_files": 0,
+      "admit_occurrences": 0,
+      "axiom_declarations": 0,
+      "axiom_files": 0,
+      "native_decide_occurrences": 0,
+      "unsafe_declarations": 0,
+      "implemented_by_occurrences": 0,
+      "sample_sorry_files": [],
+      "sample_axiom_files": [],
+      "sample_native_decide_files": []
+    },
+    "lakefile.lean": {
+      "files": 1,
+      "lines": 381,
+      "theorems_and_lemmas": 0,
+      "defs_and_types": 8,
+      "sorry_occurrences": 0,
+      "sorry_files": 0,
+      "admit_occurrences": 0,
+      "axiom_declarations": 0,
+      "axiom_files": 0,
+      "native_decide_occurrences": 0,
+      "unsafe_declarations": 1,
+      "implemented_by_occurrences": 0,
+      "sample_sorry_files": [],
+      "sample_axiom_files": [],
+      "sample_native_decide_files": []
+    },
+    "OAI/Analysis.lean": {
+      "files": 1,
+      "lines": 7,
+      "theorems_and_lemmas": 0,
+      "defs_and_types": 0,
+      "sorry_occurrences": 0,
+      "sorry_files": 0,
+      "admit_occurrences": 0,
+      "axiom_declarations": 0,
+      "axiom_files": 0,
+      "native_decide_occurrences": 0,
+      "unsafe_declarations": 0,
+      "implemented_by_occurrences": 0,
+      "sample_sorry_files": [],
+      "sample_axiom_files": [],
+      "sample_native_decide_files": []
+    },
+    "OAI/Geometry.lean": {
+      "files": 1,
+      "lines": 238,
+      "theorems_and_lemmas": 0,
+      "defs_and_types": 0,
+      "sorry_occurrences": 0,
+      "sorry_files": 0,
+      "admit_occurrences": 0,
+      "axiom_declarations": 0,
+      "axiom_files": 0,
+      "native_decide_occurrences": 0,
+      "unsafe_declarations": 0,
+      "implemented_by_occurrences": 0,
+      "sample_sorry_files": [],
+      "sample_axiom_files": [],
+      "sample_native_decide_files": []
+    },
+    "OAI/LinearAlgebra.lean": {
+      "files": 1,
+      "lines": 56,
+      "theorems_and_lemmas": 0,
+      "defs_and_types": 0,
+      "sorry_occurrences": 0,
+      "sorry_files": 0,
+      "admit_occurrences": 0,
+      "axiom_declarations": 0,
+      "axiom_files": 0,
+      "native_decide_occurrences": 0,
+      "unsafe_declarations": 0,
+      "implemented_by_occurrences": 0,
+      "sample_sorry_files": [],
+      "sample_axiom_files": [],
+      "sample_native_decide_files": []
+    },
+    "OAI/MeasureTheory.lean": {
+      "files": 1,
+      "lines": 50,
+      "theorems_and_lemmas": 0,
+      "defs_and_types": 0,
+      "sorry_occurrences": 0,
+      "sorry_files": 0,
+      "admit_occurrences": 0,
+      "axiom_declarations": 0,
+      "axiom_files": 0,
+      "native_decide_occurrences": 0,
+      "unsafe_declarations": 0,
+      "implemented_by_occurrences": 0,
+      "sample_sorry_files": [],
+      "sample_axiom_files": [],
+      "sample_native_decide_files": []
+    },
+    "OAI/Internal": {
+      "files": 1,
+      "lines": 44,
+      "theorems_and_lemmas": 0,
+      "defs_and_types": 2,
+      "sorry_occurrences": 0,
+      "sorry_files": 0,
+      "admit_occurrences": 0,
+      "axiom_declarations": 0,
+      "axiom_files": 0,
+      "native_decide_occurrences": 0,
+      "unsafe_declarations": 0,
+      "implemented_by_occurrences": 0,
+      "sample_sorry_files": [],
+      "sample_axiom_files": [],
+      "sample_native_decide_files": []
+    }
+  },
+  "leaf_compile_receipts": [
+    {
+      "file": "lean/OAI/AlgebraicGeometry/HodgeConjecture/HeckeCycles/ExistentialEnrichment.lean",
+      "ok": true,
+      "rc": 0,
+      "err": ""
+    },
+    {
+      "file": "lean/OAI/Hierarchy/DescentStageVenueDate.lean",
+      "ok": true,
+      "rc": 0,
+      "err": ""
+    },
+    {
+      "file": "lean/OAI/NumberTheory/Transcendence/MumfordTate/EffAG/GoalOf.lean",
+      "ok": true,
+      "rc": 0,
+      "err": ""
+    },
+    {
+      "file": "lean/OAI/Yamabe/Monopole/GaugeAxis.lean",
+      "ok": true,
+      "rc": 0,
+      "err": ""
+    },
+    {
+      "file": "lean/OAI/Yamabe/Monopole/HessianCertificates.lean",
+      "ok": true,
+      "rc": 0,
+      "err": ""
+    },
+    {
+      "file": "lean/OAI/Yamabe/Sobolev/Order.lean",
+      "ok": true,
+      "rc": 0,
+      "err": ""
+    },
+    {
+      "file": "lean/OAI/Yamabe/TorusCap/Divisor/DegreeTriangle.lean",
+      "ok": true,
+      "rc": 0,
+      "err": ""
+    }
+  ],
+  "comparator_challenges": [
+    {
+      "file": "ComparatorChallenges/AbhyankarSathaye.json",
+      "challenge_module": "ComparatorChallenges.AbhyankarSathaye",
+      "solution_module": "OAI.AlgebraicGeometry.AbhyankarSathaye.Counterexample",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/AffineBernstein.json",
+      "challenge_module": "ComparatorChallenges.AffineBernstein",
+      "solution_module": "OAI.Analysis.AffineBernstein.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/AlgebraicIndependenceEPi.json",
+      "challenge_module": "ComparatorChallenges.AlgebraicIndependenceEPi",
+      "solution_module": "OAI.NumberTheory.Transcendence.Exponential.EulerPi",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/AlgebraicIndependenceExpPi.json",
+      "challenge_module": "ComparatorChallenges.AlgebraicIndependenceExpPi",
+      "solution_module": "OAI.NumberTheory.Transcendence.Exponential.EulerPi",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/AlgorithmicThinTrees.json",
+      "challenge_module": "ComparatorChallenges.AlgorithmicThinTrees",
+      "solution_module": "OAI.Combinatorics.ThinTrees.AlgorithmicMain",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/AmplitudeDamping.json",
+      "challenge_module": "ComparatorChallenges.AmplitudeDamping",
+      "solution_module": "OAI.InformationTheory.AmplitudeDamping.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/ArithmeticHierarchy.json",
+      "challenge_module": "ComparatorChallenges.ArithmeticHierarchy",
+      "solution_module": "OAI.Hierarchy.Strict",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/ArnoldCounterexample.json",
+      "challenge_module": "ComparatorChallenges.ArnoldCounterexample",
+      "solution_module": "OAI.Geometry.Arnold.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/ArtinCAT0.json",
+      "challenge_module": "ComparatorChallenges.ArtinCAT0",
+      "solution_module": "OAI.GroupTheory.ArtinCAT0.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/ArtinParabolicIntersections.json",
+      "challenge_module": "ComparatorChallenges.ArtinParabolicIntersections",
+      "solution_module": "OAI.Topology.ArtinGroups.ParabolicIntersections.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/AsymptoticallyMinimalLittlewood.json",
+      "challenge_module": "ComparatorChallenges.AsymptoticallyMinimalLittlewood",
+      "solution_module": "OAI.Analysis.Littlewood.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/AtomicGaussian.json",
+      "challenge_module": "ComparatorChallenges.AtomicGaussian",
+      "solution_module": "OAI.Analysis.Triangular.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/AuslanderReiten.json",
+      "challenge_module": "ComparatorChallenges.AuslanderReiten",
+      "solution_module": "OAI.Algebra.AuslanderReiten.All",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/BackwardIntertwiners.json",
+      "challenge_module": "ComparatorChallenges.BackwardIntertwiners",
+      "solution_module": "OAI.Analysis.BackwardIntertwiners.AlgebraCorollary",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/BalancedBoxRouting.json",
+      "challenge_module": "ComparatorChallenges.BalancedBoxRouting",
+      "solution_module": "OAI.Analysis.BoxTransport.Routing",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/BalancedRyser.json",
+      "challenge_module": "ComparatorChallenges.BalancedRyser",
+      "solution_module": "OAI.Combinatorics.BalancedRyser.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/BalancedThreeStack.json",
+      "challenge_module": "ComparatorChallenges.BalancedThreeStack",
+      "solution_module": "OAI.MathematicalPhysics.NavierStokes.BalancedTransport.MainResult",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/BallPacking.json",
+      "challenge_module": "ComparatorChallenges.BallPacking",
+      "solution_module": "OAI.Geometry.BallPacking.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/BallPackingNecessity.json",
+      "challenge_module": "ComparatorChallenges.BallPackingNecessity",
+      "solution_module": "OAI.Geometry.BallPacking.Necessity.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/BarnetteHamiltonian.json",
+      "challenge_module": "ComparatorChallenges.BarnetteHamiltonian",
+      "solution_module": "OAI.Combinatorics.Hamiltonian.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/BassTorsionFree.json",
+      "challenge_module": "ComparatorChallenges.BassTorsionFree",
+      "solution_module": "OAI.RingTheory.BassTrace.TorsionFree",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/BassTrace.json",
+      "challenge_module": "ComparatorChallenges.BassTrace",
+      "solution_module": "OAI.RingTheory.BassTrace.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/BenjaminiSchramm.json",
+      "challenge_module": "ComparatorChallenges.BenjaminiSchramm",
+      "solution_module": "OAI.Probability.BenjaminiSchramm.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/BernoulliNonflatInSeven.json",
+      "challenge_module": "ComparatorChallenges.BernoulliNonflatInSeven",
+      "solution_module": "OAI.Analysis.BernoulliCone.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/BiholderTransport.json",
+      "challenge_module": "ComparatorChallenges.BiholderTransport",
+      "solution_module": "OAI.Analysis.BiholderTransport.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/BinPackingGap.json",
+      "challenge_module": "ComparatorChallenges.BinPackingGap",
+      "solution_module": "OAI.Computability.BinPacking.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/BinaryEditLower.json",
+      "challenge_module": "ComparatorChallenges.BinaryEditLower",
+      "solution_module": "OAI.Combinatorics.BinaryEdit.BinaryLowerBound",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/BinaryMatching.json",
+      "challenge_module": "ComparatorChallenges.BinaryMatching",
+      "solution_module": "OAI.Computability.MatchingCount.BinarySolve",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/BinarySweep.json",
+      "challenge_module": "ComparatorChallenges.BinarySweep",
+      "solution_module": "OAI.Probability.BinarySweep.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/BipartiteCrossing.json",
+      "challenge_module": "ComparatorChallenges.BipartiteCrossing",
+      "solution_module": "OAI.Combinatorics.Crossing.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/BogomolovPopInjectivity.json",
+      "challenge_module": "ComparatorChallenges.BogomolovPopInjectivity",
+      "solution_module": "OAI.Algebra.BogomolovPop.Injectivity",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/BoltzmannNonuniqueness.json",
+      "challenge_module": "ComparatorChallenges.BoltzmannNonuniqueness",
+      "solution_module": "OAI.MathematicalPhysics.Boltzmann.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/BooneHigman.json",
+      "challenge_module": "ComparatorChallenges.BooneHigman",
+      "solution_module": "OAI.GroupTheory.BooneHigman.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/BorsukNine.json",
+      "challenge_module": "ComparatorChallenges.BorsukNine",
+      "solution_module": "OAI.Geometry.Borsuk.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/BoundedRecovery.json",
+      "challenge_module": "ComparatorChallenges.BoundedRecovery",
+      "solution_module": "OAI.Analysis.ModularRecovery.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/BoundedTreePotentials.json",
+      "challenge_module": "ComparatorChallenges.BoundedTreePotentials",
+      "solution_module": "OAI.Analysis.TreePotential.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/BoundedTreewidthL1.json",
+      "challenge_module": "ComparatorChallenges.BoundedTreewidthL1",
+      "solution_module": "OAI.Combinatorics.TreewidthL1.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/Brenier.json",
+      "challenge_module": "ComparatorChallenges.Brenier",
+      "solution_module": "OAI.Analysis.Brenier.Stability",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/Brennan.json",
+      "challenge_module": "ComparatorChallenges.Brennan",
+      "solution_module": "OAI.Analysis.IntegralMeans.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/BrennanSharp.json",
+      "challenge_module": "ComparatorChallenges.BrennanSharp",
+      "solution_module": "OAI.Analysis.IntegralMeans.SharpEndpoints",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/BufferedIsing.json",
+      "challenge_module": "ComparatorChallenges.BufferedIsing",
+      "solution_module": "OAI.Probability.Ising.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/C0Absorption.json",
+      "challenge_module": "ComparatorChallenges.C0Absorption",
+      "solution_module": "OAI.Analysis.C0Absorption.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/C1EntropyCounterexample.json",
+      "challenge_module": "ComparatorChallenges.C1EntropyCounterexample",
+      "solution_module": "OAI.Dynamics.EntropyCounterexample.Counterexample",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/CHObstruction.json",
+      "challenge_module": "ComparatorChallenges.CHObstruction",
+      "solution_module": "OAI.ModelTheory.Categoricity.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/CKSBondiPenrose.json",
+      "challenge_module": "ComparatorChallenges.CKSBondiPenrose",
+      "solution_module": "OAI.Geometry.Relativity.CKS.ComparatorMain",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/CannonGeometricAction.json",
+      "challenge_module": "ComparatorChallenges.CannonGeometricAction",
+      "solution_module": "OAI.Geometry.Cannon.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/CartierChartCompactnessSupport.json",
+      "challenge_module": "ComparatorChallenges.CartierChartCompactnessSupport",
+      "solution_module": "OAI.AlgebraicGeometry.CartierSections.ChartCompactness",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/Catalan.json",
+      "challenge_module": "ComparatorChallenges.Catalan",
+      "solution_module": "OAI.NumberTheory.Catalan.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/CayleyPercolation.json",
+      "challenge_module": "ComparatorChallenges.CayleyPercolation",
+      "solution_module": "OAI.Probability.UnimodularPercolation.CayleyMain",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/CharacterCriterion.json",
+      "challenge_module": "ComparatorChallenges.CharacterCriterion",
+      "solution_module": "OAI.Analysis.CharacterCriterion.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/CharacterVarietiesAllSeamsSupport.json",
+      "challenge_module": "ComparatorChallenges.CharacterVarietiesAllSeamsSupport",
+      "solution_module": "OAI.AlgebraicGeometry.CharacterVarieties.Seams.ProducedSolution",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/ChoicelessPolynomialTime.json",
+      "challenge_module": "ComparatorChallenges.ChoicelessPolynomialTime",
+      "solution_module": "OAI.ModelTheory.Choiceless.Separation",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/CirculantHadamard.json",
+      "challenge_module": "ComparatorChallenges.CirculantHadamard",
+      "solution_module": "OAI.LinearAlgebra.CirculantHadamard.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/ClassicalABC.json",
+      "challenge_module": "ComparatorChallenges.ClassicalABC",
+      "solution_module": "OAI.NumberTheory.ABC.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/ClassicalON.json",
+      "challenge_module": "ComparatorChallenges.ClassicalON",
+      "solution_module": "OAI.Probability.ClassicalON.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/CliqueFreeLog.json",
+      "challenge_module": "ComparatorChallenges.CliqueFreeLog",
+      "solution_module": "OAI.Combinatorics.CliqueFree.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/CoarseAssembly.json",
+      "challenge_module": "ComparatorChallenges.CoarseAssembly",
+      "solution_module": "OAI.Topology.CoarseAssembly",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/CoboundaryExpanders.json",
+      "challenge_module": "ComparatorChallenges.CoboundaryExpanders",
+      "solution_module": "OAI.Combinatorics.Coboundary.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/CommonBasesFPRAS.json",
+      "challenge_module": "ComparatorChallenges.CommonBasesFPRAS",
+      "solution_module": "OAI.Combinatorics.MatroidCounting.CommonBases",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/CommutingDerivations.json",
+      "challenge_module": "ComparatorChallenges.CommutingDerivations",
+      "solution_module": "OAI.AlgebraicGeometry.CommutingDerivations.OrdinaryExtraMain",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/CompactBanach.json",
+      "challenge_module": "ComparatorChallenges.CompactBanach",
+      "solution_module": "OAI.Geometry.DoublingHilbert.CompactBanach",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/CompleteCrossing.json",
+      "challenge_module": "ComparatorChallenges.CompleteCrossing",
+      "solution_module": "OAI.Combinatorics.CompleteCrossing.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/CompleteCrouzeix.json",
+      "challenge_module": "ComparatorChallenges.CompleteCrouzeix",
+      "solution_module": "OAI.Analysis.NumericalRange.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/ComplexCancellation.json",
+      "challenge_module": "ComparatorChallenges.ComplexCancellation",
+      "solution_module": "OAI.Algebra.AffineCancellation.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/ComplexFourExponentials.json",
+      "challenge_module": "ComparatorChallenges.ComplexFourExponentials",
+      "solution_module": "OAI.NumberTheory.Transcendence.Exponential.FourExponentials",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/ComplexLogarithms.json",
+      "challenge_module": "ComparatorChallenges.ComplexLogarithms",
+      "solution_module": "OAI.NumberTheory.Transcendence.MixedTate.NumericalPeriods",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/Conductivity.json",
+      "challenge_module": "ComparatorChallenges.Conductivity",
+      "solution_module": "OAI.Analysis.Conductivity.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/ConjugatePoints.json",
+      "challenge_module": "ComparatorChallenges.ConjugatePoints",
+      "solution_module": "OAI.Geometry.ConjugatePoints.ThreeManifold",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/ContingencyTables.json",
+      "challenge_module": "ComparatorChallenges.ContingencyTables",
+      "solution_module": "OAI.Combinatorics.ContingencyTables.UnconditionalMain",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/ContinuousCircleWeight.json",
+      "challenge_module": "ComparatorChallenges.ContinuousCircleWeight",
+      "solution_module": "OAI.Analysis.RotationWeights.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/ContinuumCoulombHardness.json",
+      "challenge_module": "ComparatorChallenges.ContinuumCoulombHardness",
+      "solution_module": "OAI.MathematicalPhysics.ContinuumCoulomb.Reduction.Hardness",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/ContinuumTransition.json",
+      "challenge_module": "ComparatorChallenges.ContinuumTransition",
+      "solution_module": "OAI.Probability.ContinuumTransition.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/CoordinateSweeps.json",
+      "challenge_module": "ComparatorChallenges.CoordinateSweeps",
+      "solution_module": "OAI.Probability.CoordinateSweeps.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/CoordinateTrace.json",
+      "challenge_module": "ComparatorChallenges.CoordinateTrace",
+      "solution_module": "OAI.Probability.ThorpRouting.RegularTrace",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/Cotype.json",
+      "challenge_module": "ComparatorChallenges.Cotype",
+      "solution_module": "OAI.Analysis.Cotype.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/CoulombCounterexample.json",
+      "challenge_module": "ComparatorChallenges.CoulombCounterexample",
+      "solution_module": "OAI.Analysis.CoulombTransport.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/CoulombIonization.json",
+      "challenge_module": "ComparatorChallenges.CoulombIonization",
+      "solution_module": "OAI.Analysis.CoulombIonization.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/CoulombRadii.json",
+      "challenge_module": "ComparatorChallenges.CoulombRadii",
+      "solution_module": "OAI.Analysis.CoulombRadii.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/CourtadeKumar.json",
+      "challenge_module": "ComparatorChallenges.CourtadeKumar",
+      "solution_module": "OAI.InformationTheory.BooleanNoise.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/CoveringDensity.json",
+      "challenge_module": "ComparatorChallenges.CoveringDensity",
+      "solution_module": "OAI.Geometry.CoveringDensity.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/CriticalPercolation.json",
+      "challenge_module": "ComparatorChallenges.CriticalPercolation",
+      "solution_module": "OAI.Probability.CriticalPercolation.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/CriticalSK.json",
+      "challenge_module": "ComparatorChallenges.CriticalSK",
+      "solution_module": "OAI.MathematicalPhysics.CriticalSK.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/CriticalSKMixing.json",
+      "challenge_module": "ComparatorChallenges.CriticalSKMixing",
+      "solution_module": "OAI.MathematicalPhysics.CriticalMixing.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/CriticalStripMass.json",
+      "challenge_module": "ComparatorChallenges.CriticalStripMass",
+      "solution_module": "OAI.Combinatorics.StripMass.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/CriticalZ3.json",
+      "challenge_module": "ComparatorChallenges.CriticalZ3",
+      "solution_module": "OAI.Probability.CriticalZ3.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/CrouzeixHilbert.json",
+      "challenge_module": "ComparatorChallenges.CrouzeixHilbert",
+      "solution_module": "OAI.Analysis.Crouzeix.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/CubicTorus.json",
+      "challenge_module": "ComparatorChallenges.CubicTorus",
+      "solution_module": "OAI.Geometry.CubicTorus.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/CurvePeriodApproximation.json",
+      "challenge_module": "ComparatorChallenges.CurvePeriodApproximation",
+      "solution_module": "OAI.NumberTheory.Transcendence.CurvePeriods.ApproximationAndSubspace",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/CurvePeriodSubspace.json",
+      "challenge_module": "ComparatorChallenges.CurvePeriodSubspace",
+      "solution_module": "OAI.NumberTheory.Transcendence.CurvePeriods.ApproximationAndSubspace",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/CycleCliqueRamsey.json",
+      "challenge_module": "ComparatorChallenges.CycleCliqueRamsey",
+      "solution_module": "OAI.Combinatorics.Ramsey.CycleClique.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/CycleDecomposition.json",
+      "challenge_module": "ComparatorChallenges.CycleDecomposition",
+      "solution_module": "OAI.Combinatorics.CycleDecomposition.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/CylinderCovering.json",
+      "challenge_module": "ComparatorChallenges.CylinderCovering",
+      "solution_module": "OAI.Geometry.CylinderCovering.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/DaugavetModuli.json",
+      "challenge_module": "ComparatorChallenges.DaugavetModuli",
+      "solution_module": "OAI.Analysis.Daugavet.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/DefocusingNLS.json",
+      "challenge_module": "ComparatorChallenges.DefocusingNLS",
+      "solution_module": "OAI.MathematicalPhysics.DefocusingNLS.MainTheorems",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/DegreeRigidity.json",
+      "challenge_module": "ComparatorChallenges.DegreeRigidity",
+      "solution_module": "OAI.Computability.DegreeRigidity.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/DeligneDrinfeld.json",
+      "challenge_module": "ComparatorChallenges.DeligneDrinfeld",
+      "solution_module": "OAI.Algebra.Drinfeld.Completion",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/DepthFive.json",
+      "challenge_module": "ComparatorChallenges.DepthFive",
+      "solution_module": "OAI.Algebra.DepthFive.Bounds",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/DepthThree.json",
+      "challenge_module": "ComparatorChallenges.DepthThree",
+      "solution_module": "OAI.Computability.DepthThree.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/DiamondDistortion.json",
+      "challenge_module": "ComparatorChallenges.DiamondDistortion",
+      "solution_module": "OAI.Analysis.DiamondDistortion.Descent",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/DilutedSpin.json",
+      "challenge_module": "ComparatorChallenges.DilutedSpin",
+      "solution_module": "OAI.Probability.DilutedSpin.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/DimensionTenChannel.json",
+      "challenge_module": "ComparatorChallenges.DimensionTenChannel",
+      "solution_module": "OAI.Analysis.Quantum.DimensionTen.Channel",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/DimensionTenPair.json",
+      "challenge_module": "ComparatorChallenges.DimensionTenPair",
+      "solution_module": "OAI.Analysis.Quantum.DimensionTen.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/DirectCrouzeix.json",
+      "challenge_module": "ComparatorChallenges.DirectCrouzeix",
+      "solution_module": "OAI.Analysis.DirectCrouzeix.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/DirectedFeedback.json",
+      "challenge_module": "ComparatorChallenges.DirectedFeedback",
+      "solution_module": "OAI.Computability.DirectedFeedback.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/DirectionalBallisticity.json",
+      "challenge_module": "ComparatorChallenges.DirectionalBallisticity",
+      "solution_module": "OAI.Probability.Ballisticity.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/DirectionalWalk.json",
+      "challenge_module": "ComparatorChallenges.DirectionalWalk",
+      "solution_module": "OAI.Probability.DirectionalWalk.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/DirichletSevenEighths.json",
+      "challenge_module": "ComparatorChallenges.DirichletSevenEighths",
+      "solution_module": "OAI.NumberTheory.DirichletL.Nonvanishing",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/DiscreteLipschitzFree.json",
+      "challenge_module": "ComparatorChallenges.DiscreteLipschitzFree",
+      "solution_module": "OAI.Analysis.LipschitzFree.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/DiskMaximal.json",
+      "challenge_module": "ComparatorChallenges.DiskMaximal",
+      "solution_module": "OAI.Analysis.DiskMaximal.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/Dixmier.json",
+      "challenge_module": "ComparatorChallenges.Dixmier",
+      "solution_module": "OAI.Analysis.Unitarizability.UniverseTransport",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/DixmierAllDiscrete.json",
+      "challenge_module": "ComparatorChallenges.DixmierAllDiscrete",
+      "solution_module": "OAI.Analysis.Unitarizability.AllDiscrete",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/DoublingHilbert.json",
+      "challenge_module": "ComparatorChallenges.DoublingHilbert",
+      "solution_module": "OAI.Geometry.DoublingHilbert.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/DukePrimeDegree.json",
+      "challenge_module": "ComparatorChallenges.DukePrimeDegree",
+      "solution_module": "OAI.NumberTheory.DukePrimeDegree.MainUnconditional",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/DuttaDomain.json",
+      "challenge_module": "ComparatorChallenges.DuttaDomain",
+      "solution_module": "OAI.RingTheory.Multiplicity.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/DyadicAvoidance.json",
+      "challenge_module": "ComparatorChallenges.DyadicAvoidance",
+      "solution_module": "OAI.MeasureTheory.DyadicAvoidance.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/EditApproximation.json",
+      "challenge_module": "ComparatorChallenges.EditApproximation",
+      "solution_module": "OAI.Combinatorics.EditApproximation.Specification.RawBandMain",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/EditDistance.json",
+      "challenge_module": "ComparatorChallenges.EditDistance",
+      "solution_module": "OAI.Combinatorics.EditDistance.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/EffectiveABC.json",
+      "challenge_module": "ComparatorChallenges.EffectiveABC",
+      "solution_module": "OAI.NumberTheory.ABC.Effective.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/EffectiveVojta.json",
+      "challenge_module": "ComparatorChallenges.EffectiveVojta",
+      "solution_module": "OAI.NumberTheory.EffectiveVojta.SolverTheorems",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/EffectiveZilberPink.json",
+      "challenge_module": "ComparatorChallenges.EffectiveZilberPink",
+      "solution_module": "OAI.AlgebraicGeometry.ZilberPink.EffectiveTheorems",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/EgyptianFractions.json",
+      "challenge_module": "ComparatorChallenges.EgyptianFractions",
+      "solution_module": "OAI.NumberTheory.EgyptianFractions.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/EilenbergGanea.json",
+      "challenge_module": "ComparatorChallenges.EilenbergGanea",
+      "solution_module": "OAI.Topology.EilenbergGanea.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/EinsteinFour.json",
+      "challenge_module": "ComparatorChallenges.EinsteinFour",
+      "solution_module": "OAI.Geometry.EinsteinFour.Classification",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/ElasticityUniqueness.json",
+      "challenge_module": "ComparatorChallenges.ElasticityUniqueness",
+      "solution_module": "OAI.MathematicalPhysics.Elasticity.Uniqueness",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/ElementaryPositivity.json",
+      "challenge_module": "ComparatorChallenges.ElementaryPositivity",
+      "solution_module": "OAI.Combinatorics.Chromatic.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/EntangledGames.json",
+      "challenge_module": "ComparatorChallenges.EntangledGames",
+      "solution_module": "OAI.Probability.EntangledGames.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/EntropyPhotonNumber.json",
+      "challenge_module": "ComparatorChallenges.EntropyPhotonNumber",
+      "solution_module": "OAI.InformationTheory.PhotonNumber.Inequality",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/ErdosReciprocal.json",
+      "challenge_module": "ComparatorChallenges.ErdosReciprocal",
+      "solution_module": "OAI.Combinatorics.Progressions.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/EuclideanFiveColor.json",
+      "challenge_module": "ComparatorChallenges.EuclideanFiveColor",
+      "solution_module": "OAI.Geometry.PlaneColoring.Five",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/EuclideanRamsey.json",
+      "challenge_module": "ComparatorChallenges.EuclideanRamsey",
+      "solution_module": "OAI.Combinatorics.EuclideanRamsey.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/EuclideanRamseyCircle.json",
+      "challenge_module": "ComparatorChallenges.EuclideanRamseyCircle",
+      "solution_module": "OAI.Combinatorics.EuclideanRamsey.Circle",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/EuclideanRamseyNine.json",
+      "challenge_module": "ComparatorChallenges.EuclideanRamseyNine",
+      "solution_module": "OAI.Combinatorics.EuclideanRamsey.NineStatement",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/EuclideanRamseyQuadratic.json",
+      "challenge_module": "ComparatorChallenges.EuclideanRamseyQuadratic",
+      "solution_module": "OAI.Combinatorics.EuclideanRamsey.Quadratic",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/EuclideanRamseySpherical.json",
+      "challenge_module": "ComparatorChallenges.EuclideanRamseySpherical",
+      "solution_module": "OAI.Combinatorics.EuclideanRamsey.Spherical",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/EuclideanRamseyTransitive.json",
+      "challenge_module": "ComparatorChallenges.EuclideanRamseyTransitive",
+      "solution_module": "OAI.Combinatorics.EuclideanRamsey.Transitive",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/EvenBarker.json",
+      "challenge_module": "ComparatorChallenges.EvenBarker",
+      "solution_module": "OAI.LinearAlgebra.Barker.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/ExactFourier.json",
+      "challenge_module": "ComparatorChallenges.ExactFourier",
+      "solution_module": "OAI.LinearAlgebra.FiniteFourier.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/ExactInfiniteness.json",
+      "challenge_module": "ComparatorChallenges.ExactInfiniteness",
+      "solution_module": "OAI.Analysis.WeakInfiniteness.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/ExactQuantumFactoring.json",
+      "challenge_module": "ComparatorChallenges.ExactQuantumFactoring",
+      "solution_module": "OAI.Computability.QuantumFactoring.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/ExponentialPowers.json",
+      "challenge_module": "ComparatorChallenges.ExponentialPowers",
+      "solution_module": "OAI.NumberTheory.Transcendence.Exponential.Powers",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/ExtendedRiemannHypothesis.json",
+      "challenge_module": "ComparatorChallenges.ExtendedRiemannHypothesis",
+      "solution_module": "OAI.NumberTheory.ExtendedRiemannHypothesis.FormalConjectures",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/FKCRT.json",
+      "challenge_module": "ComparatorChallenges.FKCRT",
+      "solution_module": "OAI.Probability.FKMaps.Convergence",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/FactorGeneration.json",
+      "challenge_module": "ComparatorChallenges.FactorGeneration",
+      "solution_module": "OAI.Analysis.FactorGeneration.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/FalconerAllDimensions.json",
+      "challenge_module": "ComparatorChallenges.FalconerAllDimensions",
+      "solution_module": "OAI.MeasureTheory.Falconer.Campaign123PlanarFurstenbergProof",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/FillingCoefficient.json",
+      "challenge_module": "ComparatorChallenges.FillingCoefficient",
+      "solution_module": "OAI.Geometry.IntegralFillings.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/FiniteCircle.json",
+      "challenge_module": "ComparatorChallenges.FiniteCircle",
+      "solution_module": "OAI.Combinatorics.FiniteCircle.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/FiniteCongruenceGraph.json",
+      "challenge_module": "ComparatorChallenges.FiniteCongruenceGraph",
+      "solution_module": "OAI.Algebra.Universal.GraphCriterion",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/FiniteEntropySeparation.json",
+      "challenge_module": "ComparatorChallenges.FiniteEntropySeparation",
+      "solution_module": "OAI.Analysis.FreeEntropy.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/FiniteFactor.json",
+      "challenge_module": "ComparatorChallenges.FiniteFactor",
+      "solution_module": "OAI.Analysis.FiniteFactor.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/FinitisticAsymmetry.json",
+      "challenge_module": "ComparatorChallenges.FinitisticAsymmetry",
+      "solution_module": "OAI.Algebra.FinitisticAsymmetry.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/FixedClauseThreshold.json",
+      "challenge_module": "ComparatorChallenges.FixedClauseThreshold",
+      "solution_module": "OAI.Probability.RandomSAT.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/ForcedNavierStokesComputation.json",
+      "challenge_module": "ComparatorChallenges.ForcedNavierStokesComputation",
+      "solution_module": "OAI.MathematicalPhysics.NavierStokes.BalancedTransport.MainResult",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/ForestSpace.json",
+      "challenge_module": "ComparatorChallenges.ForestSpace",
+      "solution_module": "OAI.Analysis.ForestSpace.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/FormulaHitting.json",
+      "challenge_module": "ComparatorChallenges.FormulaHitting",
+      "solution_module": "OAI.Algebra.FormulaHitting.Hitting",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/FoulkesHowe.json",
+      "challenge_module": "ComparatorChallenges.FoulkesHowe",
+      "solution_module": "OAI.RepresentationTheory.FoulkesHowe.Stabilization",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/FourExponentials.json",
+      "challenge_module": "ComparatorChallenges.FourExponentials",
+      "solution_module": "OAI.NumberTheory.Transcendence.Exponential.FourExponentials",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/FourRowPermanent.json",
+      "challenge_module": "ComparatorChallenges.FourRowPermanent",
+      "solution_module": "OAI.Combinatorics.Permanent.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/FourierLLogL.json",
+      "challenge_module": "ComparatorChallenges.FourierLLogL",
+      "solution_module": "OAI.Analysis.FourierLLogL.PaperMain",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/FreeIsing.json",
+      "challenge_module": "ComparatorChallenges.FreeIsing",
+      "solution_module": "OAI.Probability.FreeIsing.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/FreeUniformSpanningForest.json",
+      "challenge_module": "ComparatorChallenges.FreeUniformSpanningForest",
+      "solution_module": "OAI.Probability.SpanningForest.Factor",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/GammaPassage.json",
+      "challenge_module": "ComparatorChallenges.GammaPassage",
+      "solution_module": "OAI.Probability.GammaPassage.Differentiability",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/GaussianFiniteEntropy.json",
+      "challenge_module": "ComparatorChallenges.GaussianFiniteEntropy",
+      "solution_module": "OAI.Probability.Localization.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/GaussianInformation.json",
+      "challenge_module": "ComparatorChallenges.GaussianInformation",
+      "solution_module": "OAI.Probability.GaussianInformation.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/GaussianMoat.json",
+      "challenge_module": "ComparatorChallenges.GaussianMoat",
+      "solution_module": "OAI.NumberTheory.GaussianMoat.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/GaussianPropeller.json",
+      "challenge_module": "ComparatorChallenges.GaussianPropeller",
+      "solution_module": "OAI.Probability.GaussianPropeller.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/GaussianReplacement.json",
+      "challenge_module": "ComparatorChallenges.GaussianReplacement",
+      "solution_module": "OAI.Probability.GaussianReplacement.FiberEquality",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/GeneralMahler.json",
+      "challenge_module": "ComparatorChallenges.GeneralMahler",
+      "solution_module": "OAI.Geometry.Convex.GeneralMahler.Theorem",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/GeneralizedStarHeight.json",
+      "challenge_module": "ComparatorChallenges.GeneralizedStarHeight",
+      "solution_module": "OAI.Computability.StarHeight.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/GotsmanLinial.json",
+      "challenge_module": "ComparatorChallenges.GotsmanLinial",
+      "solution_module": "OAI.Combinatorics.GotsmanLinial.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/GrahamSpherical.json",
+      "challenge_module": "ComparatorChallenges.GrahamSpherical",
+      "solution_module": "OAI.Combinatorics.SphericalRamsey.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/GrothendieckElementaryExpansion.json",
+      "challenge_module": "ComparatorChallenges.GrothendieckElementaryExpansion",
+      "solution_module": "OAI.CategoryTheory.Globular.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/GroupRingDeterminant.json",
+      "challenge_module": "ComparatorChallenges.GroupRingDeterminant",
+      "solution_module": "OAI.Analysis.GroupDeterminants.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/HadamardCubeFiber.json",
+      "challenge_module": "ComparatorChallenges.HadamardCubeFiber",
+      "solution_module": "OAI.LinearAlgebra.Hadamard.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/HadwigerCounterexample.json",
+      "challenge_module": "ComparatorChallenges.HadwigerCounterexample",
+      "solution_module": "OAI.Combinatorics.HadwigerCounterexample.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/HalvingLines.json",
+      "challenge_module": "ComparatorChallenges.HalvingLines",
+      "solution_module": "OAI.Combinatorics.HalvingLines.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/HardSphere.json",
+      "challenge_module": "ComparatorChallenges.HardSphere",
+      "solution_module": "OAI.Analysis.HardSphere.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/HarmonicArtin.json",
+      "challenge_module": "ComparatorChallenges.HarmonicArtin",
+      "solution_module": "OAI.Topology.ArtinGroups.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/HarmonicGrowth.json",
+      "challenge_module": "ComparatorChallenges.HarmonicGrowth",
+      "solution_module": "OAI.Geometry.HarmonicGrowth.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/HeckeArtin.json",
+      "challenge_module": "ComparatorChallenges.HeckeArtin",
+      "solution_module": "OAI.NumberTheory.ExtendedRiemannHypothesis.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/HeckeSevenEighths.json",
+      "challenge_module": "ComparatorChallenges.HeckeSevenEighths",
+      "solution_module": "OAI.NumberTheory.DirichletL.Hecke.Nonvanishing",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/HeilbronnTriangle.json",
+      "challenge_module": "ComparatorChallenges.HeilbronnTriangle",
+      "solution_module": "OAI.Geometry.HeilbronnTriangle.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/Heisenberg.json",
+      "challenge_module": "ComparatorChallenges.Heisenberg",
+      "solution_module": "OAI.MathematicalPhysics.Heisenberg.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/HenonEmden.json",
+      "challenge_module": "ComparatorChallenges.HenonEmden",
+      "solution_module": "OAI.Analysis.HenonEmden.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/HilbertCrouzeix.json",
+      "challenge_module": "ComparatorChallenges.HilbertCrouzeix",
+      "solution_module": "OAI.Analysis.HilbertCrouzeix.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/Hirsch.json",
+      "challenge_module": "ComparatorChallenges.Hirsch",
+      "solution_module": "OAI.Geometry.Hirsch.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/HodgeConjectureCMAbelianVarieties/main.json",
+      "challenge_module": "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.Challenge",
+      "solution_module": "ComparatorChallenges.HodgeConjectureCMAbelianVarieties.Solution",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/HoffmanBasis.json",
+      "challenge_module": "ComparatorChallenges.HoffmanBasis",
+      "solution_module": "OAI.NumberTheory.Transcendence.MixedTate.HoffmanBasis",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/HoneycombBridgeFiniteness.json",
+      "challenge_module": "ComparatorChallenges.HoneycombBridgeFiniteness",
+      "solution_module": "OAI.Combinatorics.HoneycombCorridor.BridgeFiniteness",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/HoneycombBridgeMassSupport.json",
+      "challenge_module": "ComparatorChallenges.HoneycombBridgeMassSupport",
+      "solution_module": "OAI.Combinatorics.HoneycombChords.BridgeMass",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/HoneycombFreeEnergy.json",
+      "challenge_module": "ComparatorChallenges.HoneycombFreeEnergy",
+      "solution_module": "OAI.Probability.Honeycomb.FreeEnergy",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/HotSpots.json",
+      "challenge_module": "ComparatorChallenges.HotSpots",
+      "solution_module": "OAI.Analysis.HotSpots.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/HyperbolicCones.json",
+      "challenge_module": "ComparatorChallenges.HyperbolicCones",
+      "solution_module": "OAI.Analysis.HyperbolicCones.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/HyperbolicObstruction.json",
+      "challenge_module": "ComparatorChallenges.HyperbolicObstruction",
+      "solution_module": "OAI.Geometry.HyperbolicGroups.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/HyperinvariantSubspaces.json",
+      "challenge_module": "ComparatorChallenges.HyperinvariantSubspaces",
+      "solution_module": "OAI.Analysis.Hyperinvariant.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/IndependentProducts.json",
+      "challenge_module": "ComparatorChallenges.IndependentProducts",
+      "solution_module": "OAI.Analysis.ProductSpaces.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/IndependentSets.json",
+      "challenge_module": "ComparatorChallenges.IndependentSets",
+      "solution_module": "OAI.Combinatorics.IndependentSets.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/IndividualStrongInfiniteness.json",
+      "challenge_module": "ComparatorChallenges.IndividualStrongInfiniteness",
+      "solution_module": "OAI.Analysis.CStarAlgebra.PureInfiniteness.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/InfiniteMatroid.json",
+      "challenge_module": "ComparatorChallenges.InfiniteMatroid",
+      "solution_module": "OAI.Combinatorics.InfiniteMatroid.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/InfiniteMatroidCorollaries.json",
+      "challenge_module": "ComparatorChallenges.InfiniteMatroidCorollaries",
+      "solution_module": "OAI.Combinatorics.InfiniteMatroid.Corollaries",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/InterpolatedFactors.json",
+      "challenge_module": "ComparatorChallenges.InterpolatedFactors",
+      "solution_module": "OAI.Analysis.InterpolatedFactors.Interpolation",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/InvariantIsing.json",
+      "challenge_module": "ComparatorChallenges.InvariantIsing",
+      "solution_module": "OAI.Probability.InvariantIsing.Unconditional",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/IrrationalRotation.json",
+      "challenge_module": "ComparatorChallenges.IrrationalRotation",
+      "solution_module": "OAI.Analysis.IrrationalRotation.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/IrrationalTriangleBilliard.json",
+      "challenge_module": "ComparatorChallenges.IrrationalTriangleBilliard",
+      "solution_module": "OAI.Dynamics.TriangleBilliards.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/IsingFiniteness.json",
+      "challenge_module": "ComparatorChallenges.IsingFiniteness",
+      "solution_module": "OAI.Probability.IsingPerceptron.VariationalFiniteness",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/IsometricImmersion.json",
+      "challenge_module": "ComparatorChallenges.IsometricImmersion",
+      "solution_module": "OAI.Geometry.IsometricImmersion.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/Jacobsthal.json",
+      "challenge_module": "ComparatorChallenges.Jacobsthal",
+      "solution_module": "OAI.NumberTheory.Jacobsthal.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/JacobsthalImproved.json",
+      "challenge_module": "ComparatorChallenges.JacobsthalImproved",
+      "solution_module": "OAI.NumberTheory.Jacobsthal.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/JointDickman.json",
+      "challenge_module": "ComparatorChallenges.JointDickman",
+      "solution_module": "OAI.NumberTheory.JointDickman.PaperMain",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/KLInvariance.json",
+      "challenge_module": "ComparatorChallenges.KLInvariance",
+      "solution_module": "OAI.RepresentationTheory.KazhdanLusztig.Invariance",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/KMedianRecovery.json",
+      "challenge_module": "ComparatorChallenges.KMedianRecovery",
+      "solution_module": "OAI.Combinatorics.KMedianRecovery.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/KMedianRefinedRecovery.json",
+      "challenge_module": "ComparatorChallenges.KMedianRefinedRecovery",
+      "solution_module": "OAI.Combinatorics.KMedianRecovery.Refined.Recovery",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/KMedianThreshold.json",
+      "challenge_module": "ComparatorChallenges.KMedianThreshold",
+      "solution_module": "OAI.Combinatorics.KMedian.Threshold",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/KServer.json",
+      "challenge_module": "ComparatorChallenges.KServer",
+      "solution_module": "OAI.Combinatorics.KServer.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/KadisonRingrose.json",
+      "challenge_module": "ComparatorChallenges.KadisonRingrose",
+      "solution_module": "OAI.Analysis.BoundedHochschild.MainResult",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/KadisonSimilarity.json",
+      "challenge_module": "ComparatorChallenges.KadisonSimilarity",
+      "solution_module": "OAI.Analysis.KadisonSimilarity.UnconditionalSimilarity",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/KahlerSplitting.json",
+      "challenge_module": "ComparatorChallenges.KahlerSplitting",
+      "solution_module": "OAI.Geometry.KahlerSplitting.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/KaplanskyDirectFiniteness.json",
+      "challenge_module": "ComparatorChallenges.KaplanskyDirectFiniteness",
+      "solution_module": "OAI.RingTheory.DirectFiniteness.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/KaplanskyFinitelyPresented.json",
+      "challenge_module": "ComparatorChallenges.KaplanskyFinitelyPresented",
+      "solution_module": "OAI.RingTheory.DirectFiniteness.FinitelyPresented",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/KaplanskyQuasitrace.json",
+      "challenge_module": "ComparatorChallenges.KaplanskyQuasitrace",
+      "solution_module": "OAI.Analysis.Kaplansky.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/KaplanskyStableFiniteness.json",
+      "challenge_module": "ComparatorChallenges.KaplanskyStableFiniteness",
+      "solution_module": "OAI.Analysis.Kaplansky.StableFiniteness",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/Kervaire.json",
+      "challenge_module": "ComparatorChallenges.Kervaire",
+      "solution_module": "OAI.GroupTheory.Kervaire.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/KoebeCircleDomains.json",
+      "challenge_module": "ComparatorChallenges.KoebeCircleDomains",
+      "solution_module": "OAI.Analysis.CircleDomains.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/Laughlin.json",
+      "challenge_module": "ComparatorChallenges.Laughlin",
+      "solution_module": "OAI.Analysis.Laughlin.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/LaughlinFock.json",
+      "challenge_module": "ComparatorChallenges.LaughlinFock",
+      "solution_module": "OAI.Analysis.LaughlinFock.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/LaughlinGap.json",
+      "challenge_module": "ComparatorChallenges.LaughlinGap",
+      "solution_module": "OAI.Analysis.LaughlinGap.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/LaughlinPlanar.json",
+      "challenge_module": "ComparatorChallenges.LaughlinPlanar",
+      "solution_module": "OAI.Analysis.Laughlin.UniformGap",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/LiebThirring.json",
+      "challenge_module": "ComparatorChallenges.LiebThirring",
+      "solution_module": "OAI.Analysis.LiebThirring.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/LinearProgramming.json",
+      "challenge_module": "ComparatorChallenges.LinearProgramming",
+      "solution_module": "OAI.Optimization.LinearProgramming.Optimization",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/LipschitzEquivalence.json",
+      "challenge_module": "ComparatorChallenges.LipschitzEquivalence",
+      "solution_module": "OAI.Analysis.LipschitzEquivalence.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/LipschitzHilbert.json",
+      "challenge_module": "ComparatorChallenges.LipschitzHilbert",
+      "solution_module": "OAI.Analysis.LipschitzHilbert.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/ListHadwiger.json",
+      "challenge_module": "ComparatorChallenges.ListHadwiger",
+      "solution_module": "OAI.Combinatorics.ListHadwiger.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/LittleFinitistic.json",
+      "challenge_module": "ComparatorChallenges.LittleFinitistic",
+      "solution_module": "OAI.Algebra.Finitistic.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/LittlewoodFiniteFlatness.json",
+      "challenge_module": "ComparatorChallenges.LittlewoodFiniteFlatness",
+      "solution_module": "OAI.Analysis.Littlewood.FiniteFlatness",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/LocalSmoothing.json",
+      "challenge_module": "ComparatorChallenges.LocalSmoothing",
+      "solution_module": "OAI.Analysis.Fourier.LocalSmoothing.Comparator",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/LogBrunnMinkowski.json",
+      "challenge_module": "ComparatorChallenges.LogBrunnMinkowski",
+      "solution_module": "OAI.Geometry.LogVolume.BrunnMinkowski",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/LogConcaveQuery.json",
+      "challenge_module": "ComparatorChallenges.LogConcaveQuery",
+      "solution_module": "OAI.Probability.LogConcave.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/LogKodairaFiberNegative.json",
+      "challenge_module": "ComparatorChallenges.LogKodairaFiberNegative",
+      "solution_module": "OAI.AlgebraicGeometry.LogKodaira.FiberNegative",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/LogspaceEquality.json",
+      "challenge_module": "ComparatorChallenges.LogspaceEquality",
+      "solution_module": "OAI.Computability.Logspace.Equality",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/MUBSix.json",
+      "challenge_module": "ComparatorChallenges.MUBSix",
+      "solution_module": "OAI.Analysis.MutuallyUnbiased.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/MahlerConjecture.json",
+      "challenge_module": "ComparatorChallenges.MahlerConjecture",
+      "solution_module": "OAI.Analysis.Mahler.MainTheorem",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/MarkovType.json",
+      "challenge_module": "ComparatorChallenges.MarkovType",
+      "solution_module": "OAI.Analysis.MarkovType.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/MassAction.json",
+      "challenge_module": "ComparatorChallenges.MassAction",
+      "solution_module": "OAI.Analysis.MassAction.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/MatchingAffineLift.json",
+      "challenge_module": "ComparatorChallenges.MatchingAffineLift",
+      "solution_module": "OAI.Combinatorics.MatchingPSD.AffineLift",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/MatchingEntropy.json",
+      "challenge_module": "ComparatorChallenges.MatchingEntropy",
+      "solution_module": "OAI.Combinatorics.PerfectMatching.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/MatchingEntropyBounds.json",
+      "challenge_module": "ComparatorChallenges.MatchingEntropyBounds",
+      "solution_module": "OAI.Combinatorics.MatchingEntropy.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/MatchingFPRAS.json",
+      "challenge_module": "ComparatorChallenges.MatchingFPRAS",
+      "solution_module": "OAI.Combinatorics.MatchingCount.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/MatchingPSD.json",
+      "challenge_module": "ComparatorChallenges.MatchingPSD",
+      "solution_module": "OAI.Combinatorics.MatchingPSD.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/MatrixExponent.json",
+      "challenge_module": "ComparatorChallenges.MatrixExponent",
+      "solution_module": "OAI.LinearAlgebra.SpectralBooks.ExactExponent",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/MatrixFields.json",
+      "challenge_module": "ComparatorChallenges.MatrixFields",
+      "solution_module": "OAI.LinearAlgebra.MatrixFields.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/MatrixRemoval.json",
+      "challenge_module": "ComparatorChallenges.MatrixRemoval",
+      "solution_module": "OAI.Combinatorics.MatrixRemoval.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/MatroidProphet.json",
+      "challenge_module": "ComparatorChallenges.MatroidProphet",
+      "solution_module": "OAI.Probability.MatroidProphet.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/MatroidSecretary.json",
+      "challenge_module": "ComparatorChallenges.MatroidSecretary",
+      "solution_module": "OAI.Probability.MatroidSecretary.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/MaximalSeshadriConstants.json",
+      "challenge_module": "ComparatorChallenges.MaximalSeshadriConstants",
+      "solution_module": "OAI.AlgebraicGeometry.Seshadri.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/MemoryPrecision.json",
+      "challenge_module": "ComparatorChallenges.MemoryPrecision",
+      "solution_module": "OAI.Probability.MemoryPrecision.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/MetricEntropyDuality.json",
+      "challenge_module": "ComparatorChallenges.MetricEntropyDuality",
+      "solution_module": "OAI.Analysis.MetricEntropy.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/MetricKMedian.json",
+      "challenge_module": "ComparatorChallenges.MetricKMedian",
+      "solution_module": "OAI.Combinatorics.KMedian.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/MidpointLenses.json",
+      "challenge_module": "ComparatorChallenges.MidpointLenses",
+      "solution_module": "OAI.Analysis.SegmentLenses.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/MinUncut.json",
+      "challenge_module": "ComparatorChallenges.MinUncut",
+      "solution_module": "OAI.Computability.MinUncut.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/MinimalFourTermException.json",
+      "challenge_module": "ComparatorChallenges.MinimalFourTermException",
+      "solution_module": "OAI.NumberTheory.Vojta.Unbounded.Four.MinimalException",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/MultitapeWeakETH.json",
+      "challenge_module": "ComparatorChallenges.MultitapeWeakETH",
+      "solution_module": "OAI.Computability.MultitapeWeakETH.NearRoot",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/Nagata.json",
+      "challenge_module": "ComparatorChallenges.Nagata",
+      "solution_module": "OAI.AlgebraicGeometry.PlaneCurves.Nagata",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/Naimark.json",
+      "challenge_module": "ComparatorChallenges.Naimark",
+      "solution_module": "OAI.Analysis.Naimark.Tracial",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/NavierStokesAlternating.json",
+      "challenge_module": "ComparatorChallenges.NavierStokesAlternating",
+      "solution_module": "OAI.MathematicalPhysics.AlternatingFlow.Development",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/NavierStokesVelocity.json",
+      "challenge_module": "ComparatorChallenges.NavierStokesVelocity",
+      "solution_module": "OAI.MathematicalPhysics.NavierStokes.VelocityDetection.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/NearSquareRootMultiplication.json",
+      "challenge_module": "ComparatorChallenges.NearSquareRootMultiplication",
+      "solution_module": "OAI.Computability.NearSquareRoot.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/NodalLength.json",
+      "challenge_module": "ComparatorChallenges.NodalLength",
+      "solution_module": "OAI.Analysis.NodalLength.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/NoiselessRegression.json",
+      "challenge_module": "ComparatorChallenges.NoiselessRegression",
+      "solution_module": "OAI.Probability.GaussianRegression.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/NuclearUltrapower.json",
+      "challenge_module": "ComparatorChallenges.NuclearUltrapower",
+      "solution_module": "OAI.Analysis.NuclearUltrapower.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/OccupiedOverlap.json",
+      "challenge_module": "ComparatorChallenges.OccupiedOverlap",
+      "solution_module": "OAI.RepresentationTheory.RowColumn.Occupied",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/OddKaplansky.json",
+      "challenge_module": "ComparatorChallenges.OddKaplansky",
+      "solution_module": "OAI.Algebra.OddKaplansky.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/OneTapeSpace.json",
+      "challenge_module": "ComparatorChallenges.OneTapeSpace",
+      "solution_module": "OAI.Computability.SpaceSimulation.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/OneWayLiveness.json",
+      "challenge_module": "ComparatorChallenges.OneWayLiveness",
+      "solution_module": "OAI.Combinatorics.Automata.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/OptimalMaxCut.json",
+      "challenge_module": "ComparatorChallenges.OptimalMaxCut",
+      "solution_module": "OAI.Computability.MaxCut.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/OrdinaryElliott.json",
+      "challenge_module": "ComparatorChallenges.OrdinaryElliott",
+      "solution_module": "OAI.NumberTheory.OrdinaryCorrelations.Elliott.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/OrdinaryTwoPointCorrelations.json",
+      "challenge_module": "ComparatorChallenges.OrdinaryTwoPointCorrelations",
+      "solution_module": "OAI.NumberTheory.TwoPointCorrelations.FinalMain",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/OstmannComplete.json",
+      "challenge_module": "ComparatorChallenges.OstmannComplete",
+      "solution_module": "OAI.NumberTheory.Ostmann.Complete",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/OstmannPrimes.json",
+      "challenge_module": "ComparatorChallenges.OstmannPrimes",
+      "solution_module": "OAI.NumberTheory.Ostmann.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/PadicLogarithms.json",
+      "challenge_module": "ComparatorChallenges.PadicLogarithms",
+      "solution_module": "OAI.NumberTheory.Transcendence.PadicLogarithms.AlgebraicIndependence",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/PadicSchanuel.json",
+      "challenge_module": "ComparatorChallenges.PadicSchanuel",
+      "solution_module": "OAI.NumberTheory.Transcendence.PadicSchanuel.Theorem",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/ParityLifts.json",
+      "challenge_module": "ComparatorChallenges.ParityLifts",
+      "solution_module": "OAI.Combinatorics.ParityLifts.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/PartialPermutation.json",
+      "challenge_module": "ComparatorChallenges.PartialPermutation",
+      "solution_module": "OAI.RepresentationTheory.PartialPermutation.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/PartitionConsistency.json",
+      "challenge_module": "ComparatorChallenges.PartitionConsistency",
+      "solution_module": "OAI.SetTheory.PartitionConsistency.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/PartitionPrinciple.json",
+      "challenge_module": "ComparatorChallenges.PartitionPrinciple",
+      "solution_module": "OAI.SetTheory.PartitionPrinciple.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/PattersonFirstMoment.json",
+      "challenge_module": "ComparatorChallenges.PattersonFirstMoment",
+      "solution_module": "OAI.NumberTheory.CubicMoment.Theta.CubicThetaMains",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/PerceptronFreeEnergy.json",
+      "challenge_module": "ComparatorChallenges.PerceptronFreeEnergy",
+      "solution_module": "OAI.Probability.Perceptron.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/PerfectCompleteness.json",
+      "challenge_module": "ComparatorChallenges.PerfectCompleteness",
+      "solution_module": "OAI.Computability.PerfectCompleteness.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/PeriodicGroup.json",
+      "challenge_module": "ComparatorChallenges.PeriodicGroup",
+      "solution_module": "OAI.GroupTheory.PeriodicGroups.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/PeriodicTilingThree.json",
+      "challenge_module": "ComparatorChallenges.PeriodicTilingThree",
+      "solution_module": "OAI.Geometry.PeriodicTiling.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/PermanentCubic.json",
+      "challenge_module": "ComparatorChallenges.PermanentCubic",
+      "solution_module": "OAI.Algebra.Determinantal.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/PettyProjectionVolume.json",
+      "challenge_module": "ComparatorChallenges.PettyProjectionVolume",
+      "solution_module": "OAI.Geometry.ProjectionBodies.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/PiExponent.json",
+      "challenge_module": "ComparatorChallenges.PiExponent",
+      "solution_module": "OAI.NumberTheory.PiExponent.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/PiPolynomialApproximation.json",
+      "challenge_module": "ComparatorChallenges.PiPolynomialApproximation",
+      "solution_module": "OAI.NumberTheory.Transcendence.CurvePeriods.PiApproximation",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/PinchedKahler.json",
+      "challenge_module": "ComparatorChallenges.PinchedKahler",
+      "solution_module": "OAI.Geometry.Kahler.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/PinnedDistances.json",
+      "challenge_module": "ComparatorChallenges.PinnedDistances",
+      "solution_module": "OAI.Geometry.PinnedDistances.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/PlanarAndersonSpectrum.json",
+      "challenge_module": "ComparatorChallenges.PlanarAndersonSpectrum",
+      "solution_module": "OAI.MathematicalPhysics.PlanarAnderson.Spectrum",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/PlanarFalconer.json",
+      "challenge_module": "ComparatorChallenges.PlanarFalconer",
+      "solution_module": "OAI.MeasureTheory.Falconer.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/PlanarFirstPassage.json",
+      "challenge_module": "ComparatorChallenges.PlanarFirstPassage",
+      "solution_module": "OAI.Probability.FirstPassage.BoundaryCurve",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/PlanarL1.json",
+      "challenge_module": "ComparatorChallenges.PlanarL1",
+      "solution_module": "OAI.Combinatorics.PlanarL1.Embedding",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/PlanarPacking.json",
+      "challenge_module": "ComparatorChallenges.PlanarPacking",
+      "solution_module": "OAI.Analysis.PlanarPacking.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/PlanarUnitDistances.json",
+      "challenge_module": "ComparatorChallenges.PlanarUnitDistances",
+      "solution_module": "OAI.Geometry.UnitDistances.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/PlaneColoring.json",
+      "challenge_module": "ComparatorChallenges.PlaneColoring",
+      "solution_module": "OAI.Geometry.PlaneColoring.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/PolycyclicRecognition.json",
+      "challenge_module": "ComparatorChallenges.PolycyclicRecognition",
+      "solution_module": "OAI.GroupTheory.PolycyclicRecognition.Recognition",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/PosteriorReplicas.json",
+      "challenge_module": "ComparatorChallenges.PosteriorReplicas",
+      "solution_module": "OAI.Probability.PosteriorReplicas.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/PowerFreeValues.json",
+      "challenge_module": "ComparatorChallenges.PowerFreeValues",
+      "solution_module": "OAI.NumberTheory.PowerFree.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/PrimeGaps.json",
+      "challenge_module": "ComparatorChallenges.PrimeGaps",
+      "solution_module": "OAI.NumberTheory.PrimeGaps.RatioCorollary",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/ProductBrown.json",
+      "challenge_module": "ComparatorChallenges.ProductBrown",
+      "solution_module": "OAI.Analysis.BrownMeasure.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/ProjectionCounterexample.json",
+      "challenge_module": "ComparatorChallenges.ProjectionCounterexample",
+      "solution_module": "OAI.Geometry.ProjectionBody.Counterexample",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/ProjectionMoments.json",
+      "challenge_module": "ComparatorChallenges.ProjectionMoments",
+      "solution_module": "OAI.Probability.ProjectionMoments.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/ProjectionVolume.json",
+      "challenge_module": "ComparatorChallenges.ProjectionVolume",
+      "solution_module": "OAI.Geometry.ProjectionVolume.ProductCounterexample",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/QACParity.json",
+      "challenge_module": "ComparatorChallenges.QACParity",
+      "solution_module": "OAI.InformationTheory.QuantumCircuit.Parity",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/QuadricBundles.json",
+      "challenge_module": "ComparatorChallenges.QuadricBundles",
+      "solution_module": "OAI.Geometry.QuadricBundles.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/QuantitativeVanDerWaerden.json",
+      "challenge_module": "ComparatorChallenges.QuantitativeVanDerWaerden",
+      "solution_module": "OAI.Combinatorics.ProgressionColoring.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/QuasiRiemannHypothesis.json",
+      "challenge_module": "ComparatorChallenges.QuasiRiemannHypothesis",
+      "solution_module": "OAI.NumberTheory.DirichletL.Nonvanishing",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/QuinticLienard.json",
+      "challenge_module": "ComparatorChallenges.QuinticLienard",
+      "solution_module": "OAI.Analysis.LienardCycles.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/RadialDensityInterval.json",
+      "challenge_module": "ComparatorChallenges.RadialDensityInterval",
+      "solution_module": "OAI.Probability.RadialTransition.DensityInterval",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/RadialTransition.json",
+      "challenge_module": "ComparatorChallenges.RadialTransition",
+      "solution_module": "OAI.Probability.RadialTransition.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/RamseyFive.json",
+      "challenge_module": "ComparatorChallenges.RamseyFive",
+      "solution_module": "OAI.Combinatorics.RamseyFive.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/RandomizedMeanPayoff.json",
+      "challenge_module": "ComparatorChallenges.RandomizedMeanPayoff",
+      "solution_module": "OAI.Computability.RandomMean.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/RationalHitting.json",
+      "challenge_module": "ComparatorChallenges.RationalHitting",
+      "solution_module": "OAI.Computability.RationalHitting.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/RealL1Renorming.json",
+      "challenge_module": "ComparatorChallenges.RealL1Renorming",
+      "solution_module": "OAI.Analysis.LipschitzFree.Renorming",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/RecursivePotentials.json",
+      "challenge_module": "ComparatorChallenges.RecursivePotentials",
+      "solution_module": "OAI.Analysis.RecursivePotentials.Challenge",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/ReflexiveFixedPoints.json",
+      "challenge_module": "ComparatorChallenges.ReflexiveFixedPoints",
+      "solution_module": "OAI.Analysis.Nonexpansive.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/RegularParity.json",
+      "challenge_module": "ComparatorChallenges.RegularParity",
+      "solution_module": "OAI.InformationTheory.QuantumCircuit.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/RelativeGeneration.json",
+      "challenge_module": "ComparatorChallenges.RelativeGeneration",
+      "solution_module": "OAI.Analysis.RelativeGeneration.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/RiemannZetaValues.json",
+      "challenge_module": "ComparatorChallenges.RiemannZetaValues",
+      "solution_module": "OAI.NumberTheory.Transcendence.MixedTate.RiemannZetaValues",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/RieszQuantitative.json",
+      "challenge_module": "ComparatorChallenges.RieszQuantitative",
+      "solution_module": "OAI.Analysis.RieszRectifiability.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/Rokhlin.json",
+      "challenge_module": "ComparatorChallenges.Rokhlin",
+      "solution_module": "OAI.Dynamics.MultipleMixing.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/RuledCovering.json",
+      "challenge_module": "ComparatorChallenges.RuledCovering",
+      "solution_module": "OAI.Geometry.RuledCovering.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/RyserCovering.json",
+      "challenge_module": "ComparatorChallenges.RyserCovering",
+      "solution_module": "OAI.Combinatorics.Ryser.Construction.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/RyserOddExtensions.json",
+      "challenge_module": "ComparatorChallenges.RyserOddExtensions",
+      "solution_module": "OAI.Combinatorics.Ryser.OddExtensions",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/SATComputability.json",
+      "challenge_module": "ComparatorChallenges.SATComputability",
+      "solution_module": "OAI.Probability.SATComputability.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/SATSharpness.json",
+      "challenge_module": "ComparatorChallenges.SATSharpness",
+      "solution_module": "OAI.Probability.SATVariance.Sharpness",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/SATVariance.json",
+      "challenge_module": "ComparatorChallenges.SATVariance",
+      "solution_module": "OAI.Probability.SATVariance.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/SKBarriers.json",
+      "challenge_module": "ComparatorChallenges.SKBarriers",
+      "solution_module": "OAI.Probability.SKBarriers.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/SKFullSupport.json",
+      "challenge_module": "ComparatorChallenges.SKFullSupport",
+      "solution_module": "OAI.Probability.SKSupport.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/SKHighTemperature.json",
+      "challenge_module": "ComparatorChallenges.SKHighTemperature",
+      "solution_module": "OAI.Probability.SKGap.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/SKRatio.json",
+      "challenge_module": "ComparatorChallenges.SKRatio",
+      "solution_module": "OAI.Probability.SKRatio.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/SKValue.json",
+      "challenge_module": "ComparatorChallenges.SKValue",
+      "solution_module": "OAI.Probability.SKValue.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/SLELowerPositivity.json",
+      "challenge_module": "ComparatorChallenges.SLELowerPositivity",
+      "solution_module": "OAI.Probability.SLE.LowerPositivity",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/Saxl.json",
+      "challenge_module": "ComparatorChallenges.Saxl",
+      "solution_module": "OAI.RepresentationTheory.Saxl.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/Schanuel.json",
+      "challenge_module": "ComparatorChallenges.Schanuel",
+      "solution_module": "OAI.NumberTheory.Transcendence.Schanuel",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/SchanuelDiscrepancies.json",
+      "challenge_module": "ComparatorChallenges.SchanuelDiscrepancies",
+      "solution_module": "OAI.NumberTheory.Transcendence.Schanuel.Discrepancy",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/SecondKahnKalai.json",
+      "challenge_module": "ComparatorChallenges.SecondKahnKalai",
+      "solution_module": "OAI.Combinatorics.GraphThreshold.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/SelfSimilar.json",
+      "challenge_module": "ComparatorChallenges.SelfSimilar",
+      "solution_module": "OAI.MeasureTheory.SelfSimilar.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/SelfSimilarCorollaries.json",
+      "challenge_module": "ComparatorChallenges.SelfSimilarCorollaries",
+      "solution_module": "OAI.MeasureTheory.SelfSimilar.DimensionCorollaries",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/SensitivitySeparation.json",
+      "challenge_module": "ComparatorChallenges.SensitivitySeparation",
+      "solution_module": "OAI.Combinatorics.Sensitivity.Separation",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/SeparableQuotientNegative.json",
+      "challenge_module": "ComparatorChallenges.SeparableQuotientNegative",
+      "solution_module": "OAI.Analysis.SeparableQuotients.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/SeymourSecondNeighborhood.json",
+      "challenge_module": "ComparatorChallenges.SeymourSecondNeighborhood",
+      "solution_module": "OAI.Combinatorics.SecondNeighborhood.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/SharpCAT0Filling.json",
+      "challenge_module": "ComparatorChallenges.SharpCAT0Filling",
+      "solution_module": "OAI.Geometry.CAT0Fillings.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/SharpHigherABC.json",
+      "challenge_module": "ComparatorChallenges.SharpHigherABC",
+      "solution_module": "OAI.NumberTheory.Vojta.Unbounded.SharpHigherAbc",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/SharpLogRamsey.json",
+      "challenge_module": "ComparatorChallenges.SharpLogRamsey",
+      "solution_module": "OAI.Combinatorics.SharpRamsey.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/SharpThreshold.json",
+      "challenge_module": "ComparatorChallenges.SharpThreshold",
+      "solution_module": "OAI.Combinatorics.SharpThreshold.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/ShortEgyptianFractions.json",
+      "challenge_module": "ComparatorChallenges.ShortEgyptianFractions",
+      "solution_module": "OAI.NumberTheory.ShortEgyptian.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/SidorenkoCounterexample.json",
+      "challenge_module": "ComparatorChallenges.SidorenkoCounterexample",
+      "solution_module": "OAI.Combinatorics.Sidorenko.RandomHost",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/SiegelZeros.json",
+      "challenge_module": "ComparatorChallenges.SiegelZeros",
+      "solution_module": "OAI.NumberTheory.SiegelZeros.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/SignedFiniteBand.json",
+      "challenge_module": "ComparatorChallenges.SignedFiniteBand",
+      "solution_module": "OAI.Analysis.SignedDisk.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/SignedSweepMoment.json",
+      "challenge_module": "ComparatorChallenges.SignedSweepMoment",
+      "solution_module": "OAI.Probability.SignedSweeps.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/SimpleAmenable.json",
+      "challenge_module": "ComparatorChallenges.SimpleAmenable",
+      "solution_module": "OAI.GroupTheory.SimpleAmenable.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/SimpleOvergroups.json",
+      "challenge_module": "ComparatorChallenges.SimpleOvergroups",
+      "solution_module": "OAI.GroupTheory.SimpleOvergroups.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/SingleFold.json",
+      "challenge_module": "ComparatorChallenges.SingleFold",
+      "solution_module": "OAI.NumberTheory.SingleFold.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/SingleLatticeCovering.json",
+      "challenge_module": "ComparatorChallenges.SingleLatticeCovering",
+      "solution_module": "OAI.Geometry.LatticeCovering.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/SingletonLoopMatching.json",
+      "challenge_module": "ComparatorChallenges.SingletonLoopMatching",
+      "solution_module": "OAI.Computability.LoopMatching.Endpoint",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/SmoothInitialForm.json",
+      "challenge_module": "ComparatorChallenges.SmoothInitialForm",
+      "solution_module": "OAI.Algebra.Determinantal.InitialForm",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/SmoothObstruction.json",
+      "challenge_module": "ComparatorChallenges.SmoothObstruction",
+      "solution_module": "OAI.Dynamics.SmoothObstruction.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/SmoothPoincare.json",
+      "challenge_module": "ComparatorChallenges.SmoothPoincare",
+      "solution_module": "OAI.Geometry.SmoothPoincare",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/SmoothPoincareClearing.json",
+      "challenge_module": "ComparatorChallenges.SmoothPoincareClearing",
+      "solution_module": "OAI.Geometry.SmoothPoincareClearing",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/SmoothYau.json",
+      "challenge_module": "ComparatorChallenges.SmoothYau",
+      "solution_module": "OAI.Geometry.SmoothYau.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/SnakyCertificate.json",
+      "challenge_module": "ComparatorChallenges.SnakyCertificate",
+      "solution_module": "OAI.Combinatorics.SnakyCertificate.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/SnakyConditional.json",
+      "challenge_module": "ComparatorChallenges.SnakyConditional",
+      "solution_module": "OAI.GameTheory.SnakyConditional.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/SnakyTwentyOne.json",
+      "challenge_module": "ComparatorChallenges.SnakyTwentyOne",
+      "solution_module": "OAI.GameTheory.SnakyTwentyOne.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/SoftChannel204.json",
+      "challenge_module": "ComparatorChallenges.SoftChannel204",
+      "solution_module": "OAI.InformationTheory.SoftChannel.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/SolenoidalSheetPrograms.json",
+      "challenge_module": "ComparatorChallenges.SolenoidalSheetPrograms",
+      "solution_module": "OAI.MathematicalPhysics.SheetFlows.SheetProgram",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/SphericalField.json",
+      "challenge_module": "ComparatorChallenges.SphericalField",
+      "solution_module": "OAI.Probability.SphericalField.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/SpinAngle.json",
+      "challenge_module": "ComparatorChallenges.SpinAngle",
+      "solution_module": "OAI.RepresentationTheory.SpinAngle.TypeAngle",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/SplitTangentIntegrability.json",
+      "challenge_module": "ComparatorChallenges.SplitTangentIntegrability",
+      "solution_module": "OAI.Geometry.SplitTangent.RationalVariation",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/SquareDifference.json",
+      "challenge_module": "ComparatorChallenges.SquareDifference",
+      "solution_module": "OAI.Combinatorics.SquareDifference.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/SquareRootDegree.json",
+      "challenge_module": "ComparatorChallenges.SquareRootDegree",
+      "solution_module": "OAI.Combinatorics.BooleanFunctions.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/StableCoordinateFour.json",
+      "challenge_module": "ComparatorChallenges.StableCoordinateFour",
+      "solution_module": "OAI.AlgebraicGeometry.StableCoordinate.Principal",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/StandardMapComponents.json",
+      "challenge_module": "ComparatorChallenges.StandardMapComponents",
+      "solution_module": "OAI.Dynamics.StandardMap.ComponentsMain",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/StandardMapEntropy.json",
+      "challenge_module": "ComparatorChallenges.StandardMapEntropy",
+      "solution_module": "OAI.Dynamics.StandardMap.EntropyEndpoint",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/StandardMapLyapunov.json",
+      "challenge_module": "ComparatorChallenges.StandardMapLyapunov",
+      "solution_module": "OAI.Dynamics.StandardMap.EntropyLyapunov",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/SteinitzBergstrom.json",
+      "challenge_module": "ComparatorChallenges.SteinitzBergstrom",
+      "solution_module": "OAI.Analysis.Steinitz.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/StrictMeans.json",
+      "challenge_module": "ComparatorChallenges.StrictMeans",
+      "solution_module": "OAI.Analysis.StrictMeans.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/StrongKadisonKastler.json",
+      "challenge_module": "ComparatorChallenges.StrongKadisonKastler",
+      "solution_module": "OAI.Analysis.KadisonKastler.StrongStability",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/StrongThinTree.json",
+      "challenge_module": "ComparatorChallenges.StrongThinTree",
+      "solution_module": "OAI.Combinatorics.ThinTrees.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/StronglyRayleighDPP.json",
+      "challenge_module": "ComparatorChallenges.StronglyRayleighDPP",
+      "solution_module": "OAI.Probability.StrongRayleigh.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/StructuralCrouzeix.json",
+      "challenge_module": "ComparatorChallenges.StructuralCrouzeix",
+      "solution_module": "OAI.Analysis.StructuralCrouzeix.Endpoint",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/SubexponentialSAT.json",
+      "challenge_module": "ComparatorChallenges.SubexponentialSAT",
+      "solution_module": "OAI.Algorithms.SubexponentialSAT.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/SubpolynomialLp.json",
+      "challenge_module": "ComparatorChallenges.SubpolynomialLp",
+      "solution_module": "OAI.Analysis.LpDimension.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/SubsphereCurrent.json",
+      "challenge_module": "ComparatorChallenges.SubsphereCurrent",
+      "solution_module": "OAI.Probability.Subsphere.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/Sunflower.json",
+      "challenge_module": "ComparatorChallenges.Sunflower",
+      "solution_module": "OAI.Combinatorics.Sunflower.FixedBase",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/Superstring.json",
+      "challenge_module": "ComparatorChallenges.Superstring",
+      "solution_module": "OAI.Computability.Superstring.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/SurfaceConeCandidateSupport.json",
+      "challenge_module": "ComparatorChallenges.SurfaceConeCandidateSupport",
+      "solution_module": "OAI.AlgebraicGeometry.SurfaceCones.CandidateRing",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/SurfaceImmersion.json",
+      "challenge_module": "ComparatorChallenges.SurfaceImmersion",
+      "solution_module": "OAI.Geometry.SurfaceImmersion.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/SwitchChain.json",
+      "challenge_module": "ComparatorChallenges.SwitchChain",
+      "solution_module": "OAI.Probability.SwitchChain.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/SymmetricDomains.json",
+      "challenge_module": "ComparatorChallenges.SymmetricDomains",
+      "solution_module": "OAI.Analysis.SymmetricDomains.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/SymmetricMahlerEquality.json",
+      "challenge_module": "ComparatorChallenges.SymmetricMahlerEquality",
+      "solution_module": "OAI.Analysis.Mahler.Classification",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/SymmetricPolar.json",
+      "challenge_module": "ComparatorChallenges.SymmetricPolar",
+      "solution_module": "OAI.Geometry.PolarProducts.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/Tachikawa.json",
+      "challenge_module": "ComparatorChallenges.Tachikawa",
+      "solution_module": "OAI.RingTheory.Tachikawa.Counterexample",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/TalagrandDiscreteConvexity.json",
+      "challenge_module": "ComparatorChallenges.TalagrandDiscreteConvexity",
+      "solution_module": "OAI.Combinatorics.DiscreteConvexity.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/TalagrandExpectationThreshold.json",
+      "challenge_module": "ComparatorChallenges.TalagrandExpectationThreshold",
+      "solution_module": "OAI.Combinatorics.ExpectationThreshold.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/TamingCompatibility.json",
+      "challenge_module": "ComparatorChallenges.TamingCompatibility",
+      "solution_module": "OAI.Geometry.TamingCompatibility.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/ThomasonModelStructures.json",
+      "challenge_module": "ComparatorChallenges.ThomasonModelStructures",
+      "solution_module": "OAI.CategoryTheory.Thomason.RankedFaithfulness",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/ThompsonNonamenability.json",
+      "challenge_module": "ComparatorChallenges.ThompsonNonamenability",
+      "solution_module": "OAI.GroupTheory.Thompson.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/ThorpFirstReciprocal.json",
+      "challenge_module": "ComparatorChallenges.ThorpFirstReciprocal",
+      "solution_module": "OAI.Probability.ThorpShuffle.FirstMain",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/ThorpRemaining.json",
+      "challenge_module": "ComparatorChallenges.ThorpRemaining",
+      "solution_module": "OAI.Probability.ThorpResults.FullDevelopment",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/ThorpRouting.json",
+      "challenge_module": "ComparatorChallenges.ThorpRouting",
+      "solution_module": "OAI.Probability.ThorpRouting.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/ThorpWeightedCompatibility.json",
+      "challenge_module": "ComparatorChallenges.ThorpWeightedCompatibility",
+      "solution_module": "OAI.Probability.ThorpCompatibility.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/ThreeMachine.json",
+      "challenge_module": "ComparatorChallenges.ThreeMachine",
+      "solution_module": "OAI.Computability.Scheduling.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/ThreeStateSupercritical.json",
+      "challenge_module": "ComparatorChallenges.ThreeStateSupercritical",
+      "solution_module": "OAI.Probability.ThreeState.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/ThreeStateTreeClauses.json",
+      "challenge_module": "ComparatorChallenges.ThreeStateTreeClauses",
+      "solution_module": "OAI.Probability.ThreeStateClauses.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/ThreeTorus.json",
+      "challenge_module": "ComparatorChallenges.ThreeTorus",
+      "solution_module": "OAI.Dynamics.ThreeTorus.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/TingleySphereIsometry.json",
+      "challenge_module": "ComparatorChallenges.TingleySphereIsometry",
+      "solution_module": "OAI.Analysis.SphereIsometry.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/TorsionFreeHyperbolic.json",
+      "challenge_module": "ComparatorChallenges.TorsionFreeHyperbolic",
+      "solution_module": "OAI.GroupTheory.Hyperbolic.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/TorsionFreeZeroDivisors.json",
+      "challenge_module": "ComparatorChallenges.TorsionFreeZeroDivisors",
+      "solution_module": "OAI.Algebra.GroupRing.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/TotientAsymptotic.json",
+      "challenge_module": "ComparatorChallenges.TotientAsymptotic",
+      "solution_module": "OAI.NumberTheory.TotientAsymptotic.UnconditionalMain",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/TotientCompanionZero.json",
+      "challenge_module": "ComparatorChallenges.TotientCompanionZero",
+      "solution_module": "OAI.NumberTheory.TotientAsymptotic.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/TraceIdealTransportSupport.json",
+      "challenge_module": "ComparatorChallenges.TraceIdealTransportSupport",
+      "solution_module": "OAI.Analysis.TraceCone.IdealTransport",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/TraceReconstruction.json",
+      "challenge_module": "ComparatorChallenges.TraceReconstruction",
+      "solution_module": "OAI.Probability.TraceReconstruction",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/TranscendentalExpExp.json",
+      "challenge_module": "ComparatorChallenges.TranscendentalExpExp",
+      "solution_module": "OAI.NumberTheory.Transcendence.Exponential.Powers",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/TreeEdit.json",
+      "challenge_module": "ComparatorChallenges.TreeEdit",
+      "solution_module": "OAI.Combinatorics.TreeEdit.TorusLowerBound",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/TriangleFace.json",
+      "challenge_module": "ComparatorChallenges.TriangleFace",
+      "solution_module": "OAI.Combinatorics.TriangleFace.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/TriangleRemoval.json",
+      "challenge_module": "ComparatorChallenges.TriangleRemoval",
+      "solution_module": "OAI.Combinatorics.TriangleRemoval.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/TriangularCovering.json",
+      "challenge_module": "ComparatorChallenges.TriangularCovering",
+      "solution_module": "OAI.Geometry.TriangularCovering.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/TriangularEnergy.json",
+      "challenge_module": "ComparatorChallenges.TriangularEnergy",
+      "solution_module": "OAI.Analysis.Triangular.Energy.Universal",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/TriangularGaussian.json",
+      "challenge_module": "ComparatorChallenges.TriangularGaussian",
+      "solution_module": "OAI.Analysis.Triangular.GaussianMinorants",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/TriangularHilbert.json",
+      "challenge_module": "ComparatorChallenges.TriangularHilbert",
+      "solution_module": "OAI.Analysis.TriangularHilbert.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/TruffetCounterexample.json",
+      "challenge_module": "ComparatorChallenges.TruffetCounterexample",
+      "solution_module": "OAI.Optimization.Tropical.TruffetCounterexample",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/TruncatedVojta.json",
+      "challenge_module": "ComparatorChallenges.TruncatedVojta",
+      "solution_module": "OAI.NumberTheory.Vojta.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/TwoWayComplementation.json",
+      "challenge_module": "ComparatorChallenges.TwoWayComplementation",
+      "solution_module": "OAI.Combinatorics.TwoWayAutomata.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/TwoWayDeterminization.json",
+      "challenge_module": "ComparatorChallenges.TwoWayDeterminization",
+      "solution_module": "OAI.Combinatorics.TwoWayAutomata.ExplicitFamily",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/TypeSystemNormalization.json",
+      "challenge_module": "ComparatorChallenges.TypeSystemNormalization",
+      "solution_module": "OAI.Computability.TypeSystem.Normalization",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/UnboundedVojta.json",
+      "challenge_module": "ComparatorChallenges.UnboundedVojta",
+      "solution_module": "OAI.NumberTheory.Vojta.Unbounded.RelativeTruncatedHeight",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/UniformCommutator.json",
+      "challenge_module": "ComparatorChallenges.UniformCommutator",
+      "solution_module": "OAI.Analysis.Commutator.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/UniformFourier.json",
+      "challenge_module": "ComparatorChallenges.UniformFourier",
+      "solution_module": "OAI.Computability.FourierTransform.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/UniformGamma.json",
+      "challenge_module": "ComparatorChallenges.UniformGamma",
+      "solution_module": "OAI.Analysis.TracialSplitting.Challenge",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/UniformKServer.json",
+      "challenge_module": "ComparatorChallenges.UniformKServer",
+      "solution_module": "OAI.Combinatorics.UniformKServer.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/UniformSparsestCut.json",
+      "challenge_module": "ComparatorChallenges.UniformSparsestCut",
+      "solution_module": "OAI.Combinatorics.SparsestCut.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/UniqueGamesTheorem.json",
+      "challenge_module": "ComparatorChallenges.UniqueGamesTheorem",
+      "solution_module": "OAI.Computability.UniqueGames.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/UniversalFInfinity.json",
+      "challenge_module": "ComparatorChallenges.UniversalFInfinity",
+      "solution_module": "OAI.GroupTheory.UniversalGroup.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/UniversalTensorSquares.json",
+      "challenge_module": "ComparatorChallenges.UniversalTensorSquares",
+      "solution_module": "OAI.RepresentationTheory.UniversalSquare.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/VPVNP.json",
+      "challenge_module": "ComparatorChallenges.VPVNP",
+      "solution_module": "OAI.Computability.VPVNP.ClassSeparation",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/VariableWL.json",
+      "challenge_module": "ComparatorChallenges.VariableWL",
+      "solution_module": "OAI.Combinatorics.VariableWL.Completeness",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/VelocityHemisphere.json",
+      "challenge_module": "ComparatorChallenges.VelocityHemisphere",
+      "solution_module": "OAI.Probability.Ballisticity.VelocityHemisphere",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/VertexAlgebraNet.json",
+      "challenge_module": "ComparatorChallenges.VertexAlgebraNet",
+      "solution_module": "OAI.RepresentationTheory.VertexAlgebra.MinimalComparator",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/VertexCover.json",
+      "challenge_module": "ComparatorChallenges.VertexCover",
+      "solution_module": "OAI.Computability.VertexCover.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/VlasovMaxwell.json",
+      "challenge_module": "ComparatorChallenges.VlasovMaxwell",
+      "solution_module": "OAI.Analysis.VlasovMaxwell.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/WLIdentification.json",
+      "challenge_module": "ComparatorChallenges.WLIdentification",
+      "solution_module": "OAI.Computability.WLIdentification.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/WeakHessian.json",
+      "challenge_module": "ComparatorChallenges.WeakHessian",
+      "solution_module": "OAI.Geometry.WeakHessian.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/WeakMTWGlobalSupport.json",
+      "challenge_module": "ComparatorChallenges.WeakMTWGlobalSupport",
+      "solution_module": "OAI.Geometry.WeakMTW.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/WeightedSweepMoments.json",
+      "challenge_module": "ComparatorChallenges.WeightedSweepMoments",
+      "solution_module": "OAI.Probability.CubeShuffle.WeightedMoments",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/WeisfeilerLeman.json",
+      "challenge_module": "ComparatorChallenges.WeisfeilerLeman",
+      "solution_module": "OAI.Computability.WeisfeilerLeman.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/WitnessedChoice.json",
+      "challenge_module": "ComparatorChallenges.WitnessedChoice",
+      "solution_module": "OAI.Computability.WitnessedChoice.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/YamabeFamily.json",
+      "challenge_module": "ComparatorChallenges.YamabeFamily",
+      "solution_module": "OAI.Yamabe.Family",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/YauCounterexample.json",
+      "challenge_module": "ComparatorChallenges.YauCounterexample",
+      "solution_module": "OAI.Geometry.NodalSets.Main",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    {
+      "file": "ComparatorChallenges/ZagierMZV.json",
+      "challenge_module": "ComparatorChallenges.ZagierMZV",
+      "solution_module": "OAI.NumberTheory.Transcendence.MixedTate.ZagierMZV",
+      "permitted_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    }
+  ],
+  "admit_tactic_calls_verified": 0,
+  "admit_token_note": "All 206 regex matches for token 'admit' inside OAI/ are benign Lean identifiers/defs/parameters (e.g. ticket admission functions), with 0 actual 'admit' tactic calls."
+}

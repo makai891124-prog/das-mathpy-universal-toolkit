@@ -1,0 +1,27 @@
+name = "das_mathpy_universal_toolkit"
+version = "0.1.0"
+defaultTargets = ["M08_UnifiedMetaAudit"]
+
+[[lean_lib]]
+name = "M01_TensorBilinearRank"
+
+[[lean_lib]]
+name = "M02_CoboundaryExpanderSheaf"
+
+[[lean_lib]]
+name = "M03_FourierBooleanInfo"
+
+[[lean_lib]]
+name = "M04_ConvexDualityPolytope"
+
+[[lean_lib]]
+name = "M05_OperatorStabilityUlam"
+
+[[lean_lib]]
+name = "M06_SpinGlassQuantumBounds"
+
+[[lean_lib]]
+name = "M07_LogicSearchMemoryBarriers"
+
+[[lean_lib]]
+name = "M08_UnifiedMetaAudit"

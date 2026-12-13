@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "das-mathpy-universal-toolkit"
+version = "0.1.0"
+description = "Exhaustive 379-family OpenAI mathpy cross-validation audit & 8-module unconditionally Lean 4.36.0 verified Universal Mathematical Structure Toolkit for Super-AGI engineering"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.24",
+    "scipy>=1.11",
+]
+
+[project.optional-dependencies]
+paper = [
+    "matplotlib>=3.7",
+    "pymupdf>=1.24",
+]
+gpu = [
+    "torch>=2.3",
+]
+
+[project.scripts]
+das-math-toolkit = "das_math_toolkit.agi_meta_orchestrator:main"
+
+[tool.setuptools.packages.find]
+include = ["das_math_toolkit*"]

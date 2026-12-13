@@ -1,0 +1,21 @@
+# Build & cache artifacts
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+dist/
+build/
+
+# Lean 4 Lake build cache (reproducible via `lake build`)
+lean/.lake/
+
+# Temporary monograph build previews
+paper/_preview_p*.png
+paper/_tmp_*.pdf
+
+# Pre-reconciliation intermediate workflow shards (superseded by reconciled ground-truth master JSON)
+results/discipline_inputs/
+results/discipline_analyses/
+results/discipline_manifest.json
+results/mathpy_full_catalog.json
+results/mathpy_enriched_catalog.json

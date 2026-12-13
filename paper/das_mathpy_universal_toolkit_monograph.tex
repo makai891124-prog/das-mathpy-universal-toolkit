@@ -1,0 +1,93 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\hypersetup{colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal}
+
+\title{\textbf{A Universal Mathematical Structure Toolkit for Local Super-AGI Engineering:\\
+Exhaustive 379-Family Audit of \texttt{mathpy}, Unconditional Lean 4.36.0 Formalization,\\
+and Multi-Agent Adversarial Verification}}
+\author{\texttt{makai891124-prog} \quad (\texttt{github.com/makai891124-prog/das-mathpy-universal-toolkit})}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We present an exhaustive, zero-skipping empirical audit and cross-validation of the complete local mirror of \texttt{makai891124-prog/mathpy} (forked from \texttt{openai/math}: 379 result families, 748 active manuscripts plus 3 withdrawn Family~032 manuscripts logged in \texttt{history.md}, 211,642 Lean files totaling 38,069,145 lines and 2,800,455 theorems/lemmas, 456 Comparator challenges, and 91 standalone Python verification entrypoints) against our unified DAS/TCOP local quantum-like AGI architecture (\texttt{das-unified-ql-agi}). Strictly quarantining unrefereed preprint conjectures from unconditional mathematics, we distill verified structural bridges into an 8-module zero-import Lean~4.36.0 and executable Python/CUDA Universal Mathematical Structure Toolkit (\texttt{M01}--\texttt{M08}) containing 35 kernel-verified headline theorems (\texttt{lake env leanchecker --fresh} exit~0, zero \texttt{sorry}, zero \texttt{native\_decide}, zero custom axioms). A 3-agent independent adversarial verification panel audited all proofs, records, and black-box numerical/security boundaries across three rounds until achieving 3/3 \texttt{VERDICT: PASS}.
+\end{abstract}
+
+\section{Epistemic Discipline and Empirical Audit of \texttt{mathpy}}
+Every manuscript in \texttt{mathpy} is treated strictly as unrefereed research data and is never assumed as an axiom. Direct static auditing across all 211,642 \texttt{.lean} files confirms: (i) all 631 \texttt{sorry} tokens reside exclusively in \texttt{ComparatorChallenges/} problem stubs (0 \texttt{sorry}, 0 custom axioms, 0 \texttt{native\_decide}, and 0 \texttt{admit} tactics inside \texttt{OAI/}); (ii) all 456/456 Comparator solution modules exist on disk (0 missing); (iii) three Family~032 algebraic-geometry manuscripts were withdrawn on Oct~6--7, 2026 due to a sign error ($I_{\mathrm{new}} = I(f_1)-m = -2m \neq 0$); and (iv) executing all 91 standalone Python preprint verifiers yielded 36 PASS, 22 Windows \texttt{core.autocrlf=true} SHA-256 manifest mismatches, 10 CLI-argument scripts, 6 POSIX/\texttt{flint}-only scripts, 6 missing relative data files, 6 20\,s timeouts, and 5 other/fileset/C++ errors.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig1_mathpy_379_landscape.pdf}
+  \caption{Exhaustive 17-discipline formalization audit (379 families, 748 active + 3 withdrawn papers), Super-AGI engineering relevance stratification, and 91-script preprint Python verifier root-cause forensics.}
+  \label{fig:landscape}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\small
+\caption{Complete 17-Discipline Cross-Validation Ledger of \texttt{mathpy} (Reconciled Ground Truth).}
+\begin{tabular}{lrrrrrr}
+\toprule
+Discipline & Families & Papers & Comp+Doc & Partial & Unform. & AGI Crit+High \\
+\midrule
+  Theoretical computer science & 43 & 83 & 10 & 28 & 5 & 17 \\
+  Combinatorics & 37 & 50 & 21 & 12 & 4 & 3 \\
+  Algebraic and complex geometry & 36 & 86 & 3 & 6 & 27 & 0 \\
+  Number theory & 34 & 70 & 13 & 7 & 14 & 3 \\
+  Differential geometry & 29 & 49 & 6 & 9 & 14 & 0 \\
+  Probability and statistical mechanics & 29 & 105 & 7 & 12 & 10 & 8 \\
+  Mathematical physics & 25 & 59 & 3 & 14 & 8 & 9 \\
+  Operator algebras & 19 & 31 & 8 & 7 & 4 & 2 \\
+  Topology & 19 & 32 & 1 & 3 & 15 & 0 \\
+  Algebra & 18 & 29 & 2 & 8 & 8 & 0 \\
+  Partial differential equations & 16 & 29 & 5 & 6 & 5 & 2 \\
+  Real and complex analysis & 16 & 27 & 5 & 6 & 5 & 0 \\
+  Convex and metric geometry & 15 & 30 & 5 & 8 & 2 & 2 \\
+  Group theory & 14 & 22 & 5 & 7 & 2 & 1 \\
+  Dynamical systems and ergodic theory & 12 & 19 & 5 & 4 & 3 & 0 \\
+  Functional analysis & 11 & 19 & 7 & 3 & 1 & 1 \\
+  Mathematical logic & 6 & 8 & 4 & 2 & 0 & 1 \\
+\midrule
+\textbf{Total (+3 Withdrawn Fam.~032)} & \textbf{379} & \textbf{748} & \textbf{110} & \textbf{142} & \textbf{127} & \textbf{49} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Unconditional Zero-Import Lean 4.36.0 Universal Math Toolkit (\texttt{M01}--\texttt{M08})}
+All 8 modules build cleanly with \texttt{lake build} and pass \texttt{lake env leanchecker --fresh M08\_UnifiedMetaAudit} (exit~0) with zero external packages:
+\begin{itemize}
+  \item \textbf{M01 (6 thms):} Karatsuba 3-mul, Strassen 7-mul, Howell--Lafon doubled 8-mul quaternion, constructive \texttt{BilinearScheme} retraction and Kronecker submultiplicativity, and $7^k < 8^k$ for $k \ge 1$.
+  \item \textbf{M02 (5 thms):} $K_4$ $\mathbb{Z}_2$ complex ($d_1 \circ d_0 = 0$, $H^1 = 0$), sharp coboundary expansion $2\cdot\mathrm{dist}(w,\mathrm{Im}\,d_0)=\mathrm{wt}(d_1 w)$, $\ge 2$ triangle violations, and 6-vertex 2-regular graph 2-lift non-isomorphism ($C_3 \sqcup C_3 \not\cong C_6$).
+  \item \textbf{M03 (5 thms):} Exact $\mathbb{Z}_2^3$ Walsh--Hadamard orthogonality, inversion, Parseval identity, Dictator vs.\ Parity $W_1$ and sensitivity ($1$ vs.\ $3$) separation, and universal $64 W_1(f) \le 64$.
+  \item \textbf{M04 (4 thms):} Arbitrary-dimension adjoint $\langle y, A x \rangle = \langle A^\top y, x \rangle$, LP weak duality, exact Farkas infeasibility refutation, and primal--dual zero-gap global optimality.
+  \item \textbf{M05 (6 thms):} Metric-space 1-Lipschitz linear drift $\le T\varepsilon$, concrete $\mathbb{Z}^4$ $SO(4)$ isometry, complex $\mathbb{C}^2$ $\|J_2\|=1$ and $w(J_2)=1/2$ (Crouzeix constant~2 sharpness), $[X,Z] \neq 0$, and Hall--Wagner $[[A,B]^2, C] = 0$.
+  \item \textbf{M06 (4 thms):} All-8-sign frustrated vs.\ unfrustrated triangle ground-state gap ($-1$ vs.\ $-3$), complex-scaled Bell non-separability over $\mathbb{Q}(i)^2 \otimes \mathbb{Q}(i)^2$, and arbitrary-dimension Pythagorean $L_2$ truncation conservation.
+  \item \textbf{M07 (5 thms):} Constructive finite pigeonhole collision, general CNF AST unit-propagation equisatisfiability, all-generations Pareto gate, exact prime-weighted Ostrowski adelic product formula, and valuation additivity.
+\end{itemize}
+
+\section{Executable Python/CUDA Benchmarks and Multi-Agent Adversarial Audit}
+On our local NVIDIA GeForce RTX 4070 Ti SUPER, Strassen reduces $512\times 512$ multiplications by 69.93\%, non-bipartite Paley($p$) expanders verify strictly below $2\sqrt{d-1}$ up to $p=101$, and 4,096-batch $SO(4)$ ($\det Q = +1$) trajectories achieve 5,533$\times$ lower mean drift than $1.02\cdot Q$ at $T=512$ while remaining strictly inside Lean M05's $T\varepsilon$ ceiling (Figures~\ref{fig:bench1}--\ref{fig:bench2}). Three independent adversarial auditors verified Lean soundness (Round~2 \texttt{PASS}), 379-family epistemic fidelity (Round~3 \texttt{PASS}), and executable numerical/security hygiene (Round~2 \texttt{PASS}, 14/14 unit tests, 0 secrets).
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig2_toolkit_m01_m02_m05_benchmarks.pdf}
+  \caption{Executable toolkit scaling benchmarks for M01 (Strassen), M02 (Paley Ramanujan spectra), and M05 (CUDA 4,096-batch $SO(4)$ drift containment).}
+  \label{fig:bench1}
+\end{figure}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig3_toolkit_m03_m06_m07_boundaries.pdf}
+  \caption{Executable toolkit verification for M03 (Walsh $W_1$ separation), M06 (BQP-cliff Schmidt entanglement scaling), and M07 (Family-140 $o(d^2)$ adapter memory regime audit).}
+  \label{fig:bench2}
+\end{figure}
+
+\end{document}

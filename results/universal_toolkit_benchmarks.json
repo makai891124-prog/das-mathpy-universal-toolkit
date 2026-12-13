@@ -1,0 +1,646 @@
+{
+  "generated_utc": "2026-12-13T21:13:38Z",
+  "core_7_modules": {
+    "generated_utc": "2026-12-13T21:13:35Z",
+    "all_7_modules_passed": true,
+    "elapsed_s": 0.479,
+    "receipt_sha256": "6248e4fa7acc3900876fa84458db0a97b3a21d71620acbdd4c2e6965ab08a010",
+    "modules": {
+      "M01_tensor_bilinear_rank": {
+        "karatsuba_complex_muls": 3,
+        "howell_lafon_quat_muls": 8,
+        "howell_lafon_max_err_1000_trials": 2.6645352591003757e-15,
+        "strassen_64x64_max_err": 6.45705711121991e-13,
+        "strassen_64x64_muls": 117649,
+        "naive_64x64_muls": 262144,
+        "strassen_mul_reduction_pct": 55.12,
+        "cd_bilinear_ranks": {
+          "R": 1,
+          "C": 3,
+          "H": 8,
+          "O_upper": 32,
+          "S_upper": 128
+        },
+        "passed": true
+      },
+      "M02_coboundary_and_ramanujan": {
+        "k4_coboundary_expansion": {
+          "complex": "K_4",
+          "vertices": 4,
+          "edges": 6,
+          "triangles": 4,
+          "exact_coboundaries": 8,
+          "inconsistent_1cochains": 56,
+          "min_triangle_violations_on_inconsistent": 2,
+          "coboundary_expansion_constant_h1": 2.0,
+          "passed": true
+        },
+        "k5_coboundary_expansion": {
+          "complex": "K_5",
+          "vertices": 5,
+          "edges": 10,
+          "triangles": 10,
+          "exact_coboundaries": 16,
+          "inconsistent_1cochains": 1008,
+          "min_triangle_violations_on_inconsistent": 3,
+          "coboundary_expansion_constant_h1": 1.666667,
+          "passed": true
+        },
+        "paley13_ramanujan": {
+          "graph": "Paley(13)",
+          "vertices": 13,
+          "degree_d": 6,
+          "lambda_nontrivial_max": 2.302776,
+          "ramanujan_bound_2sqrt_dm1": 4.472136,
+          "spectral_gap": 3.697224,
+          "is_nonbipartite": true,
+          "is_ramanujan": true,
+          "passed": true
+        },
+        "paley29_ramanujan": {
+          "graph": "Paley(29)",
+          "vertices": 29,
+          "degree_d": 14,
+          "lambda_nontrivial_max": 3.192582,
+          "ramanujan_bound_2sqrt_dm1": 7.211103,
+          "spectral_gap": 10.807418,
+          "is_nonbipartite": true,
+          "is_ramanujan": true,
+          "passed": true
+        },
+        "passed": true
+      },
+      "M03_walsh_boolean_info": {
+        "n_bits": 6,
+        "dictator": {
+          "n_bits": 6,
+          "parseval_err": 0.0,
+          "degree1_energy_W1": 1.0,
+          "total_influence": 1.0,
+          "fourier_degree": 1,
+          "max_sensitivity": 1
+        },
+        "majority": {
+          "n_bits": 6,
+          "parseval_err": 0.0,
+          "degree1_energy_W1": 0.585938,
+          "total_influence": 1.875,
+          "fourier_degree": 6,
+          "max_sensitivity": 4
+        },
+        "parity": {
+          "n_bits": 6,
+          "parseval_err": 0.0,
+          "degree1_energy_W1": 0.0,
+          "total_influence": 6.0,
+          "fourier_degree": 6,
+          "max_sensitivity": 6
+        },
+        "dictator_maximizes_W1": true,
+        "passed": true
+      },
+      "M04_convex_duality_polytope": {
+        "feasible_lp_certificate": {
+          "status": "OPTIMAL_CERTIFIED",
+          "primal_x": [
+            50.0,
+            0.0,
+            0.0
+          ],
+          "dual_y": [
+            1.0000000000000004,
+            0.0,
+            2.9999999999999996
+          ],
+          "primal_obj": 250.0,
+          "dual_obj": 250.0,
+          "duality_gap": 0.0,
+          "primal_violation": 0.0,
+          "dual_violation": 0.0,
+          "certified": true
+        },
+        "infeasible_farkas_certificate": {
+          "status": "INFEASIBLE_FARKAS_CERTIFIED",
+          "farkas_y": [
+            2.9999999999999996,
+            2.9999999999999996
+          ],
+          "min_AT_y": 0.0,
+          "b_dot_y": -29.999999999999993,
+          "certified": true
+        },
+        "passed": true
+      },
+      "M05_operator_stability_ulam": {
+        "horizon_T": 256,
+        "step_eps": 0.0001,
+        "orthogonal_drift": 0.00064718,
+        "theoretical_linear_cap_T_eps": 0.0256,
+        "orthogonal_within_linear_cap": true,
+        "expansive_1p03_drift": 0.7161,
+        "drift_suppression_ratio_x": 1106.44,
+        "jordan2_op_norm": 1.0,
+        "jordan2_numerical_radius": 0.5,
+        "jordan2_crouzeix_ratio": 2.0,
+        "wagner_2x2_max_err_100_trials": 1.1504075052018255e-14,
+        "passed": true
+      },
+      "M06_spinglass_quantum_bounds": {
+        "frustrated_triangle": {
+          "n_spins": 3,
+          "ground_energy": -1.0,
+          "ground_energy_per_spin": -0.333333,
+          "frustrated_triangles": 1,
+          "total_triangles": 1,
+          "frustration_ratio": 1.0
+        },
+        "sk_10spin_exact": {
+          "n_spins": 10,
+          "ground_energy": -3.564794,
+          "ground_energy_per_spin": -0.356479,
+          "frustrated_triangles": 60,
+          "total_triangles": 120,
+          "frustration_ratio": 0.5
+        },
+        "entanglement_8q_4v4": {
+          "product": {
+            "schmidt_rank": 1,
+            "max_possible_rank": 16,
+            "entanglement_entropy_bits": 0.0,
+            "is_product_state": true
+          },
+          "ghz": {
+            "schmidt_rank": 2,
+            "max_possible_rank": 16,
+            "entanglement_entropy_bits": 1.0,
+            "is_product_state": false
+          },
+          "haar_random_volume_law": {
+            "schmidt_rank": 16,
+            "max_possible_rank": 16,
+            "entanglement_entropy_bits": 3.32791,
+            "is_product_state": false
+          }
+        },
+        "passed": true
+      },
+      "M07_logic_memory_barriers": {
+        "sat_instance": {
+          "satisfiable": true,
+          "assignment": {
+            "1": true,
+            "2": false,
+            "3": true,
+            "4": false
+          },
+          "verification_mode": "external_clause_check",
+          "verified": true
+        },
+        "php32_unsat_instance": {
+          "satisfiable": false,
+          "assignment": null,
+          "verification_mode": "exhaustive_dpll_search",
+          "verified": true
+        },
+        "adelic_product_formula": {
+          "rational": "2100/1859",
+          "finite_valuations_vp": {
+            "2": 2,
+            "3": 1,
+            "5": 2,
+            "7": 1,
+            "11": -1,
+            "13": -2
+          },
+          "exact_integer_balance": true,
+          "log_archimedean": 0.12189863599,
+          "log_finite_sum": -0.12189863599,
+          "product_formula_residual": 0.0,
+          "passed": true
+        },
+        "qwen7b_hlora_memory_regime": {
+          "dimension_d": 3584,
+          "available_memory_floats": 2523136,
+          "d_squared": 12845056,
+          "memory_to_d2_ratio": 0.196429,
+          "regime": "SUBQUADRATIC_MEMORY_CONSTRAINED",
+          "guidance": "Sub-quadratic memory regime (Family 140): expect higher sample complexity unless exploiting low-rank / structured H-LoRA/O-LoRA + wake-sleep replay."
+        },
+        "passed": true
+      }
+    }
+  },
+  "gpu_operator_stability_4096_batch": {
+    "device": "cuda",
+    "gpu_name": "NVIDIA GeForce RTX 4070 Ti SUPER",
+    "batch_trajectories": 4096,
+    "step_eps": 0.0001,
+    "elapsed_s": 0.407,
+    "all_within_linear_cap": true,
+    "curve": [
+      {
+        "horizon_T": 16,
+        "orth_max_drift": 0.00099566,
+        "orth_mean_drift": 0.00037848,
+        "theoretical_linear_cap": 0.0016,
+        "expansive_1p02_mean_drift": 0.000443,
+        "suppression_factor_x": 1.17,
+        "within_linear_cap": true
+      },
+      {
+        "horizon_T": 32,
+        "orth_max_drift": 0.00148963,
+        "orth_mean_drift": 0.00053464,
+        "theoretical_linear_cap": 0.0032,
+        "expansive_1p02_mean_drift": 0.000751,
+        "suppression_factor_x": 1.4,
+        "within_linear_cap": true
+      },
+      {
+        "horizon_T": 64,
+        "orth_max_drift": 0.00191645,
+        "orth_mean_drift": 0.00075329,
+        "theoretical_linear_cap": 0.0064,
+        "expansive_1p02_mean_drift": 0.001598,
+        "suppression_factor_x": 2.12,
+        "within_linear_cap": true
+      },
+      {
+        "horizon_T": 128,
+        "orth_max_drift": 0.00292144,
+        "orth_mean_drift": 0.00107302,
+        "theoretical_linear_cap": 0.0128,
+        "expansive_1p02_mean_drift": 0.005905,
+        "suppression_factor_x": 5.5,
+        "within_linear_cap": true
+      },
+      {
+        "horizon_T": 256,
+        "orth_max_drift": 0.00392547,
+        "orth_mean_drift": 0.00152192,
+        "theoretical_linear_cap": 0.0256,
+        "expansive_1p02_mean_drift": 0.074681,
+        "suppression_factor_x": 49.07,
+        "within_linear_cap": true
+      },
+      {
+        "horizon_T": 512,
+        "orth_max_drift": 0.00549031,
+        "orth_mean_drift": 0.00214726,
+        "theoretical_linear_cap": 0.0512,
+        "expansive_1p02_mean_drift": 11.881038,
+        "suppression_factor_x": 5533.11,
+        "within_linear_cap": true
+      }
+    ]
+  },
+  "scaling_sweeps": {
+    "strassen_scaling": [
+      {
+        "k": 2,
+        "n": 4,
+        "naive_muls": 64,
+        "strassen_muls": 49,
+        "reduction_pct": 23.44
+      },
+      {
+        "k": 3,
+        "n": 8,
+        "naive_muls": 512,
+        "strassen_muls": 343,
+        "reduction_pct": 33.01
+      },
+      {
+        "k": 4,
+        "n": 16,
+        "naive_muls": 4096,
+        "strassen_muls": 2401,
+        "reduction_pct": 41.38
+      },
+      {
+        "k": 5,
+        "n": 32,
+        "naive_muls": 32768,
+        "strassen_muls": 16807,
+        "reduction_pct": 48.71
+      },
+      {
+        "k": 6,
+        "n": 64,
+        "naive_muls": 262144,
+        "strassen_muls": 117649,
+        "reduction_pct": 55.12
+      },
+      {
+        "k": 7,
+        "n": 128,
+        "naive_muls": 2097152,
+        "strassen_muls": 823543,
+        "reduction_pct": 60.73
+      },
+      {
+        "k": 8,
+        "n": 256,
+        "naive_muls": 16777216,
+        "strassen_muls": 5764801,
+        "reduction_pct": 65.64
+      },
+      {
+        "k": 9,
+        "n": 512,
+        "naive_muls": 134217728,
+        "strassen_muls": 40353607,
+        "reduction_pct": 69.93
+      }
+    ],
+    "paley_ramanujan_sweep": [
+      {
+        "graph": "Paley(5)",
+        "vertices": 5,
+        "degree_d": 2,
+        "lambda_nontrivial_max": 1.618034,
+        "ramanujan_bound_2sqrt_dm1": 2.0,
+        "spectral_gap": 0.381966,
+        "is_nonbipartite": true,
+        "is_ramanujan": true,
+        "passed": true
+      },
+      {
+        "graph": "Paley(13)",
+        "vertices": 13,
+        "degree_d": 6,
+        "lambda_nontrivial_max": 2.302776,
+        "ramanujan_bound_2sqrt_dm1": 4.472136,
+        "spectral_gap": 3.697224,
+        "is_nonbipartite": true,
+        "is_ramanujan": true,
+        "passed": true
+      },
+      {
+        "graph": "Paley(17)",
+        "vertices": 17,
+        "degree_d": 8,
+        "lambda_nontrivial_max": 2.561553,
+        "ramanujan_bound_2sqrt_dm1": 5.291503,
+        "spectral_gap": 5.438447,
+        "is_nonbipartite": true,
+        "is_ramanujan": true,
+        "passed": true
+      },
+      {
+        "graph": "Paley(29)",
+        "vertices": 29,
+        "degree_d": 14,
+        "lambda_nontrivial_max": 3.192582,
+        "ramanujan_bound_2sqrt_dm1": 7.211103,
+        "spectral_gap": 10.807418,
+        "is_nonbipartite": true,
+        "is_ramanujan": true,
+        "passed": true
+      },
+      {
+        "graph": "Paley(37)",
+        "vertices": 37,
+        "degree_d": 18,
+        "lambda_nontrivial_max": 3.541381,
+        "ramanujan_bound_2sqrt_dm1": 8.246211,
+        "spectral_gap": 14.458619,
+        "is_nonbipartite": true,
+        "is_ramanujan": true,
+        "passed": true
+      },
+      {
+        "graph": "Paley(53)",
+        "vertices": 53,
+        "degree_d": 26,
+        "lambda_nontrivial_max": 4.140055,
+        "ramanujan_bound_2sqrt_dm1": 10.0,
+        "spectral_gap": 21.859945,
+        "is_nonbipartite": true,
+        "is_ramanujan": true,
+        "passed": true
+      },
+      {
+        "graph": "Paley(61)",
+        "vertices": 61,
+        "degree_d": 30,
+        "lambda_nontrivial_max": 4.405125,
+        "ramanujan_bound_2sqrt_dm1": 10.77033,
+        "spectral_gap": 25.594875,
+        "is_nonbipartite": true,
+        "is_ramanujan": true,
+        "passed": true
+      },
+      {
+        "graph": "Paley(89)",
+        "vertices": 89,
+        "degree_d": 44,
+        "lambda_nontrivial_max": 5.216991,
+        "ramanujan_bound_2sqrt_dm1": 13.114877,
+        "spectral_gap": 38.783009,
+        "is_nonbipartite": true,
+        "is_ramanujan": true,
+        "passed": true
+      },
+      {
+        "graph": "Paley(101)",
+        "vertices": 101,
+        "degree_d": 50,
+        "lambda_nontrivial_max": 5.524938,
+        "ramanujan_bound_2sqrt_dm1": 14.0,
+        "spectral_gap": 44.475062,
+        "is_nonbipartite": true,
+        "is_ramanujan": true,
+        "passed": true
+      }
+    ],
+    "walsh_boolean_sweep": [
+      {
+        "n_bits": 3,
+        "dictator_W1": 1.0,
+        "majority_W1": 0.75,
+        "parity_W1": 0.0,
+        "majority_influence": 1.5,
+        "parity_influence": 3.0,
+        "max_parseval_err": 0.0
+      },
+      {
+        "n_bits": 4,
+        "dictator_W1": 1.0,
+        "majority_W1": 0.5625,
+        "parity_W1": 0.0,
+        "majority_influence": 1.5,
+        "parity_influence": 4.0,
+        "max_parseval_err": 0.0
+      },
+      {
+        "n_bits": 5,
+        "dictator_W1": 1.0,
+        "majority_W1": 0.703125,
+        "parity_W1": 0.0,
+        "majority_influence": 1.875,
+        "parity_influence": 5.0,
+        "max_parseval_err": 0.0
+      },
+      {
+        "n_bits": 6,
+        "dictator_W1": 1.0,
+        "majority_W1": 0.585938,
+        "parity_W1": 0.0,
+        "majority_influence": 1.875,
+        "parity_influence": 6.0,
+        "max_parseval_err": 0.0
+      },
+      {
+        "n_bits": 7,
+        "dictator_W1": 1.0,
+        "majority_W1": 0.683594,
+        "parity_W1": 0.0,
+        "majority_influence": 2.1875,
+        "parity_influence": 7.0,
+        "max_parseval_err": 0.0
+      },
+      {
+        "n_bits": 8,
+        "dictator_W1": 1.0,
+        "majority_W1": 0.598145,
+        "parity_W1": 0.0,
+        "majority_influence": 2.1875,
+        "parity_influence": 8.0,
+        "max_parseval_err": 0.0
+      },
+      {
+        "n_bits": 9,
+        "dictator_W1": 1.0,
+        "majority_W1": 0.672913,
+        "parity_W1": 0.0,
+        "majority_influence": 2.460938,
+        "parity_influence": 9.0,
+        "max_parseval_err": 0.0
+      },
+      {
+        "n_bits": 10,
+        "dictator_W1": 1.0,
+        "majority_W1": 0.605621,
+        "parity_W1": 0.0,
+        "majority_influence": 2.460938,
+        "parity_influence": 10.0,
+        "max_parseval_err": 0.0
+      }
+    ],
+    "entanglement_bqp_cliff_sweep": [
+      {
+        "n_qubits": 4,
+        "cut": "2|2",
+        "max_possible_rank": 4,
+        "product_rank": 1,
+        "ghz_rank": 2,
+        "haar_rank": 4,
+        "ghz_entropy_bits": 1.0,
+        "haar_entropy_bits": 1.535051
+      },
+      {
+        "n_qubits": 6,
+        "cut": "3|3",
+        "max_possible_rank": 8,
+        "product_rank": 1,
+        "ghz_rank": 2,
+        "haar_rank": 8,
+        "ghz_entropy_bits": 1.0,
+        "haar_entropy_bits": 2.313091
+      },
+      {
+        "n_qubits": 8,
+        "cut": "4|4",
+        "max_possible_rank": 16,
+        "product_rank": 1,
+        "ghz_rank": 2,
+        "haar_rank": 16,
+        "ghz_entropy_bits": 1.0,
+        "haar_entropy_bits": 3.327845
+      },
+      {
+        "n_qubits": 10,
+        "cut": "5|5",
+        "max_possible_rank": 32,
+        "product_rank": 1,
+        "ghz_rank": 2,
+        "haar_rank": 32,
+        "ghz_entropy_bits": 1.0,
+        "haar_entropy_bits": 4.299812
+      },
+      {
+        "n_qubits": 12,
+        "cut": "6|6",
+        "max_possible_rank": 64,
+        "product_rank": 1,
+        "ghz_rank": 2,
+        "haar_rank": 64,
+        "ghz_entropy_bits": 1.0,
+        "haar_entropy_bits": 5.291551
+      }
+    ],
+    "family140_memory_profiles": [
+      {
+        "dimension_d": 3584,
+        "available_memory_floats": 2523136,
+        "d_squared": 12845056,
+        "memory_to_d2_ratio": 0.196429,
+        "regime": "SUBQUADRATIC_MEMORY_CONSTRAINED",
+        "guidance": "Sub-quadratic memory regime (Family 140): expect higher sample complexity unless exploiting low-rank / structured H-LoRA/O-LoRA + wake-sleep replay.",
+        "config_label": "Qwen2.5-7B H-LoRA r=16 (4x)"
+      },
+      {
+        "dimension_d": 3584,
+        "available_memory_floats": 1261568,
+        "d_squared": 12845056,
+        "memory_to_d2_ratio": 0.098214,
+        "regime": "SUBQUADRATIC_MEMORY_CONSTRAINED",
+        "guidance": "Sub-quadratic memory regime (Family 140): expect higher sample complexity unless exploiting low-rank / structured H-LoRA/O-LoRA + wake-sleep replay.",
+        "config_label": "Qwen2.5-7B O-LoRA r=16 (8x)"
+      },
+      {
+        "dimension_d": 3584,
+        "available_memory_floats": 10092544,
+        "d_squared": 12845056,
+        "memory_to_d2_ratio": 0.785714,
+        "regime": "QUADRATIC_FULL_COVARIANCE_OK",
+        "guidance": "Sufficient memory for full covariance / dense LoRA.",
+        "config_label": "Qwen2.5-7B Dense LoRA r=16"
+      },
+      {
+        "dimension_d": 5120,
+        "available_memory_floats": 4587520,
+        "d_squared": 26214400,
+        "memory_to_d2_ratio": 0.175,
+        "regime": "SUBQUADRATIC_MEMORY_CONSTRAINED",
+        "guidance": "Sub-quadratic memory regime (Family 140): expect higher sample complexity unless exploiting low-rank / structured H-LoRA/O-LoRA + wake-sleep replay.",
+        "config_label": "Qwen2.5-32B H-LoRA r=16 (4x)"
+      },
+      {
+        "dimension_d": 8192,
+        "available_memory_floats": 5242880,
+        "d_squared": 67108864,
+        "memory_to_d2_ratio": 0.078125,
+        "regime": "SUBQUADRATIC_MEMORY_CONSTRAINED",
+        "guidance": "Sub-quadratic memory regime (Family 140): expect higher sample complexity unless exploiting low-rank / structured H-LoRA/O-LoRA + wake-sleep replay.",
+        "config_label": "Qwen2.5-72B O-LoRA r=16 (8x)"
+      }
+    ]
+  },
+  "das_unified_ql_agi_crosslink": {
+    "sibling_repo_present": true,
+    "tcop_lean_audit_present": true,
+    "full_system_verification_present": true,
+    "tcop_gpu_device": "NVIDIA GeForce RTX 4070 Ti SUPER",
+    "tcop_cuda_available": true,
+    "tcop_vram_gb": 15.99,
+    "tcop_sections_present": [
+      "part_a_algebra_and_quantum",
+      "part_b_five_domain_and_fast_evolution",
+      "part_c_slow_hypercomplex_lora"
+    ]
+  },
+  "all_passed": true,
+  "master_benchmark_sha256": "b04271019b280c92978b27921fc75c64eef90c39db7defab14455fa1ae7bbe35"
+}

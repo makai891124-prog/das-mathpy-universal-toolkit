@@ -1,0 +1,10 @@
+# Enforce deterministic LF line endings across Windows/Linux/macOS to prevent SHA-256 manifest drift
+*.py text eol=lf
+*.lean text eol=lf
+*.json text eol=lf
+*.md text eol=lf
+*.tex text eol=lf
+*.toml text eol=lf
+*.txt text eol=lf
+*.pdf binary
+*.png binary

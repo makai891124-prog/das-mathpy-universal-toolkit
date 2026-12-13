@@ -1,0 +1,52 @@
+=== Lean Version ===
+Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+
+=== lake build (exit code: 0) ===
+✔ [2/18] Built M06_SpinGlassQuantumBounds (3.4s)
+✔ [4/18] Built M07_LogicSearchMemoryBarriers (3.4s)
+✔ [6/18] Built M04_ConvexDualityPolytope (3.7s)
+✔ [8/18] Built M05_OperatorStabilityUlam (3.8s)
+✔ [10/18] Built M01_TensorBilinearRank (4.6s)
+✔ [12/18] Built M02_CoboundaryExpanderSheaf (4.6s)
+✔ [14/18] Built M03_FourierBooleanInfo (4.6s)
+ℹ [16/18] Built M08_UnifiedMetaAudit (1.2s)
+info: M08_UnifiedMetaAudit.lean:22:0: 'DAS.MathToolkit.M01.karatsuba_complex_3mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: M08_UnifiedMetaAudit.lean:23:0: 'DAS.MathToolkit.M01.strassen_2x2_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: M08_UnifiedMetaAudit.lean:24:0: 'DAS.MathToolkit.M01.quat_8mul_doubled_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: M08_UnifiedMetaAudit.lean:25:0: 'DAS.MathToolkit.M01.bilinear_rank_retraction' depends on axioms: [propext, Quot.sound]
+info: M08_UnifiedMetaAudit.lean:26:0: 'DAS.MathToolkit.M01.bilinear_rank_kronecker' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: M08_UnifiedMetaAudit.lean:27:0: 'DAS.MathToolkit.M01.strassen_pow_lt_naive' depends on axioms: [propext, Quot.sound]
+info: M08_UnifiedMetaAudit.lean:30:0: 'DAS.MathToolkit.M02.d1_comp_d0_eq_zero' does not depend on any axioms
+info: M08_UnifiedMetaAudit.lean:31:0: 'DAS.MathToolkit.M02.k4_exact_h1_zero' depends on axioms: [propext]
+info: M08_UnifiedMetaAudit.lean:32:0: 'DAS.MathToolkit.M02.k4_exact_sharp_coboundary_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: M08_UnifiedMetaAudit.lean:33:0: 'DAS.MathToolkit.M02.inconsistent_evidence_triggers_at_least_two_triangles' depends on axioms: [propext]
+info: M08_UnifiedMetaAudit.lean:34:0: 'DAS.MathToolkit.M02.two_lift_regular_nonisomorphic' does not depend on any axioms
+info: M08_UnifiedMetaAudit.lean:37:0: 'DAS.MathToolkit.M03.walsh3_orthogonality' does not depend on any axioms
+info: M08_UnifiedMetaAudit.lean:38:0: 'DAS.MathToolkit.M03.walsh3_inversion' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: M08_UnifiedMetaAudit.lean:39:0: 'DAS.MathToolkit.M03.walsh3_parseval' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: M08_UnifiedMetaAudit.lean:40:0: 'DAS.MathToolkit.M03.dictator_vs_parity_spectral_separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: M08_UnifiedMetaAudit.lean:41:0: 'DAS.MathToolkit.M03.degree1_energy_le_64' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: M08_UnifiedMetaAudit.lean:44:0: 'DAS.MathToolkit.M04.dot_matVec_eq_dot_matTVec' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: M08_UnifiedMetaAudit.lean:45:0: 'DAS.MathToolkit.M04.lp_weak_duality' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: M08_UnifiedMetaAudit.lean:46:0: 'DAS.MathToolkit.M04.farkas_certificate_refutes_feasibility' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: M08_UnifiedMetaAudit.lean:47:0: 'DAS.MathToolkit.M04.primal_dual_zero_gap_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: M08_UnifiedMetaAudit.lean:50:0: 'DAS.MathToolkit.M05.isometric_trajectory_linear_drift' depends on axioms: [propext, Quot.sound]
+info: M08_UnifiedMetaAudit.lean:51:0: 'DAS.MathToolkit.M05.rot90_xy_isometric' depends on axioms: [propext, Quot.sound]
+info: M08_UnifiedMetaAudit.lean:52:0: 'DAS.MathToolkit.M05.jordan2_op_norm_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: M08_UnifiedMetaAudit.lean:53:0: 'DAS.MathToolkit.M05.jordan2_complex_numerical_radius_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: M08_UnifiedMetaAudit.lean:54:0: 'DAS.MathToolkit.M05.matrix_commutator_nonzero' does not depend on any axioms
+info: M08_UnifiedMetaAudit.lean:55:0: 'DAS.MathToolkit.M05.wagner_2x2_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: M08_UnifiedMetaAudit.lean:58:0: 'DAS.MathToolkit.M06.frustrated_triangle_all_signs_bound' depends on axioms: [propext]
+info: M08_UnifiedMetaAudit.lean:59:0: 'DAS.MathToolkit.M06.unfrustrated_triangle_all_signs_ground' depends on axioms: [propext]
+info: M08_UnifiedMetaAudit.lean:60:0: 'DAS.MathToolkit.M06.bell_state_not_separable_complex_scaled' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: M08_UnifiedMetaAudit.lean:61:0: 'DAS.MathToolkit.M06.l2_truncation_error_exact' depends on axioms: [propext, Quot.sound]
+info: M08_UnifiedMetaAudit.lean:64:0: 'DAS.MathToolkit.M07.memory_compression_forces_collision' depends on axioms: [propext, Quot.sound]
+info: M08_UnifiedMetaAudit.lean:65:0: 'DAS.MathToolkit.M07.unit_propagation_cnf_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: M08_UnifiedMetaAudit.lean:66:0: 'DAS.MathToolkit.M07.pareto_gate_all_generations' depends on axioms: [propext, Quot.sound]
+info: M08_UnifiedMetaAudit.lean:67:0: 'DAS.MathToolkit.M07.adelic_product_formula_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: M08_UnifiedMetaAudit.lean:68:0: 'DAS.MathToolkit.M07.prime_valuation_mul_additive' depends on axioms: [propext, Quot.sound]
+Build completed successfully (18 jobs).
+
+=== leanchecker --fresh M08_UnifiedMetaAudit ===
+
+leanchecker --fresh M08_UnifiedMetaAudit exit code: 0

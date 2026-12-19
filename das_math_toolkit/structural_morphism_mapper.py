@@ -317,6 +317,17 @@ CORE_MODULE_PROFILES: Tuple[CoreModuleProfile, ...] = (
         transfer_domains=("dijkgraaf_witten_tqft_anomaly", "z2_gauge_confinement", "pauli_stabilizer_contextuality", "extremal_combinatorics_forcing"),
         lean_module="M26_COTG_ObstructionForcingBridge",
     ),
+    CoreModuleProfile(
+        module_id="M27",
+        name="ArithmeticInvariantJumpAndLTECertifier",
+        discipline="Constructive_Adelic_Lifting",
+        signature=(0.25, 0.25, 0.98, 0.15, 0.45, 0.15, 0.98),
+        input_premises=("divisibility_witness", "order_3_wieferich_base", "stepwise_invariant_jump", "coprime_bezout_pair"),
+        output_invariants=("lte_tower_m_adic_lifting", "wieferich_p2_obstruction_iff", "telescoping_jump_certificate", "constructive_crt_recombination"),
+        obstruction_boundaries=("infinite_super_wieferich_density", "unbounded_prime_jump_search"),
+        transfer_domains=("oeis_order_3_wieferich", "padic_hensel_towers", "modular_period_forcing", "zero_axiom_number_theory"),
+        lean_module="M27_ArithmeticInvariantJumpAndLTECertifier",
+    ),
 )
 
 PROFILE_BY_ID: Dict[str, CoreModuleProfile] = {p.module_id: p for p in CORE_MODULE_PROFILES}

@@ -233,7 +233,16 @@ class TestExpandedDisciplinesM09ToM18(unittest.TestCase):
         m26 = benchmark_cotg_obstruction_forcing_bridge()
         self.assertTrue(m26["passed"])
 
-        # M27: Cognitive-Core Structural Morphism Mapper
+        # M27: Arithmetic Invariant Jump & LTE Certifier
+        from das_math_toolkit.arithmetic_invariant_lte_certifier import (
+            benchmark_arithmetic_invariant_lte_certifier,
+            lte_iterated_tower_certificate,
+        )
+        m27_lte = benchmark_arithmetic_invariant_lte_certifier()
+        self.assertTrue(m27_lte["passed"])
+        self.assertTrue(lte_iterated_tower_certificate(b=2, q=1, m=3, height=2)["exact_match"])
+
+        # M27-Meta: Cognitive-Core Structural Morphism Mapper
         m27 = benchmark_structural_morphism_mapper()
         self.assertTrue(m27["passed"])
         mapped = map_problem_to_core_modules(
@@ -272,11 +281,12 @@ class TestFullSpectrumOrchestrationLeanAndHygiene(unittest.TestCase):
     def test_25_engines_deterministic_roundtrip_sha256(self) -> None:
         r1 = run_all_toolkit_verifications()
         r2 = run_all_toolkit_verifications()
-        self.assertEqual(r1["toolkit_version"], "0.4.0")
-        self.assertEqual(r1["total_engines"], 25)
+        self.assertEqual(r1["toolkit_version"], "0.5.0")
+        self.assertEqual(r1["total_engines"], 26)
         self.assertTrue(r1["all_17_engines_passed"])
         self.assertTrue(r1["all_21_engines_passed"])
         self.assertTrue(r1["all_25_engines_passed"])
+        self.assertTrue(r1["all_26_engines_passed"])
         self.assertEqual(r1["receipt_sha256"], r2["receipt_sha256"])
         reloaded = json.loads(json.dumps(r1))
         rehash = hashlib.sha256(json.dumps(reloaded["modules"], sort_keys=True).encode("utf-8")).hexdigest()
@@ -315,21 +325,21 @@ class TestFullSpectrumOrchestrationLeanAndHygiene(unittest.TestCase):
             ln for ln in txt.splitlines()
             if "M19_UnifiedFullMetaAudit.lean:" in ln and ("depends on axioms:" in ln or "does not depend on any axioms" in ln)
         ]
-        self.assertEqual(len(m19_lines), 99, f"Expected 99 headline theorems in M19, found {len(m19_lines)}")
-        m24_to_m26_lines = [
+        self.assertEqual(len(m19_lines), 106, f"Expected 106 headline theorems in M19, found {len(m19_lines)}")
+        m24_to_m27_lines = [
             ln for ln in m19_lines
-            if any(tok in ln for tok in ("DAS.MathToolkit.M24.", "DAS.MathToolkit.M25.", "DAS.MathToolkit.M26."))
+            if any(tok in ln for tok in ("DAS.MathToolkit.M24.", "DAS.MathToolkit.M25.", "DAS.MathToolkit.M26.", "DAS.MathToolkit.M27."))
         ]
-        self.assertEqual(len(m24_to_m26_lines), 21, f"Expected 21 literal zero-axiom M24-M26 theorems, found {len(m24_to_m26_lines)}")
-        for ln in m24_to_m26_lines:
-            self.assertIn("does not depend on any axioms", ln, f"M24-M26 theorem must be literal zero-axiom: {ln}")
+        self.assertEqual(len(m24_to_m27_lines), 28, f"Expected 28 literal zero-axiom M24-M27 theorems, found {len(m24_to_m27_lines)}")
+        for ln in m24_to_m27_lines:
+            self.assertIn("does not depend on any axioms", ln, f"M24-M27 theorem must be literal zero-axiom: {ln}")
         for ln in m19_lines:
             if "depends on axioms:" in ln:
                 bracket = ln.split("[", 1)[1].split("]", 1)[0]
                 used = {a.strip() for a in bracket.split(",") if a.strip()}
                 self.assertTrue(used.issubset(allowed), f"Unexpected axiom in line: {ln}")
         lean_files = sorted((ROOT / "lean").glob("*.lean"))
-        self.assertEqual(len(lean_files), 22, f"Expected 22 Lean modules, found {len(lean_files)}")
+        self.assertEqual(len(lean_files), 23, f"Expected 23 Lean modules, found {len(lean_files)}")
         for lf in lean_files:
             code = self._strip_lean_comments(lf.read_text(encoding="utf-8"))
             self.assertNotRegex(code, r"\bsorry\b", f"Forbidden sorry in {lf.name}")

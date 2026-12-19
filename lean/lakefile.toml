@@ -1,5 +1,5 @@
 name = "das_mathpy_universal_toolkit"
-version = "0.4.0"
+version = "0.5.0"
 defaultTargets = ["M08_UnifiedMetaAudit", "M19_UnifiedFullMetaAudit"]
 
 [[lean_lib]]
@@ -67,3 +67,6 @@ name = "M25_ATG_AdelicTensorCore"
 
 [[lean_lib]]
 name = "M26_COTG_ObstructionForcingBridge"
+
+[[lean_lib]]
+name = "M27_ArithmeticInvariantJumpAndLTECertifier"

@@ -18,6 +18,7 @@ from typing import Any, Dict
 
 from .algebra_rings import benchmark_algebra_rings_engine
 from .algebraic_geometry import benchmark_algebraic_geometry_engine
+from .arithmetic_invariant_lte_certifier import benchmark_arithmetic_invariant_lte_certifier
 from .atg_adelic_tensor_core import benchmark_atg_adelic_tensor_core
 from .coboundary_expander import build_paley_or_cayley_expander, compute_kn_coboundary_expansion
 from .convex_diff_geometry import benchmark_convex_diff_geometry_engine
@@ -79,6 +80,7 @@ def run_all_toolkit_verifications() -> Dict[str, Any]:
         "M24_holographic_cut_project_monotile": benchmark_holographic_cut_project_monotile_engine(),
         "M25_atg_adelic_tensor_core": benchmark_atg_adelic_tensor_core(),
         "M26_cotg_obstruction_forcing_bridge": benchmark_cotg_obstruction_forcing_bridge(),
+        "M27_arithmetic_invariant_lte_certifier": benchmark_arithmetic_invariant_lte_certifier(),
         "M27_cognitive_structural_morphism_mapper": benchmark_structural_morphism_mapper(),
     }
     m2 = results["M02_coboundary_and_ramanujan"]
@@ -98,9 +100,10 @@ def run_all_toolkit_verifications() -> Dict[str, Any]:
     ]
     payload = json.dumps(results, sort_keys=True).encode("utf-8")
     return {
-        "toolkit_version": "0.4.0",
+        "toolkit_version": "0.5.0",
         "generated_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
         "total_engines": len(results),
+        "all_26_engines_passed": all_passed,
         "all_25_engines_passed": all_passed,
         "all_21_engines_passed": all(results[k]["passed"] for k in core_21_keys),
         "all_17_engines_passed": all(results[k]["passed"] for k in core_17_keys),

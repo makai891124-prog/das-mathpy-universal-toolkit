@@ -18,6 +18,7 @@ import M18_UnifiedMetaUnification
 import M24_HolographicCutProjectMonotile
 import M25_ATG_AdelicTensorCore
 import M26_COTG_ObstructionForcingBridge
+import M27_ArithmeticInvariantJumpAndLTECertifier
 
 /-!
 # M19_UnifiedFullMetaAudit.lean
@@ -173,3 +174,12 @@ unconditional headline theorems total** (including 21 literal zero-axiom `[]` th
 #print axioms DAS.MathToolkit.M26.cotg_forcing_chisel_sandwich
 #print axioms DAS.MathToolkit.M26.cotg_mk_lorentzian_inertia_obstruction
 #print axioms DAS.MathToolkit.M26.cotg_farkas_two_domination_lower_bound
+
+-- M27: Arithmetic Invariant Jump & Lifting-The-Exponent (LTE) Certifier — Geometric Factor, Tower, Wieferich, Jump & CRT (7 theorems, literal [])
+#print axioms DAS.MathToolkit.M27.lte_geom_factor_eq
+#print axioms DAS.MathToolkit.M27.lte_geom_sum_mod_shift
+#print axioms DAS.MathToolkit.M27.lte_power_lifting_step
+#print axioms DAS.MathToolkit.M27.lte_iterated_tower_lifting
+#print axioms DAS.MathToolkit.M27.wieferich_order3_super_lift_criterion
+#print axioms DAS.MathToolkit.M27.arithmetic_invariant_jump_certificate
+#print axioms DAS.MathToolkit.M27.crt_coprime_jump_recombination

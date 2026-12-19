@@ -173,13 +173,45 @@ class TestExpandedDisciplinesM09ToM18(unittest.TestCase):
         self.assertTrue(verify_finite_poset_adjunction(12)["passed"])
         self.assertTrue(benchmark_meta_unification_engine()["passed"])
 
+    def test_m20_to_m23_first_principles_formal_engines(self) -> None:
+        from das_math_toolkit.wavefront_ci_dag import (
+            benchmark_wavefront_ci_engine,
+            compute_wavefront_schedule,
+        )
+        from das_math_toolkit.grobner_free_normal_form import (
+            benchmark_grobner_free_normal_form_engine,
+            poly_mod_by_monic,
+        )
+        from das_math_toolkit.explicit_arith_descent import (
+            benchmark_explicit_arith_descent_engine,
+            padic_newton_lift,
+        )
+        from das_math_toolkit.red_blue_obstruction_gate import (
+            benchmark_red_blue_obstruction_gate_engine,
+        )
+
+        self.assertTrue(benchmark_wavefront_ci_engine()["passed"])
+        with self.assertRaises(ValueError):
+            compute_wavefront_schedule({"A": ["B"], "B": ["A"]})
+
+        self.assertTrue(benchmark_grobner_free_normal_form_engine()["passed"])
+        with self.assertRaises(ValueError):
+            poly_mod_by_monic([1, 2, 1], [1, 2], p=3)  # non-monic modulus
+
+        self.assertTrue(benchmark_explicit_arith_descent_engine()["passed"])
+        with self.assertRaises(ValueError):
+            padic_newton_lift([0, 0, 1], p=3, root_mod_p=0, steps=2)  # singular root x^2=0
+
+        self.assertTrue(benchmark_red_blue_obstruction_gate_engine()["passed"])
+
 
 class TestFullSpectrumOrchestrationLeanAndHygiene(unittest.TestCase):
-    def test_17_engines_deterministic_roundtrip_sha256(self) -> None:
+    def test_21_engines_deterministic_roundtrip_sha256(self) -> None:
         r1 = run_all_toolkit_verifications()
         r2 = run_all_toolkit_verifications()
-        self.assertEqual(r1["total_engines"], 17)
+        self.assertEqual(r1["total_engines"], 21)
         self.assertTrue(r1["all_17_engines_passed"])
+        self.assertTrue(r1["all_21_engines_passed"])
         self.assertEqual(r1["receipt_sha256"], r2["receipt_sha256"])
         reloaded = json.loads(json.dumps(r1))
         rehash = hashlib.sha256(json.dumps(reloaded["modules"], sort_keys=True).encode("utf-8")).hexdigest()

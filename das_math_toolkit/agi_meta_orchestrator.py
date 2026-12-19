@@ -1,8 +1,9 @@
-"""Unified AGI Mathematical Meta-Orchestrator & CLI Entrypoint (v0.2.0).
+"""Unified AGI Mathematical Meta-Orchestrator & CLI Entrypoint (v0.3.0).
 
-Orchestrates ALL 17 unconditionally Lean 4.36.0-backed mathematical structure engines
-(`M01`–`M07`, `M09`–`M17` covering all 17 `mathpy` disciplines + `M18` Higher-Abstraction
-Meta-Unification Engine) with deterministic round-trip SHA-256 receipts.
+Orchestrates ALL 21 unconditionally Lean 4.36.0 / first-principles mathematical & formal
+engineering structure engines (`M01`–`M07`, `M09`–`M18` covering all 17 `mathpy` disciplines
+plus `M20`–`M23` extracted from remote-verified public conjecture formalizations) with
+deterministic round-trip SHA-256 receipts.
 """
 
 from __future__ import annotations
@@ -22,6 +23,8 @@ from .coboundary_expander import build_paley_or_cayley_expander, compute_kn_cobo
 from .convex_diff_geometry import benchmark_convex_diff_geometry_engine
 from .convex_duality import benchmark_convex_duality_engine
 from .dynamical_ergodic import benchmark_dynamical_ergodic_engine
+from .explicit_arith_descent import benchmark_explicit_arith_descent_engine
+from .grobner_free_normal_form import benchmark_grobner_free_normal_form_engine
 from .group_representations import benchmark_group_representations_engine
 from .logic_memory_barriers import benchmark_logic_memory_barriers
 from .meta_unification import benchmark_meta_unification_engine
@@ -30,9 +33,11 @@ from .operator_algebras import benchmark_operator_algebras_engine
 from .operator_stability import benchmark_operator_stability
 from .pde_harmonic_analysis import benchmark_pde_harmonic_engine
 from .prob_statmech_topology import benchmark_prob_statmech_topology_engine
+from .red_blue_obstruction_gate import benchmark_red_blue_obstruction_gate_engine
 from .spinglass_quantum import benchmark_spinglass_quantum_engine
 from .tensor_rank import benchmark_tensor_rank_engine
 from .walsh_boolean_info import benchmark_walsh_spectral_engine
+from .wavefront_ci_dag import benchmark_wavefront_ci_engine
 
 
 def run_all_toolkit_verifications() -> Dict[str, Any]:
@@ -61,6 +66,10 @@ def run_all_toolkit_verifications() -> Dict[str, Any]:
         "M16_pde_harmonic_analysis": benchmark_pde_harmonic_engine(),
         "M17_prob_statmech_topology": benchmark_prob_statmech_topology_engine(),
         "M18_unified_meta_unification": benchmark_meta_unification_engine(),
+        "M20_wavefront_ci_dag": benchmark_wavefront_ci_engine(),
+        "M21_grobner_free_normal_form": benchmark_grobner_free_normal_form_engine(),
+        "M22_explicit_arith_descent": benchmark_explicit_arith_descent_engine(),
+        "M23_red_blue_obstruction_gate": benchmark_red_blue_obstruction_gate_engine(),
     }
     m2 = results["M02_coboundary_and_ramanujan"]
     m2["passed"] = all(
@@ -69,12 +78,14 @@ def run_all_toolkit_verifications() -> Dict[str, Any]:
     )
 
     all_passed = all(v["passed"] for v in results.values())
+    core_17_keys = [k for k in results.keys() if not k.startswith(("M20_", "M21_", "M22_", "M23_"))]
     payload = json.dumps(results, sort_keys=True).encode("utf-8")
     return {
-        "toolkit_version": "0.2.0",
+        "toolkit_version": "0.3.0",
         "generated_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
         "total_engines": len(results),
-        "all_17_engines_passed": all_passed,
+        "all_21_engines_passed": all_passed,
+        "all_17_engines_passed": all(results[k]["passed"] for k in core_17_keys),
         "all_7_modules_passed": all(
             results[k]["passed"]
             for k in (

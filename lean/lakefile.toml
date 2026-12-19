@@ -1,5 +1,5 @@
 name = "das_mathpy_universal_toolkit"
-version = "0.2.0"
+version = "0.4.0"
 defaultTargets = ["M08_UnifiedMetaAudit", "M19_UnifiedFullMetaAudit"]
 
 [[lean_lib]]
@@ -58,3 +58,12 @@ name = "M18_UnifiedMetaUnification"
 
 [[lean_lib]]
 name = "M19_UnifiedFullMetaAudit"
+
+[[lean_lib]]
+name = "M24_HolographicCutProjectMonotile"
+
+[[lean_lib]]
+name = "M25_ATG_AdelicTensorCore"
+
+[[lean_lib]]
+name = "M26_COTG_ObstructionForcingBridge"

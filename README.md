@@ -1,9 +1,16 @@
-# DAS–MathPy Universal Mathematical Structure Toolkit (`v0.2.0`)
+# DAS–MathPy Universal Mathematical Structure Toolkit (`v0.4.0` — Cognitive Core)
 
-[![Coverage](https://img.shields.io/badge/Disciplines-17%2F17%20(379%20Families)-0F766E)](#full-spectrum-17-discipline-unconditional-lean-4360-formalization-m01m19)
-[![Lean 4.36.0](https://img.shields.io/badge/Lean-4.36.0%20Zero--Import%20(78%20Thms%20%7C%2019%20Files)-0284C7)](#full-spectrum-17-discipline-unconditional-lean-4360-formalization-m01m19)
-[![Adversarial Audit](https://img.shields.io/badge/Multi--Agent%20Audit-3%2F3%20PASS%20(0%20Crit%2C%200%20Mod)-15803D)](results/multi_agent_adversarial_audit.json)
+[![Coverage](https://img.shields.io/badge/Disciplines-17%2F17%20%2B%20M20--M27%20Cognitive%20Core-0F766E)](#full-spectrum-17-discipline-unconditional-lean-4360-formalization-m01m19)
+[![Lean 4.36.0](https://img.shields.io/badge/Lean-4.36.0%20Zero--Import%20(99%20Thms%20%7C%2022%20Files)-0284C7)](#full-spectrum-17-discipline-unconditional-lean-4360-formalization-m01m19)
+[![Engines](https://img.shields.io/badge/Python%2FCUDA%20Engines-25%2F25%20PASS-15803D)](das_math_toolkit/agi_meta_orchestrator.py)
 [![License: MIT](https://img.shields.io/badge/License-MIT-slate)](LICENSE)
+
+> **What's New in `v0.4.0` (Phase 8/9 Cognitive-Core Expansion)**:
+> - **`M24_HolographicCutProjectMonotile`** (Lean 4.36.0 + Python): **21 literal zero-axiom `[]` theorems** (6 flagship audited in `M19`) proving $\sqrt{5}\notin\mathbb{Q}$, $\mathbb{Z}[\phi]$ ring/norm laws, lossless 4D$\leftrightarrow$2D cut-and-project bulk-boundary bijection, Smith–Myers–Kaplan Hat monotile HTPF $\phi^4$ chiral reflection ratio, $\mathbb{Z}/2$ chirality-flip holonomy obstruction, and exact holographic window erasure recovery.
+> - **`M25_ATG_AdelicTensorCore`** (Lean 4.36.0 + Python): **8 literal zero-axiom `[]` theorems** unifying $0\leftrightarrow\infty$ projective involution, Ostrowski adelic product balance, Kronecker tensor-rank submultiplicativity, char-2/3 Frobenius normal forms, and denominator-free Bareiss companion norms.
+> - **`M26_COTG_ObstructionForcingBridge`** (Lean 4.36.0 + Python): **7 literal zero-axiom `[]` theorems** unifying local-overlap lifting obstruction, $\mathbb{Z}/2$ holonomy, Schur commutator flux gauge invariance in $H^2$, bidirectional forcing chisel, Lorentzian inertia obstruction, and Farkas 2-domination lower bounds.
+> - **`StructuralMorphismMapper` (`das_math_toolkit/structural_morphism_mapper.py`)**: 7-dimensional canonical structural signature extractor, 24-module functorial resonance router, structural gap vector analyzer, cross-domain Math$\leftrightarrow$Physics transfer hypothesis detector, and empirical `M27+` expansion blueprint synthesizer.
+> - **Total Verified Lean 4.36.0 Audit**: **22 zero-import `.lean` files, 99 headline theorems** (`lake build` + `lake env leanchecker --fresh M19_UnifiedFullMetaAudit` exit code `0`; **all 21 M24–M26 headline theorems strictly literal `[]`**); **25/25 Python/CUDA engines** passing with deterministic SHA-256 receipts and `20/20` unit tests passing.
 
 Without discriminating against **any** credible branch of mathematics, `v0.2.0` unifies **all 17 mathematical disciplines** represented across our complete local mirror of [`makai891124-prog/mathpy`](https://github.com/makai891124-prog/mathpy) (forked from `openai/math`: **379** result families, **748** active manuscripts + **3** withdrawn Family 032 manuscripts logged in `history.md`, **211,642** `.lean` files totaling **38,069,145** LOC and **2,800,455** theorems/lemmas, **456** Comparator challenges, and **91** standalone Python verification entrypoints) with our DAS/TCOP local quantum-like AGI framework ([`das-unified-ql-agi`](https://github.com/makai891124-prog/das-unified-ql-agi)).
 

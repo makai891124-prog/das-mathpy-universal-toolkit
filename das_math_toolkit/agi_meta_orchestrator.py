@@ -1,9 +1,8 @@
-"""Unified AGI Mathematical Meta-Orchestrator & CLI Entrypoint (v0.3.0).
+"""Unified AGI Mathematical Meta-Orchestrator & CLI Entrypoint (v0.4.0 — Cognitive Core).
 
-Orchestrates ALL 21 unconditionally Lean 4.36.0 / first-principles mathematical & formal
-engineering structure engines (`M01`–`M07`, `M09`–`M18` covering all 17 `mathpy` disciplines
-plus `M20`–`M23` extracted from remote-verified public conjecture formalizations) with
-deterministic round-trip SHA-256 receipts.
+Orchestrates ALL 25 unconditionally Lean 4.36.0 / first-principles mathematical, holographic,
+adelic, obstruction-forcing, and cognitive-core structural mapping engines (`M01`–`M07`,
+`M09`–`M18`, `M20`–`M26` + `StructuralMorphismMapper`) with deterministic round-trip SHA-256 receipts.
 """
 
 from __future__ import annotations
@@ -19,13 +18,16 @@ from typing import Any, Dict
 
 from .algebra_rings import benchmark_algebra_rings_engine
 from .algebraic_geometry import benchmark_algebraic_geometry_engine
+from .atg_adelic_tensor_core import benchmark_atg_adelic_tensor_core
 from .coboundary_expander import build_paley_or_cayley_expander, compute_kn_coboundary_expansion
 from .convex_diff_geometry import benchmark_convex_diff_geometry_engine
 from .convex_duality import benchmark_convex_duality_engine
+from .cotg_obstruction_forcing_bridge import benchmark_cotg_obstruction_forcing_bridge
 from .dynamical_ergodic import benchmark_dynamical_ergodic_engine
 from .explicit_arith_descent import benchmark_explicit_arith_descent_engine
 from .grobner_free_normal_form import benchmark_grobner_free_normal_form_engine
 from .group_representations import benchmark_group_representations_engine
+from .holographic_cut_project_monotile import benchmark_holographic_cut_project_monotile_engine
 from .logic_memory_barriers import benchmark_logic_memory_barriers
 from .meta_unification import benchmark_meta_unification_engine
 from .number_theory import benchmark_number_theory_engine
@@ -35,13 +37,17 @@ from .pde_harmonic_analysis import benchmark_pde_harmonic_engine
 from .prob_statmech_topology import benchmark_prob_statmech_topology_engine
 from .red_blue_obstruction_gate import benchmark_red_blue_obstruction_gate_engine
 from .spinglass_quantum import benchmark_spinglass_quantum_engine
+from .structural_morphism_mapper import (
+    benchmark_structural_morphism_mapper,
+    map_problem_to_core_modules,
+)
 from .tensor_rank import benchmark_tensor_rank_engine
 from .walsh_boolean_info import benchmark_walsh_spectral_engine
 from .wavefront_ci_dag import benchmark_wavefront_ci_engine
 
 
 def run_all_toolkit_verifications() -> Dict[str, Any]:
-    """Execute all 17 mathematical structure engines (`M01`–`M07`, `M09`–`M18`) and emit a SHA-256 receipt."""
+    """Execute all 25 cognitive-core mathematical structure engines and emit a deterministic SHA-256 receipt."""
     t0 = time.perf_counter()
     results: Dict[str, Any] = {
         "M01_tensor_bilinear_rank": benchmark_tensor_rank_engine(),
@@ -70,6 +76,10 @@ def run_all_toolkit_verifications() -> Dict[str, Any]:
         "M21_grobner_free_normal_form": benchmark_grobner_free_normal_form_engine(),
         "M22_explicit_arith_descent": benchmark_explicit_arith_descent_engine(),
         "M23_red_blue_obstruction_gate": benchmark_red_blue_obstruction_gate_engine(),
+        "M24_holographic_cut_project_monotile": benchmark_holographic_cut_project_monotile_engine(),
+        "M25_atg_adelic_tensor_core": benchmark_atg_adelic_tensor_core(),
+        "M26_cotg_obstruction_forcing_bridge": benchmark_cotg_obstruction_forcing_bridge(),
+        "M27_cognitive_structural_morphism_mapper": benchmark_structural_morphism_mapper(),
     }
     m2 = results["M02_coboundary_and_ramanujan"]
     m2["passed"] = all(
@@ -78,13 +88,21 @@ def run_all_toolkit_verifications() -> Dict[str, Any]:
     )
 
     all_passed = all(v["passed"] for v in results.values())
-    core_17_keys = [k for k in results.keys() if not k.startswith(("M20_", "M21_", "M22_", "M23_"))]
+    core_17_keys = [
+        k for k in results.keys()
+        if not k.startswith(("M20_", "M21_", "M22_", "M23_", "M24_", "M25_", "M26_", "M27_"))
+    ]
+    core_21_keys = [
+        k for k in results.keys()
+        if not k.startswith(("M24_", "M25_", "M26_", "M27_"))
+    ]
     payload = json.dumps(results, sort_keys=True).encode("utf-8")
     return {
-        "toolkit_version": "0.3.0",
+        "toolkit_version": "0.4.0",
         "generated_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
         "total_engines": len(results),
-        "all_21_engines_passed": all_passed,
+        "all_25_engines_passed": all_passed,
+        "all_21_engines_passed": all(results[k]["passed"] for k in core_21_keys),
         "all_17_engines_passed": all(results[k]["passed"] for k in core_17_keys),
         "all_7_modules_passed": all(
             results[k]["passed"]
@@ -107,17 +125,24 @@ def run_all_toolkit_verifications() -> Dict[str, Any]:
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(
         prog="das_math_toolkit",
-        description="DAS-MathPy Full-Spectrum 17-Discipline Universal Mathematical Structure Toolkit v0.2.0",
+        description="DAS-MathPy Full-Spectrum Cognitive-Core Mathematical Structure Toolkit v0.4.0",
     )
     sub = parser.add_subparsers(dest="cmd", required=True)
-    sub.add_parser("bench-all", help="Run all 17 verified mathematical structure engines and print JSON receipt")
-    sub.add_parser("audit-lean", help="Build and leanchecker --fresh verify all 19 Lean 4.36.0 toolkit modules (78 theorems)")
+    sub.add_parser("bench-all", help="Run all 25 verified mathematical structure engines and print JSON receipt")
+    sub.add_parser("audit-lean", help="Build and leanchecker --fresh verify all 22 Lean 4.36.0 toolkit modules (99 theorems)")
+    map_p = sub.add_parser("map-problem", help="Map a math or physics problem statement onto cognitive-core modules")
+    map_p.add_argument("--id", default="adhoc_query")
+    map_p.add_argument("--text", required=True)
     args = parser.parse_args(argv)
 
     if args.cmd == "bench-all":
         res = run_all_toolkit_verifications()
         print(json.dumps(res, indent=2, ensure_ascii=False))
-        return 0 if res["all_17_engines_passed"] else 1
+        return 0 if res["all_25_engines_passed"] else 1
+    if args.cmd == "map-problem":
+        mapped = map_problem_to_core_modules(problem_id=args.id, description=args.text)
+        print(json.dumps(mapped, indent=2, ensure_ascii=False))
+        return 0
     if args.cmd == "audit-lean":
         lean_dir = Path(__file__).resolve().parent.parent / "lean"
         p1 = subprocess.run(["lake", "build"], cwd=str(lean_dir), capture_output=True, text=True)

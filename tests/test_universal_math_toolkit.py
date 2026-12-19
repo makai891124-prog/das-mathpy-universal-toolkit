@@ -1,4 +1,4 @@
-"""Comprehensive unit, adversarial, regression, 78-theorem Lean-4-receipt, and secret-hygiene tests (v0.2.0)."""
+"""Comprehensive unit, adversarial, regression, 99-theorem Lean-4-receipt, and secret-hygiene tests (v0.4.0)."""
 
 from __future__ import annotations
 
@@ -204,14 +204,79 @@ class TestExpandedDisciplinesM09ToM18(unittest.TestCase):
 
         self.assertTrue(benchmark_red_blue_obstruction_gate_engine()["passed"])
 
+    def test_m24_to_m27_cognitive_core_and_morphism_mapper(self) -> None:
+        from das_math_toolkit.atg_adelic_tensor_core import benchmark_atg_adelic_tensor_core
+        from das_math_toolkit.cotg_obstruction_forcing_bridge import benchmark_cotg_obstruction_forcing_bridge
+        from das_math_toolkit.holographic_cut_project_monotile import (
+            CutProject4D2D,
+            ZPhi,
+            benchmark_holographic_cut_project_monotile_engine,
+        )
+        from das_math_toolkit.structural_morphism_mapper import (
+            benchmark_structural_morphism_mapper,
+            detect_cross_domain_transfers,
+            map_problem_to_core_modules,
+            synthesize_expansion_blueprint,
+        )
+
+        # M24: 4D <-> 2D Hat Monotile Holography
+        m24 = benchmark_holographic_cut_project_monotile_engine()
+        self.assertTrue(m24["passed"])
+        self.assertEqual(CutProject4D2D.lift_from_2d(CutProject4D2D.proj_phys((3, -5, 7, -11))), (3, -5, 7, -11))
+        self.assertEqual((ZPhi(0, 1) * ZPhi(0, 1)), ZPhi(1, 1))
+
+        # M25: ATG Adelic Tensor Core
+        m25 = benchmark_atg_adelic_tensor_core()
+        self.assertTrue(m25["passed"])
+
+        # M26: COTG Obstruction-Forcing Bridge
+        m26 = benchmark_cotg_obstruction_forcing_bridge()
+        self.assertTrue(m26["passed"])
+
+        # M27: Cognitive-Core Structural Morphism Mapper
+        m27 = benchmark_structural_morphism_mapper()
+        self.assertTrue(m27["passed"])
+        mapped = map_problem_to_core_modules(
+            "unit_probe_quasicrystal",
+            "4D bulk cut-and-project Hat monotile with Z2 chirality flip holonomy and erasure recovery",
+        )
+        self.assertEqual(mapped["top_modules"][0]["module_id"], "M24")
+        transfers = detect_cross_domain_transfers(
+            {
+                "problem_id": "src_math_cotg",
+                "domain": "math",
+                "desk": "kourovka",
+                "outcome": "PROVED",
+                "title": "Finite group Schur multiplier H2 cocycle flux obstruction",
+                "description": "Group cohomology cocycle holonomy obstruction forbidding global section",
+            },
+            [
+                {
+                    "problem_id": "dst_phys_gauge",
+                    "domain": "physics",
+                    "desk": "physlib",
+                    "title": "Gauge group anomaly cocycle flux obstruction",
+                    "description": "Gauge symmetry group cohomology anomaly holonomy obstruction",
+                }
+            ],
+        )
+        self.assertGreaterEqual(len(transfers), 1)
+        self.assertTrue(transfers[0]["cross_disciplinary"])
+        bp = synthesize_expansion_blueprint(
+            [{"problem_id": "g1", "outcome": "OBSTRUCTED_GAP", "title": "Super-Wieferich p-adic LTE valuation wall"}]
+        )
+        self.assertEqual(bp["records_analyzed"], 1)
+
 
 class TestFullSpectrumOrchestrationLeanAndHygiene(unittest.TestCase):
-    def test_21_engines_deterministic_roundtrip_sha256(self) -> None:
+    def test_25_engines_deterministic_roundtrip_sha256(self) -> None:
         r1 = run_all_toolkit_verifications()
         r2 = run_all_toolkit_verifications()
-        self.assertEqual(r1["total_engines"], 21)
+        self.assertEqual(r1["toolkit_version"], "0.4.0")
+        self.assertEqual(r1["total_engines"], 25)
         self.assertTrue(r1["all_17_engines_passed"])
         self.assertTrue(r1["all_21_engines_passed"])
+        self.assertTrue(r1["all_25_engines_passed"])
         self.assertEqual(r1["receipt_sha256"], r2["receipt_sha256"])
         reloaded = json.loads(json.dumps(r1))
         rehash = hashlib.sha256(json.dumps(reloaded["modules"], sort_keys=True).encode("utf-8")).hexdigest()
@@ -238,7 +303,7 @@ class TestFullSpectrumOrchestrationLeanAndHygiene(unittest.TestCase):
                 i += 1
         return "".join(out)
 
-    def test_lean4_full_78_theorems_zero_sorry_zero_custom_axioms(self) -> None:
+    def test_lean4_full_99_theorems_zero_sorry_zero_custom_axioms(self) -> None:
         audit_path = ROOT / "results" / "lean4_universal_toolkit_audit.txt"
         self.assertTrue(audit_path.exists())
         txt = audit_path.read_text(encoding="utf-8")
@@ -250,14 +315,21 @@ class TestFullSpectrumOrchestrationLeanAndHygiene(unittest.TestCase):
             ln for ln in txt.splitlines()
             if "M19_UnifiedFullMetaAudit.lean:" in ln and ("depends on axioms:" in ln or "does not depend on any axioms" in ln)
         ]
-        self.assertEqual(len(m19_lines), 78, f"Expected 78 headline theorems in M19, found {len(m19_lines)}")
+        self.assertEqual(len(m19_lines), 99, f"Expected 99 headline theorems in M19, found {len(m19_lines)}")
+        m24_to_m26_lines = [
+            ln for ln in m19_lines
+            if any(tok in ln for tok in ("DAS.MathToolkit.M24.", "DAS.MathToolkit.M25.", "DAS.MathToolkit.M26."))
+        ]
+        self.assertEqual(len(m24_to_m26_lines), 21, f"Expected 21 literal zero-axiom M24-M26 theorems, found {len(m24_to_m26_lines)}")
+        for ln in m24_to_m26_lines:
+            self.assertIn("does not depend on any axioms", ln, f"M24-M26 theorem must be literal zero-axiom: {ln}")
         for ln in m19_lines:
             if "depends on axioms:" in ln:
                 bracket = ln.split("[", 1)[1].split("]", 1)[0]
                 used = {a.strip() for a in bracket.split(",") if a.strip()}
                 self.assertTrue(used.issubset(allowed), f"Unexpected axiom in line: {ln}")
         lean_files = sorted((ROOT / "lean").glob("*.lean"))
-        self.assertEqual(len(lean_files), 19, f"Expected 19 Lean modules, found {len(lean_files)}")
+        self.assertEqual(len(lean_files), 22, f"Expected 22 Lean modules, found {len(lean_files)}")
         for lf in lean_files:
             code = self._strip_lean_comments(lf.read_text(encoding="utf-8"))
             self.assertNotRegex(code, r"\bsorry\b", f"Forbidden sorry in {lf.name}")

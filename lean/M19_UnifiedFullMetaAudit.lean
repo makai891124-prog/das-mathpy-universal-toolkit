@@ -15,16 +15,21 @@ import M15_OperatorAlgebrasFreeProb
 import M16_PDEHarmonicAnalysis
 import M17_ProbabilityStatMechTopology
 import M18_UnifiedMetaUnification
+import M24_HolographicCutProjectMonotile
+import M25_ATG_AdelicTensorCore
+import M26_COTG_ObstructionForcingBridge
 
 /-!
 # M19_UnifiedFullMetaAudit.lean
 
 Full-spectrum zero-axiom kernel meta-auditor importing ALL **16 domain modules** (`M01`–`M07`,
-`M09`–`M17`, covering all 17 mathematical disciplines of `mathpy` without discrimination) PLUS the
-**Higher-Abstraction Unifying Meta-Layer (`M18`)** (= 17 active core modules; 19 Lean files total
-including `M08` and `M19`) — **78 unconditional headline theorems total** — and printing `#print axioms`
-on EVERY SINGLE ONE so `lake clean && lake build` + `lake env leanchecker --fresh M19_UnifiedFullMetaAudit`
-cryptographically certifies:
+`M09`–`M17`, covering all 17 mathematical disciplines of `mathpy` without discrimination), the
+**Higher-Abstraction Unifying Meta-Layer (`M18`)**, PLUS the **Phase 8/9 Cognitive-Core Expansion
+Modules (`M24` Hat Monotile Holography, `M25` ATG Adelic Tensor Core, `M26` COTG Obstruction-Forcing
+Bridge)** (= 20 active core modules; 22 Lean files total including `M08` and `M19`) — **99
+unconditional headline theorems total** (including 21 literal zero-axiom `[]` theorems in `M24`–`M26`)
+— and printing `#print axioms` on EVERY SINGLE ONE so `lake clean && lake build` +
+`lake env leanchecker --fresh M19_UnifiedFullMetaAudit` cryptographically certifies:
 - ZERO external dependencies (`Mathlib`-free);
 - ZERO `sorry` / `admit` / `native_decide` / `unsafe` / custom axioms;
 - 100% unconditional Lean 4.36.0 kernel validity with 1-to-1 header-to-theorem correspondence.
@@ -141,3 +146,30 @@ cryptographically certifies:
 #print axioms DAS.MathToolkit.M18.adjunction_triangle_identities
 #print axioms DAS.MathToolkit.M18.abstract_chain_map_preserves_cohomology
 #print axioms DAS.MathToolkit.M18.unified_contractive_lyapunov_envelope
+
+-- M24: Holographic Cut-and-Project Monotile — 4D↔2D Lossless Bijection, φ⁴ Ratio, Chirality Flip & Erasure (6 flagship theorems, literal [])
+#print axioms DAS.MathToolkit.M24.five_not_square_int
+#print axioms DAS.MathToolkit.M24.zphi_ring_laws
+#print axioms DAS.MathToolkit.M24.holographic_4d_to_2d_bijection
+#print axioms DAS.MathToolkit.M24.hat_htpf_charpoly_and_perron
+#print axioms DAS.MathToolkit.M24.chirality_flip_holonomy_obstruction
+#print axioms DAS.MathToolkit.M24.holographic_window_erasure_unique_recovery
+
+-- M25: ATG Adelic Tensor Geometry Core — 0↔∞ Duality, Ostrowski, Char-2/3 Frobenius & Bareiss (8 theorems, literal [])
+#print axioms DAS.MathToolkit.M25.dual0Inf_involution
+#print axioms DAS.MathToolkit.M25.adelic_product_balance_preserved
+#print axioms DAS.MathToolkit.M25.adelic_tensor_rank_submultiplicative
+#print axioms DAS.MathToolkit.M25.atg_char2_frobenius_additive
+#print axioms DAS.MathToolkit.M25.atg_char2_square_norm_cancel
+#print axioms DAS.MathToolkit.M25.atg_char3_frobenius_additive
+#print axioms DAS.MathToolkit.M25.bareiss_det2_mul_exact
+#print axioms DAS.MathToolkit.M25.bareiss_companion_norm_invariant
+
+-- M26: COTG Cohomological Obstruction-Forcing Bridge — Holonomy, Schur Flux, Chisel, Lorentzian & Farkas (7 theorems, literal [])
+#print axioms DAS.MathToolkit.M26.cotg_local_overlap_obstruction_forbids_lift
+#print axioms DAS.MathToolkit.M26.cotg_z2_holonomy_gauge_invariant
+#print axioms DAS.MathToolkit.M26.cotg_twisted_holonomy_no_section
+#print axioms DAS.MathToolkit.M26.cotg_schur_commutator_flux_gauge_invariant
+#print axioms DAS.MathToolkit.M26.cotg_forcing_chisel_sandwich
+#print axioms DAS.MathToolkit.M26.cotg_mk_lorentzian_inertia_obstruction
+#print axioms DAS.MathToolkit.M26.cotg_farkas_two_domination_lower_bound

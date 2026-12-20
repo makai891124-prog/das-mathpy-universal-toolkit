@@ -1,0 +1,1651 @@
+{
+  "toolkit_version": "0.6.0",
+  "generated_utc": "2026-12-20T22:47:48Z",
+  "total_engines": 27,
+  "all_27_engines_passed": true,
+  "all_26_engines_passed": true,
+  "all_25_engines_passed": true,
+  "all_21_engines_passed": true,
+  "all_17_engines_passed": true,
+  "all_7_modules_passed": true,
+  "elapsed_s": 0.811,
+  "receipt_sha256": "49b79f794d48fa02f1259017ad45a1a6f5bd3dc6fc949b094dda001a9bc48b80",
+  "modules": {
+    "M01_tensor_bilinear_rank": {
+      "karatsuba_complex_muls": 3,
+      "howell_lafon_quat_muls": 8,
+      "howell_lafon_max_err_1000_trials": 2.6645352591003757e-15,
+      "strassen_64x64_max_err": 6.45705711121991e-13,
+      "strassen_64x64_muls": 117649,
+      "naive_64x64_muls": 262144,
+      "strassen_mul_reduction_pct": 55.12,
+      "cd_bilinear_ranks": {
+        "R": 1,
+        "C": 3,
+        "H": 8,
+        "O_upper": 32,
+        "S_upper": 128
+      },
+      "passed": true
+    },
+    "M02_coboundary_and_ramanujan": {
+      "k4_coboundary_expansion": {
+        "complex": "K_4",
+        "vertices": 4,
+        "edges": 6,
+        "triangles": 4,
+        "exact_coboundaries": 8,
+        "inconsistent_1cochains": 56,
+        "min_triangle_violations_on_inconsistent": 2,
+        "coboundary_expansion_constant_h1": 2.0,
+        "passed": true
+      },
+      "k5_coboundary_expansion": {
+        "complex": "K_5",
+        "vertices": 5,
+        "edges": 10,
+        "triangles": 10,
+        "exact_coboundaries": 16,
+        "inconsistent_1cochains": 1008,
+        "min_triangle_violations_on_inconsistent": 3,
+        "coboundary_expansion_constant_h1": 1.666667,
+        "passed": true
+      },
+      "paley13_ramanujan": {
+        "graph": "Paley(13)",
+        "vertices": 13,
+        "degree_d": 6,
+        "lambda_nontrivial_max": 2.302776,
+        "ramanujan_bound_2sqrt_dm1": 4.472136,
+        "spectral_gap": 3.697224,
+        "is_nonbipartite": true,
+        "is_ramanujan": true,
+        "passed": true
+      },
+      "paley29_ramanujan": {
+        "graph": "Paley(29)",
+        "vertices": 29,
+        "degree_d": 14,
+        "lambda_nontrivial_max": 3.192582,
+        "ramanujan_bound_2sqrt_dm1": 7.211103,
+        "spectral_gap": 10.807418,
+        "is_nonbipartite": true,
+        "is_ramanujan": true,
+        "passed": true
+      },
+      "passed": true
+    },
+    "M03_walsh_boolean_info": {
+      "n_bits": 6,
+      "dictator": {
+        "n_bits": 6,
+        "parseval_err": 0.0,
+        "degree1_energy_W1": 1.0,
+        "total_influence": 1.0,
+        "fourier_degree": 1,
+        "max_sensitivity": 1
+      },
+      "majority": {
+        "n_bits": 6,
+        "parseval_err": 0.0,
+        "degree1_energy_W1": 0.585938,
+        "total_influence": 1.875,
+        "fourier_degree": 6,
+        "max_sensitivity": 4
+      },
+      "parity": {
+        "n_bits": 6,
+        "parseval_err": 0.0,
+        "degree1_energy_W1": 0.0,
+        "total_influence": 6.0,
+        "fourier_degree": 6,
+        "max_sensitivity": 6
+      },
+      "dictator_maximizes_W1": true,
+      "passed": true
+    },
+    "M04_convex_duality_polytope": {
+      "feasible_lp_certificate": {
+        "status": "OPTIMAL_CERTIFIED",
+        "primal_x": [
+          50.0,
+          0.0,
+          0.0
+        ],
+        "dual_y": [
+          1.0000000000000004,
+          0.0,
+          2.9999999999999996
+        ],
+        "primal_obj": 250.0,
+        "dual_obj": 250.00000000000003,
+        "duality_gap": 2.842170943040401e-14,
+        "primal_violation": 0.0,
+        "dual_violation": 0.0,
+        "certified": true
+      },
+      "infeasible_farkas_certificate": {
+        "status": "INFEASIBLE_FARKAS_CERTIFIED",
+        "farkas_y": [
+          2.9999999999999996,
+          2.9999999999999996
+        ],
+        "min_AT_y": 0.0,
+        "b_dot_y": -29.999999999999993,
+        "certified": true
+      },
+      "passed": true
+    },
+    "M05_operator_stability_ulam": {
+      "horizon_T": 256,
+      "step_eps": 0.0001,
+      "orthogonal_drift": 0.00064718,
+      "theoretical_linear_cap_T_eps": 0.0256,
+      "orthogonal_within_linear_cap": true,
+      "expansive_1p03_drift": 0.7161,
+      "drift_suppression_ratio_x": 1106.44,
+      "jordan2_op_norm": 1.0,
+      "jordan2_numerical_radius": 0.5,
+      "jordan2_crouzeix_ratio": 2.0,
+      "wagner_2x2_max_err_100_trials": 1.1504075052018255e-14,
+      "passed": true
+    },
+    "M06_spinglass_quantum_bounds": {
+      "frustrated_triangle": {
+        "n_spins": 3,
+        "ground_energy": -1.0,
+        "ground_energy_per_spin": -0.333333,
+        "frustrated_triangles": 1,
+        "total_triangles": 1,
+        "frustration_ratio": 1.0
+      },
+      "sk_10spin_exact": {
+        "n_spins": 10,
+        "ground_energy": -3.564794,
+        "ground_energy_per_spin": -0.356479,
+        "frustrated_triangles": 60,
+        "total_triangles": 120,
+        "frustration_ratio": 0.5
+      },
+      "entanglement_8q_4v4": {
+        "product": {
+          "schmidt_rank": 1,
+          "max_possible_rank": 16,
+          "entanglement_entropy_bits": 0.0,
+          "is_product_state": true
+        },
+        "ghz": {
+          "schmidt_rank": 2,
+          "max_possible_rank": 16,
+          "entanglement_entropy_bits": 1.0,
+          "is_product_state": false
+        },
+        "haar_random_volume_law": {
+          "schmidt_rank": 16,
+          "max_possible_rank": 16,
+          "entanglement_entropy_bits": 3.32791,
+          "is_product_state": false
+        }
+      },
+      "passed": true
+    },
+    "M07_logic_memory_barriers": {
+      "sat_instance": {
+        "satisfiable": true,
+        "assignment": {
+          "1": true,
+          "2": false,
+          "3": true,
+          "4": false
+        },
+        "verification_mode": "external_clause_check",
+        "verified": true
+      },
+      "php32_unsat_instance": {
+        "satisfiable": false,
+        "assignment": null,
+        "verification_mode": "exhaustive_dpll_search",
+        "verified": true
+      },
+      "adelic_product_formula": {
+        "rational": "2100/1859",
+        "finite_valuations_vp": {
+          "2": 2,
+          "3": 1,
+          "5": 2,
+          "7": 1,
+          "11": -1,
+          "13": -2
+        },
+        "exact_integer_balance": true,
+        "log_archimedean": 0.12189863599,
+        "log_finite_sum": -0.12189863599,
+        "product_formula_residual": 2.220446049250313e-16,
+        "passed": true
+      },
+      "qwen7b_hlora_memory_regime": {
+        "dimension_d": 3584,
+        "available_memory_floats": 2523136,
+        "d_squared": 12845056,
+        "memory_to_d2_ratio": 0.196429,
+        "regime": "SUBQUADRATIC_MEMORY_CONSTRAINED",
+        "guidance": "Sub-quadratic memory regime (Family 140): expect higher sample complexity unless exploiting low-rank / structured H-LoRA/O-LoRA + wake-sleep replay."
+      },
+      "passed": true
+    },
+    "M09_algebra_homological_rings": {
+      "max_jacobi_2x2_100_trials": 3.076740298213702e-15,
+      "max_jacobi_8x8_20_trials": 4.451814363771319e-14,
+      "max_cayley_hamilton_2x2": 1.2262814116578437e-15,
+      "max_det_multiplicativity_err": 2.248201624865942e-15,
+      "rank_deficient_kernel": {
+        "shape": [
+          3,
+          4
+        ],
+        "rank": 2,
+        "nullity": 2,
+        "rank_plus_nullity_eq_n": true,
+        "injective": false,
+        "kernel_residual": 2.0226179448105346e-14,
+        "passed": true
+      },
+      "injective_kernel": {
+        "shape": [
+          3,
+          2
+        ],
+        "rank": 2,
+        "nullity": 0,
+        "rank_plus_nullity_eq_n": true,
+        "injective": true,
+        "kernel_residual": 0.0,
+        "passed": true
+      },
+      "passed": true
+    },
+    "M10_algebraic_complex_geometry": {
+      "max_klein_quadric_err_200_trials": 1.4210854715202004e-14,
+      "max_projective_scaling_err": 3.552713678800501e-15,
+      "non_decomposable_2form_klein": 1.0,
+      "discriminant_no_root": {
+        "a": 2,
+        "b": 1,
+        "c": 3,
+        "discriminant": -23,
+        "status": "NO_REAL_OR_RATIONAL_ROOT"
+      },
+      "discriminant_rational": {
+        "a": 1,
+        "b": -5,
+        "c": 6,
+        "discriminant": 1,
+        "status": "TWO_RATIONAL_ROOTS"
+      },
+      "discriminant_irrational": {
+        "a": 1,
+        "b": 0,
+        "c": -2,
+        "discriminant": 8,
+        "status": "TWO_IRRATIONAL_REAL_ROOTS"
+      },
+      "zariski_union_intersection_exact": true,
+      "passed": true
+    },
+    "M11_convex_metric_diff_geometry": {
+      "max_sl2_symplectic_err_200_trials": 5.551115123125783e-15,
+      "max_cat0_parallelogram_err_32d": 1.1368683772161603e-13,
+      "max_lagrange_cauchy_schwarz_err_32d": 9.094947017729282e-13,
+      "platonic_gauss_bonnet": [
+        {
+          "solid": "Tetrahedron",
+          "V": 4,
+          "E": 6,
+          "F": 4,
+          "euler_chi": 2,
+          "total_curvature_over_pi": 4.0,
+          "gauss_bonnet_err": 0.0,
+          "passed": true
+        },
+        {
+          "solid": "Cube",
+          "V": 8,
+          "E": 12,
+          "F": 6,
+          "euler_chi": 2,
+          "total_curvature_over_pi": 4.0,
+          "gauss_bonnet_err": 0.0,
+          "passed": true
+        },
+        {
+          "solid": "Octahedron",
+          "V": 6,
+          "E": 12,
+          "F": 8,
+          "euler_chi": 2,
+          "total_curvature_over_pi": 4.0,
+          "gauss_bonnet_err": 1.7763568394002505e-15,
+          "passed": true
+        },
+        {
+          "solid": "Dodecahedron",
+          "V": 20,
+          "E": 30,
+          "F": 12,
+          "euler_chi": 2,
+          "total_curvature_over_pi": 4.0,
+          "gauss_bonnet_err": 0.0,
+          "passed": true
+        },
+        {
+          "solid": "Icosahedron",
+          "V": 12,
+          "E": 30,
+          "F": 20,
+          "euler_chi": 2,
+          "total_curvature_over_pi": 4.0,
+          "gauss_bonnet_err": 7.105427357601002e-15,
+          "passed": true
+        }
+      ],
+      "mahler_2d_exact_volumes": {
+        "symmetric_square_x_crosspolytope": 8.0,
+        "euclidean_disk_x_disk": 9.869604,
+        "nonsymmetric_simplex_x_polar": 6.75,
+        "symmetric_mahler_min_is_8": true
+      },
+      "passed": true
+    },
+    "M12_dynamical_ergodic_theory": {
+      "birkhoff_N": 1000,
+      "birkhoff_telescoping_err": 1.9984014443252818e-15,
+      "birkhoff_ergodic_mean_abs": 7.7e-05,
+      "arnold_cat_integer_inverse_exact": true,
+      "arnold_cat_periods_mod_m": {
+        "2": 3,
+        "3": 4,
+        "4": 3,
+        "5": 10,
+        "7": 8,
+        "10": 30,
+        "16": 12
+      },
+      "poincare_N64_max_return": 40,
+      "poincare_all_within_N": true,
+      "lyapunov_descent_steps": 6,
+      "passed": true
+    },
+    "M13_group_theory_representations": {
+      "s3_order": 6,
+      "a3_kernel_order": 3,
+      "s3_non_abelian": true,
+      "sign_homomorphism_exact": true,
+      "max_haar_left_invariance_err": 0.0,
+      "ulam_s3_rectification": {
+        "initial_homomorphism_defect": 0.0701255,
+        "rectified_homomorphism_defect": 7.523569326508906e-16,
+        "defect_reduction_ratio_x": 93207755525457.88,
+        "passed": true
+      },
+      "passed": true
+    },
+    "M14_number_theory_arithmetic": {
+      "bezout_1071_462": {
+        "a": 1071,
+        "b": 462,
+        "gcd": 21,
+        "u": -3,
+        "v": 7,
+        "certified": true
+      },
+      "bezout_fib180_certified": true,
+      "bezout_fib180_gcd": 1,
+      "euclid_prime_above_10": {
+        "N": 10,
+        "prime_p": 11,
+        "p_gt_N": true,
+        "divides_Nfact_plus_1": true,
+        "passed": true
+      },
+      "pell_d2_12terms": {
+        "d": 2,
+        "n_terms": 12,
+        "first_solution": [
+          3,
+          2
+        ],
+        "last_solution_digits": 9,
+        "all_exact_pell_1": true,
+        "passed": true
+      },
+      "pell_d7_10terms": {
+        "d": 7,
+        "n_terms": 10,
+        "first_solution": [
+          8,
+          3
+        ],
+        "last_solution_digits": 12,
+        "all_exact_pell_1": true,
+        "passed": true
+      },
+      "lagrange_four_square_exact": true,
+      "passed": true
+    },
+    "M15_operator_algebras_tracial": {
+      "star_algebra_8x8": {
+        "dim": 8,
+        "star_antimul_err": 0.0,
+        "trace_cyclicity_err": 1.9860273225978185e-15,
+        "normalized_trace_AstarA_re": 10.137791263442022,
+        "normalized_trace_AstarA_im_abs": 0.0,
+        "commutator_trace_abs": 1.7763568394002505e-15,
+        "passed": true
+      },
+      "orthogonal_projection_rank3_in_C8": {
+        "self_adjoint_err": 0.0,
+        "idempotent_err": 5.854338351160019e-16,
+        "complement_orth_err": 5.888452831398518e-16,
+        "pythagorean_err": 7.105427357601002e-15,
+        "passed": true
+      },
+      "commutator_frobenius_dist_sq_to_I": 2891.163541,
+      "commutator_dist_sq_ge_dim8": true,
+      "passed": true
+    },
+    "M16_pde_harmonic_analysis": {
+      "graph_laplacian_12node": {
+        "n_nodes": 12,
+        "greens_identity_err": 3.552713678800501e-15,
+        "self_adjoint_err": 3.552713678800501e-15,
+        "dirichlet_energy_u": 102.970843,
+        "mass_conservation_err": 2.6645352591003757e-15,
+        "passed": true
+      },
+      "heat_2d_16x16_dissipation": {
+        "grid": "16x16",
+        "steps": 40,
+        "alpha": 0.15,
+        "mass_drift": 7.105427357601002e-15,
+        "initial_l2_energy": 225.88047,
+        "final_l2_energy": 1.193587,
+        "energy_decay_ratio": 0.005284,
+        "monotone_l2_decay": true,
+        "passed": true
+      },
+      "dual_grid_cauchy_riemann_z2": {
+        "max_cr1_err": 0.0,
+        "max_cr2_err": 0.0,
+        "max_laplacian_u_err": 0.0,
+        "max_laplacian_v_err": 0.0,
+        "passed": true
+      },
+      "passed": true
+    },
+    "M17_prob_statmech_topology": {
+      "markov_inequality_holds": true,
+      "markov_lhs": 0.54,
+      "markov_rhs": 1.798108,
+      "jensen_variance_identity_err": 3.1086244689504383e-15,
+      "markov_chain_8state_contraction": {
+        "states": 8,
+        "steps": 20,
+        "initial_tv": 1.0,
+        "final_tv": 9.367506770274758e-16,
+        "mass_conservation_err": 2.220446049250313e-16,
+        "monotone_tv_contraction": true,
+        "passed": true
+      },
+      "s2_simplicial_homology": {
+        "d1_comp_d2_norm": 0.0,
+        "betti_R": [
+          1,
+          0,
+          1
+        ],
+        "euler_poincare_chi": 2,
+        "passed": true
+      },
+      "closed_surface_euler_classification": {
+        "S2_chi": 2,
+        "T2_minimal_K7_chi": 0,
+        "RP2_minimal_K6_chi": 1,
+        "all_pairwise_distinct": true
+      },
+      "passed": true
+    },
+    "M18_unified_meta_unification": {
+      "disciplines_unified": 17,
+      "engines_orchestrated": 17,
+      "lean_modules_verified": 19,
+      "functor_det_transport_ok": true,
+      "adjunction_triangle_identities": {
+        "galois_hom_iff_exact": true,
+        "unit_inflation_exact": true,
+        "counit_deflation_exact": true,
+        "triangle_identity_1_FGF_eq_F": true,
+        "triangle_identity_2_GFG_eq_G": true,
+        "passed": true
+      },
+      "abstract_chain_map_s2": {
+        "complex_A_d1d0_err": 0.0,
+        "complex_B_d1d0_err": 0.0,
+        "chain_map_comm0_err": 0.0,
+        "chain_map_comm1_err": 0.0,
+        "passed": true
+      },
+      "unified_contractive_lyapunov_envelope": {
+        "horizon_T": 64,
+        "perturbed_drift": 0.00241545,
+        "linear_cap_T_eps": 0.064,
+        "drift_within_cap": true,
+        "lyapunov_monotone_nonincreasing": true,
+        "initial_energy_V0": 7.5,
+        "final_energy_VT": 0.564936,
+        "gated_accepted": 10,
+        "gated_rejected_poison": 10,
+        "gated_safe_and_nonregressing": true,
+        "passed": true
+      },
+      "passed": true
+    },
+    "M20_wavefront_ci_dag": {
+      "schedule_depth": 5,
+      "max_wave_width": 3,
+      "mean_parallelism": 1.6,
+      "edges_pruned_by_hasse": 4,
+      "collisions_detected": {
+        "helper_det": [
+          "ModA",
+          "ModB"
+        ]
+      },
+      "clean_guard_ok": true,
+      "dirty_guard_issues": [
+        "CRLF_LINE_ENDING",
+        "PROOF_BYPASS_TOKEN",
+        "POST_HEADER_IMPORT:L4"
+      ],
+      "passed": true
+    },
+    "M21_grobner_free_normal_form": {
+      "f8_frobenius_rank": 3,
+      "f8_frobenius_order3_identity": true,
+      "nilpotent_char2_frobenius_rank": 1,
+      "f27_frobenius_rank": 3,
+      "freshmans_dream_p2_p3": [
+        true,
+        true
+      ],
+      "mod_by_monic_idempotent": true,
+      "char2_multiplier_exhaustive_16": true,
+      "passed": true
+    },
+    "M22_explicit_arith_descent": {
+      "quartic_norm_a": 1,
+      "quartic_norm_b": 74,
+      "quartic_norm_ab": 74,
+      "norm_multiplicativity_exact": true,
+      "padic_3_precision": 43046721,
+      "padic_3_lifted_root": 28315264,
+      "local_obstruction_detected_at_3": [
+        3
+      ],
+      "local_solvable_clean": true,
+      "passed": true
+    },
+    "M23_red_blue_obstruction_gate": {
+      "missing_hypothesis_gate": "HARD_NO_GO_MISSING_HYPOTHESIS",
+      "implicit_theorem_gate": "HARD_NO_GO_IMPLIES_OPEN_THEOREM",
+      "variant_mismatch_gate": "HARD_NO_GO_VARIANT_MISMATCH",
+      "finite_counterexample_gate": "STRONG_GO_REFUTE",
+      "finite_counterexample_witness": {
+        "n": 40,
+        "value": 1681,
+        "factor": 41
+      },
+      "clean_go_gate": "STRONG_GO_PROVE",
+      "passed": true
+    },
+    "M24_holographic_cut_project_monotile": {
+      "zphi_ring_identities_exact": true,
+      "phi_pow4_exact_value": true,
+      "hat_substitution_eigenvalue_ratio": 6.854101966249686,
+      "hat_substitution_convergence_error": 7.713341076964753e-10,
+      "holographic_erasure_recovery": {
+        "points_tested": 500,
+        "max_bulk_reconstruction_error": 0,
+        "max_internal_prediction_error": 0,
+        "erasure_recovery_exact": true
+      },
+      "passed": true
+    },
+    "M25_atg_adelic_tensor_core": {
+      "module": "M25_ATG_AdelicTensorCore",
+      "adelic_multisite_balance": {
+        "rational_count": 3,
+        "per_rational": [
+          {
+            "rational": "600/847",
+            "site_count": 5,
+            "exact_balance": true,
+            "dual_0_inf_balance": true,
+            "dual_0_inf_involution_ok": true,
+            "m07_cross_check_passed": true
+          },
+          {
+            "rational": "539/234",
+            "site_count": 5,
+            "exact_balance": true,
+            "dual_0_inf_balance": true,
+            "dual_0_inf_involution_ok": true,
+            "m07_cross_check_passed": true
+          },
+          {
+            "rational": "221/5",
+            "site_count": 3,
+            "exact_balance": true,
+            "dual_0_inf_balance": true,
+            "dual_0_inf_involution_ok": true,
+            "m07_cross_check_passed": true
+          }
+        ],
+        "tensor_product_rational": "2380/33",
+        "concatenated_site_count": 13,
+        "concatenated_exact_balance": true,
+        "valuation_additivity_exact": true,
+        "combined_valuations_vp": {
+          "2": 2,
+          "3": -1,
+          "5": 1,
+          "7": 1,
+          "11": -1,
+          "17": 1
+        },
+        "passed": true
+      },
+      "frobenius_normal_form_suite": {
+        "char2_f8": {
+          "characteristic_p": 2,
+          "frobenius_power_e": 1,
+          "degree": 3,
+          "a_normal_form": [
+            1,
+            0,
+            1
+          ],
+          "b_normal_form": [
+            1,
+            1,
+            1
+          ],
+          "mod_by_monic_idempotent": true,
+          "frobenius_additive_exact": true,
+          "frobenius_matrix": [
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              1
+            ],
+            [
+              0,
+              1,
+              1
+            ]
+          ],
+          "frobenius_rank": 3,
+          "f_pure_separable": true,
+          "char2_square_norm_cancel": {
+            "input_poly_f2": [
+              1,
+              0,
+              1
+            ],
+            "square_poly_f2": [
+              1,
+              0,
+              0,
+              0,
+              1
+            ],
+            "odd_degrees_vanish": true,
+            "even_degrees_project_exact": true,
+            "passed": true
+          },
+          "passed": true
+        },
+        "char2_nilpotent_obstruction": {
+          "characteristic_p": 2,
+          "frobenius_power_e": 1,
+          "degree": 2,
+          "a_normal_form": [
+            1,
+            1
+          ],
+          "b_normal_form": [
+            0,
+            1
+          ],
+          "mod_by_monic_idempotent": true,
+          "frobenius_additive_exact": true,
+          "frobenius_matrix": [
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "frobenius_rank": 1,
+          "f_pure_separable": false,
+          "char2_square_norm_cancel": {
+            "input_poly_f2": [
+              1,
+              1
+            ],
+            "square_poly_f2": [
+              1,
+              0,
+              1
+            ],
+            "odd_degrees_vanish": true,
+            "even_degrees_project_exact": true,
+            "passed": true
+          },
+          "passed": true
+        },
+        "char3_f27": {
+          "characteristic_p": 3,
+          "frobenius_power_e": 1,
+          "degree": 3,
+          "a_normal_form": [
+            1,
+            1
+          ],
+          "b_normal_form": [
+            2,
+            1
+          ],
+          "mod_by_monic_idempotent": true,
+          "frobenius_additive_exact": true,
+          "frobenius_matrix": [
+            [
+              1,
+              2,
+              1
+            ],
+            [
+              0,
+              1,
+              1
+            ],
+            [
+              0,
+              0,
+              1
+            ]
+          ],
+          "frobenius_rank": 3,
+          "f_pure_separable": true,
+          "char2_square_norm_cancel": null,
+          "passed": true
+        },
+        "passed": true
+      },
+      "bareiss_companion_suite": {
+        "bareiss_3x3_pivot_identity": {
+          "det_bareiss": 535,
+          "det_cofactor": 535,
+          "bareiss_pivot_minor_det": 2675,
+          "pivot_a11": 5,
+          "exact_divisibility_zero_remainder": true,
+          "passed": true
+        },
+        "quadratic_companion_invariants": {
+          "degree": 2,
+          "minpoly": [
+            3,
+            -2,
+            1
+          ],
+          "alpha_beta_mod_minpoly": [
+            37,
+            -4
+          ],
+          "norm_alpha": 19,
+          "norm_beta": 59,
+          "norm_alpha_beta": 1121,
+          "companion_homomorphism_exact": true,
+          "bareiss_norm_multiplicative": true,
+          "cayley_hamilton_exact": true,
+          "unimodular_similarity_invariant": true,
+          "passed": true
+        },
+        "quartic_companion_invariants": {
+          "degree": 4,
+          "minpoly": [
+            2,
+            0,
+            -2,
+            0,
+            1
+          ],
+          "alpha_beta_mod_minpoly": [
+            2,
+            1,
+            0,
+            1
+          ],
+          "norm_alpha": 1,
+          "norm_beta": 74,
+          "norm_alpha_beta": 74,
+          "companion_homomorphism_exact": true,
+          "bareiss_norm_multiplicative": true,
+          "cayley_hamilton_exact": true,
+          "unimodular_similarity_invariant": true,
+          "passed": true
+        },
+        "passed": true
+      },
+      "kronecker_tensor_rank_bounder": {
+        "sites": [
+          {
+            "name": "Karatsuba_C",
+            "input_dim_a": 2,
+            "input_dim_b": 2,
+            "output_dim": 2,
+            "naive_rank": 4,
+            "certified_rank": 3,
+            "matrix_side": null
+          },
+          {
+            "name": "Strassen_2x2",
+            "input_dim_a": 4,
+            "input_dim_b": 4,
+            "output_dim": 4,
+            "naive_rank": 8,
+            "certified_rank": 7,
+            "matrix_side": 2
+          },
+          {
+            "name": "HowellLafon_H",
+            "input_dim_a": 4,
+            "input_dim_b": 4,
+            "output_dim": 4,
+            "naive_rank": 16,
+            "certified_rank": 8,
+            "matrix_side": null
+          }
+        ],
+        "kronecker_certified_rank_bound": 168,
+        "kronecker_naive_rank": 512,
+        "multiplication_reduction_pct": 67.1875,
+        "effective_square_omega": null,
+        "complex_mat2_kronecker_21mul_exact": true,
+        "m01_bridge_karatsuba_ok": true,
+        "m01_bridge_howell_lafon_ok": true,
+        "m01_bridge_strassen8_exact": true,
+        "passed": true
+      },
+      "passed": true,
+      "sha256": "2b3b6ea62e3b7b14b04ce19bf17e1d4c5e781ba99f9487ca9e05efcd4d8b89b0"
+    },
+    "M26_cotg_obstruction_forcing_bridge": {
+      "module": "M26_COTG_ObstructionForcingBridge",
+      "cohomology_flux_suite": {
+        "z2_twisted": {
+          "cycle_length": 3,
+          "transitions": [
+            1,
+            1,
+            -1
+          ],
+          "holonomy_w1": -1,
+          "gauge_transformed_transitions": [
+            -1,
+            -1,
+            -1
+          ],
+          "gauge_invariant": true,
+          "has_global_section": false,
+          "explicit_section": null,
+          "section_verified": true,
+          "topologically_obstructed": true,
+          "passed": true
+        },
+        "z2_trivial": {
+          "cycle_length": 3,
+          "transitions": [
+            -1,
+            1,
+            -1
+          ],
+          "holonomy_w1": 1,
+          "gauge_transformed_transitions": [
+            -1,
+            -1,
+            1
+          ],
+          "gauge_invariant": true,
+          "has_global_section": true,
+          "explicit_section": [
+            1,
+            -1,
+            -1
+          ],
+          "section_verified": true,
+          "topologically_obstructed": false,
+          "passed": true
+        },
+        "h2_v4_pauli": {
+          "group_order": 4,
+          "modulus": 2,
+          "normalized": true,
+          "cocycle_law_exact": true,
+          "flux_gauge_invariant": true,
+          "nontrivial_commuting_flux_count": 3,
+          "nontrivial_flux_witnesses": [
+            {
+              "g": 1,
+              "h": 2,
+              "flux_mod_m": 1,
+              "flux_order": 2
+            },
+            {
+              "g": 1,
+              "h": 3,
+              "flux_mod_m": 1,
+              "flux_order": 2
+            },
+            {
+              "g": 2,
+              "h": 3,
+              "flux_mod_m": 1,
+              "flux_order": 2
+            }
+          ],
+          "forced_degree_divisor_m": 2,
+          "nontrivial_in_h2": true,
+          "passed": true
+        },
+        "h3_z2_3_borromean_slant": {
+          "group_order": 8,
+          "modulus": 2,
+          "cocycle3_law_exact": true,
+          "all_slant_products_valid_h2": true,
+          "nontrivial_slant_twist_count": 7,
+          "slant_flux_witnesses": [
+            {
+              "twist_g": 1,
+              "centralizer_order": 8,
+              "x": 2,
+              "y": 4,
+              "slant_flux_mod_m": 1,
+              "forced_divisor": 2
+            },
+            {
+              "twist_g": 2,
+              "centralizer_order": 8,
+              "x": 1,
+              "y": 4,
+              "slant_flux_mod_m": 1,
+              "forced_divisor": 2
+            },
+            {
+              "twist_g": 3,
+              "centralizer_order": 8,
+              "x": 1,
+              "y": 4,
+              "slant_flux_mod_m": 1,
+              "forced_divisor": 2
+            },
+            {
+              "twist_g": 4,
+              "centralizer_order": 8,
+              "x": 1,
+              "y": 2,
+              "slant_flux_mod_m": 1,
+              "forced_divisor": 2
+            },
+            {
+              "twist_g": 5,
+              "centralizer_order": 8,
+              "x": 1,
+              "y": 2,
+              "slant_flux_mod_m": 1,
+              "forced_divisor": 2
+            },
+            {
+              "twist_g": 6,
+              "centralizer_order": 8,
+              "x": 1,
+              "y": 2,
+              "slant_flux_mod_m": 1,
+              "forced_divisor": 2
+            },
+            {
+              "twist_g": 7,
+              "centralizer_order": 8,
+              "x": 1,
+              "y": 2,
+              "slant_flux_mod_m": 1,
+              "forced_divisor": 2
+            }
+          ],
+          "nontrivial_type3_anomaly_in_h3": true,
+          "passed": true
+        },
+        "passed": true
+      },
+      "spectral_chisel_and_lorentzian_suite": {
+        "chisel_2A5": {
+          "label": "2.A_5=SL(2,5)",
+          "degrees": [
+            2,
+            2,
+            4,
+            6
+          ],
+          "class_count_r": 4,
+          "local_floor_m": 2,
+          "plancherel_G": 60,
+          "S3": 296,
+          "L1_local_floor": 240,
+          "L2_class_compression_exact": "900/1",
+          "L2_float": 900.0,
+          "S4_actual": 1584,
+          "U4_simplex_upper": 2352,
+          "pinch_ratio_U4_over_L2": 2.613333,
+          "class_ceiling_ok": true,
+          "sandwich_L1_le_L2_le_S4_le_U4": true,
+          "holder_p3_ok": true,
+          "equidimensional_rigidity_ok": true,
+          "no_1d_leakage_ok": true,
+          "passed": true
+        },
+        "chisel_2A6": {
+          "label": "2.A_6",
+          "degrees": [
+            4,
+            4,
+            8,
+            8,
+            10,
+            10
+          ],
+          "class_count_r": 6,
+          "local_floor_m": 2,
+          "plancherel_G": 360,
+          "S3": 3152,
+          "L1_local_floor": 1440,
+          "L2_class_compression_exact": "21600/1",
+          "L2_float": 21600.0,
+          "S4_actual": 28704,
+          "U4_simplex_upper": 115680,
+          "pinch_ratio_U4_over_L2": 5.355556,
+          "class_ceiling_ok": true,
+          "sandwich_L1_le_L2_le_S4_le_U4": true,
+          "holder_p3_ok": true,
+          "equidimensional_rigidity_ok": true,
+          "no_1d_leakage_ok": true,
+          "passed": true
+        },
+        "chisel_central_r1": {
+          "label": "central_type_r1",
+          "degrees": [
+            8
+          ],
+          "class_count_r": 1,
+          "local_floor_m": 8,
+          "plancherel_G": 64,
+          "S3": 512,
+          "L1_local_floor": 4096,
+          "L2_class_compression_exact": "4096/1",
+          "L2_float": 4096.0,
+          "S4_actual": 4096,
+          "U4_simplex_upper": 4096,
+          "pinch_ratio_U4_over_L2": 1.0,
+          "class_ceiling_ok": true,
+          "sandwich_L1_le_L2_le_S4_le_U4": true,
+          "holder_p3_ok": true,
+          "equidimensional_rigidity_ok": true,
+          "no_1d_leakage_ok": true,
+          "passed": true
+        },
+        "mk_flat_k2": {
+          "k_atoms": 2,
+          "lattice_size": 4,
+          "weight_sum": 0,
+          "schoenberg_Q": 0,
+          "formula_4k_k_minus_2": 0,
+          "formula_exact": true,
+          "lorentzian_obstructed": false,
+          "euclidean_embedding_forbidden": false,
+          "passed": true
+        },
+        "mk_lorentzian_k3": {
+          "k_atoms": 3,
+          "lattice_size": 5,
+          "weight_sum": 0,
+          "schoenberg_Q": 12,
+          "formula_4k_k_minus_2": 12,
+          "formula_exact": true,
+          "lorentzian_obstructed": true,
+          "euclidean_embedding_forbidden": true,
+          "passed": true
+        },
+        "mk_lorentzian_k6": {
+          "k_atoms": 6,
+          "lattice_size": 8,
+          "weight_sum": 0,
+          "schoenberg_Q": 96,
+          "formula_4k_k_minus_2": 96,
+          "formula_exact": true,
+          "lorentzian_obstructed": true,
+          "euclidean_embedding_forbidden": true,
+          "passed": true
+        },
+        "passed": true
+      },
+      "farkas_two_domination_suite": {
+        "C_5": {
+          "graph_name": "C_5",
+          "n": 5,
+          "edge_count": 5,
+          "dual_weights_y": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "capacity_C": 4,
+          "max_vertex_load": 4,
+          "dual_feasible_exact": true,
+          "twice_sum_y": 10,
+          "exact_rational_lower_bound": "5/2",
+          "certified_gamma2_lower_bound": 3,
+          "witness_dominating_set": [
+            0,
+            2,
+            3
+          ],
+          "witness_valid_2_dominating": true,
+          "witness_size": 3,
+          "exact_optimal_gap_zero": true,
+          "m26_lean_certificate": {
+            "theorem": "DAS.MathToolkit.M26.cotg_farkas_two_domination_lower_bound",
+            "n": 5,
+            "y": [
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "C": 4,
+            "twice_sum_y": 10,
+            "lower_bound_ceil": 3
+          },
+          "passed": true
+        },
+        "P_4_irregular": {
+          "graph_name": "P_4_irregular",
+          "n": 4,
+          "edge_count": 3,
+          "dual_weights_y": [
+            2,
+            1,
+            1,
+            2
+          ],
+          "capacity_C": 5,
+          "max_vertex_load": 5,
+          "dual_feasible_exact": true,
+          "twice_sum_y": 12,
+          "exact_rational_lower_bound": "12/5",
+          "certified_gamma2_lower_bound": 3,
+          "witness_dominating_set": [
+            0,
+            1,
+            3
+          ],
+          "witness_valid_2_dominating": true,
+          "witness_size": 3,
+          "exact_optimal_gap_zero": true,
+          "m26_lean_certificate": {
+            "theorem": "DAS.MathToolkit.M26.cotg_farkas_two_domination_lower_bound",
+            "n": 4,
+            "y": [
+              2,
+              1,
+              1,
+              2
+            ],
+            "C": 5,
+            "twice_sum_y": 12,
+            "lower_bound_ceil": 3
+          },
+          "passed": true
+        },
+        "Petersen_10": {
+          "graph_name": "Petersen_10",
+          "n": 10,
+          "edge_count": 15,
+          "dual_weights_y": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "capacity_C": 5,
+          "max_vertex_load": 5,
+          "dual_feasible_exact": true,
+          "twice_sum_y": 20,
+          "exact_rational_lower_bound": "4/1",
+          "certified_gamma2_lower_bound": 4,
+          "witness_dominating_set": [
+            0,
+            2,
+            8,
+            9
+          ],
+          "witness_valid_2_dominating": true,
+          "witness_size": 4,
+          "exact_optimal_gap_zero": true,
+          "m26_lean_certificate": {
+            "theorem": "DAS.MathToolkit.M26.cotg_farkas_two_domination_lower_bound",
+            "n": 10,
+            "y": [
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1,
+              1
+            ],
+            "C": 5,
+            "twice_sum_y": 20,
+            "lower_bound_ceil": 4
+          },
+          "passed": true
+        },
+        "passed": true
+      },
+      "phase0_enhanced_obstruction_gate_suite": {
+        "zfc_sigma12": {
+          "problem_id": "case_zfc_sigma12",
+          "verdict": "HARD_NO_GO_ZFC_SIGMA12_INDEPENDENCE",
+          "barrier_category": "ZFC_SIGMA12_INDEPENDENCE",
+          "reasons": [
+            "Target depends on set-theoretic / Sigma^1_2 principles independent of ZFC: ['Sigma^1_2 Lebesgue measurability (Projective Determinacy)']"
+          ],
+          "ci_closure_modules": null,
+          "ci_closure_cap": 1024,
+          "counterexample_witness": null
+        },
+        "ci_closure_cap": {
+          "problem_id": "case_ci_closure_1480",
+          "verdict": "HARD_NO_GO_CI_CLOSURE_CAP_EXCEEDED",
+          "barrier_category": "CI_CLOSURE_CAP_GT_1024",
+          "reasons": [
+            "Transitive dependency closure (1480 modules) exceeds CI cap (1024). Refactor via zero-import ATG/COTG core-ification or Hasse transitive reduction."
+          ],
+          "ci_closure_modules": 1480,
+          "ci_closure_cap": 1024,
+          "counterexample_witness": null
+        },
+        "literature_frontier": {
+          "problem_id": "case_frontier_schanuel",
+          "verdict": "HARD_NO_GO_LITERATURE_FRONTIER_BARRIER",
+          "barrier_category": "LITERATURE_FRONTIER_BARRIER",
+          "reasons": [
+            "Target hits an unresolved literature frontier barrier absent from frozen hypotheses: ['Schanuel Conjecture']"
+          ],
+          "ci_closure_modules": null,
+          "ci_closure_cap": 1024,
+          "counterexample_witness": null
+        },
+        "finite_refute": {
+          "problem_id": "case_finite_refute_mk",
+          "verdict": "STRONG_GO_REFUTE",
+          "barrier_category": "EXACT_FINITE_COUNTEREXAMPLE",
+          "reasons": [
+            "Exact deterministic finite counterexample witness certified."
+          ],
+          "ci_closure_modules": 12,
+          "ci_closure_cap": 1024,
+          "counterexample_witness": {
+            "k": 3,
+            "Q_Mk": 12
+          }
+        },
+        "clean_go": {
+          "problem_id": "case_clean_cotg_go",
+          "verdict": "STRONG_GO_PROVE",
+          "barrier_category": "CLEAR_FOR_FORMALIZATION",
+          "reasons": [
+            "Passed hypothesis, reduction, and quantifier pre-flight with zero obstruction."
+          ],
+          "ci_closure_modules": 2,
+          "ci_closure_cap": 1024,
+          "counterexample_witness": null
+        },
+        "passed": true
+      },
+      "passed": true,
+      "sha256": "a018dd3c49b67280a1c0c62fc25f34cd3153fdaf406d1bdcfaf103455277ae68"
+    },
+    "M27_arithmetic_invariant_lte_certifier": {
+      "module": "M27_ArithmeticInvariantJumpAndLTECertifier",
+      "lean_theorems": 7,
+      "literal_zero_axioms": true,
+      "lte_step_m5": {
+        "b": 2,
+        "q": 3,
+        "m": 5,
+        "witness": 56793,
+        "exact_match": true
+      },
+      "lte_tower_m3_h2": {
+        "b": 2,
+        "q": 1,
+        "m": 3,
+        "height": 2,
+        "exponent": 9,
+        "dividing_power": 27,
+        "witness_digits": 5,
+        "exact_match": true
+      },
+      "wieferich_a2_p7_k4": {
+        "a": 2,
+        "p": 7,
+        "k": 4,
+        "order_divides_3": true,
+        "wieferich_quotient": 1,
+        "is_super_wieferich_base": false,
+        "p2_divides_a3k_minus_1": false,
+        "criterion_iff_holds": true,
+        "exact_k_identity": true,
+        "exact_p_super_lift": true,
+        "exact_match": true
+      },
+      "wieferich_a2_p7_k7": {
+        "a": 2,
+        "p": 7,
+        "k": 7,
+        "order_divides_3": true,
+        "wieferich_quotient": 1,
+        "is_super_wieferich_base": false,
+        "p2_divides_a3k_minus_1": true,
+        "criterion_iff_holds": true,
+        "exact_k_identity": true,
+        "exact_p_super_lift": true,
+        "exact_match": true
+      },
+      "jump_preserved": {
+        "modulus": 7,
+        "length": 5,
+        "invariant_preserved": true,
+        "first_jump_index": null,
+        "prefix_delta_sum": 20,
+        "exact_match": true
+      },
+      "jump_detected": {
+        "modulus": 7,
+        "length": 4,
+        "invariant_preserved": false,
+        "first_jump_index": 3,
+        "residue_before": 5,
+        "residue_at_jump": 6,
+        "exact_match": true
+      },
+      "crt_11_13": {
+        "m": 11,
+        "n": 13,
+        "r1": 4,
+        "r2": 9,
+        "x": 906,
+        "x_mod_mn": 48,
+        "bezout_witness": {
+          "u": 7,
+          "v": 6,
+          "w": 6,
+          "z": 5
+        },
+        "exact_match": true
+      },
+      "passed": true,
+      "sha256": "068a9031f3e50db0"
+    },
+    "M27_cognitive_structural_morphism_mapper": {
+      "module": "StructuralMorphismMapper",
+      "registered_core_modules": 26,
+      "hat_top3": [
+        "M24",
+        "M12",
+        "M28"
+      ],
+      "phys_top3": [
+        "M13",
+        "M26",
+        "M18"
+      ],
+      "atg_top3": [
+        "M25",
+        "M21",
+        "M14"
+      ],
+      "cross_domain_transfers_found": 1,
+      "top_transfer_target": "physlib_quasicrystal_hqec_erasure",
+      "top_transfer_score": 1.079242,
+      "synthesized_blueprint_module": "M27_ArithmeticInvariantJumpAndLTECertifier",
+      "passed": true,
+      "sha256": "c21a63c549378eb04673ecadc5df46299a3fda9be9a258cc9a26a9b924f0412d"
+    },
+    "M28_dual_envelope_potential_connection": {
+      "module": "M28_DualEnvelopePotentialConnection",
+      "receipt_sha256": "1e6eacf09b8319d1c166b3c63e604324ac92e1f5de9c5b5347756d10c3e3eb11",
+      "tier0_sign_flip_exact_iso": {
+        "descent_traj": [
+          0,
+          1,
+          1,
+          1,
+          1
+        ],
+        "ascent_neg_traj": [
+          0,
+          1,
+          1,
+          1,
+          1
+        ],
+        "stalled_at_local_trap": 1,
+        "passed": true
+      },
+      "visibility_and_upper_envelope": {
+        "ridge_terrain": [
+          1,
+          0,
+          5,
+          1,
+          6
+        ],
+        "valley1_sees_valley3": false,
+        "valley1_sees_peak4": false,
+        "peak2_sees_peak4": true,
+        "upper_envelope_hull_indices": [
+          0,
+          2,
+          4
+        ],
+        "upper_envelope_values": [
+          1.0,
+          3.0,
+          5.0,
+          5.5,
+          6.0
+        ],
+        "passed": true
+      },
+      "heat4_smoothing_conservation": {
+        "nyquist_annihilated_even_ring_8_to_40": true,
+        "mass_conserved_4x": true,
+        "tv_orig": 70,
+        "tv_smoothed_4x": 46,
+        "tv_bounded_4x": true,
+        "max_principle_ok": true,
+        "passed": true
+      },
+      "barycenter_and_holonomy": {
+        "barycenter": {
+          "total_mass": 10.0,
+          "barycenter": [
+            0.56,
+            0.49
+          ],
+          "convex_hull_lo": [
+            0.2,
+            0.3
+          ],
+          "convex_hull_hi": [
+            0.9,
+            0.8
+          ],
+          "confined": true
+        },
+        "translation_equivariant": true,
+        "holonomy_before_gauge": 4,
+        "holonomy_after_gauge": 4,
+        "gauge_invariant_nonzero_flux": true,
+        "passed": true
+      },
+      "truncated_horizon_lipschitz": {
+        "horizon": 3,
+        "capped": [
+          0,
+          1,
+          2,
+          3,
+          3,
+          3,
+          3
+        ],
+        "orig_max_edge_lip": 1,
+        "capped_max_edge_lip": 1,
+        "non_expansive": true,
+        "exact_inside_horizon": true,
+        "passed": true
+      },
+      "planted_multi_ridge_ablation": {
+        "global_peak_idx": 104,
+        "global_peak_height": 10.175801,
+        "naive_descent_final_idx": 4,
+        "naive_descent_final_height": 1.41064,
+        "naive_sign_flip_ascent_identical": true,
+        "unsaturated_peak_attraction": {
+          "best_idx": 4,
+          "best_height": 1.41064,
+          "global_max": 10.175801,
+          "hit_global_peak": false,
+          "steps_to_global_peak": null,
+          "distinct_peaks_visited": 1,
+          "visited_sequence": [
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4
+          ]
+        },
+        "raw_no_smooth_skyline": {
+          "best_idx": 104,
+          "best_height": 10.175801,
+          "global_max": 10.175801,
+          "hit_global_peak": true,
+          "steps_to_global_peak": 2,
+          "distinct_peaks_visited": 12,
+          "visited_sequence": [
+            4,
+            104,
+            62,
+            20,
+            100,
+            76,
+            122,
+            40,
+            54,
+            88,
+            110,
+            28
+          ]
+        },
+        "full_m28_dual_envelope_ascent": {
+          "best_idx": 104,
+          "best_height": 10.175801,
+          "global_max": 10.175801,
+          "hit_global_peak": true,
+          "steps_to_global_peak": 2,
+          "distinct_peaks_visited": 11,
+          "visited_sequence": [
+            4,
+            104,
+            62,
+            20,
+            104,
+            48,
+            78,
+            126,
+            32,
+            92,
+            68,
+            116
+          ]
+        },
+        "multistart_32_sweep": {
+          "starts": 32,
+          "budget": 12,
+          "raw_hits": 20,
+          "raw_mean_steps_when_hit": 1.95,
+          "smoothed_hits": 29,
+          "smoothed_mean_steps_when_hit": 2.3103
+        },
+        "passed": true
+      },
+      "tier3_high_dim_boundary": {
+        "half_angle_deg": 15.0,
+        "d_3_exact": 0.01703709,
+        "d_7_exact": 4.819707e-05,
+        "d_100_exact": 3.186916e-60,
+        "method": "log_space_composite_simpson_regularized_beta",
+        "note": "Exact spherical-cap fraction decays exponentially in dim; skyline must run on low-dim structural/dual charts."
+      },
+      "passed": true
+    }
+  }
+}

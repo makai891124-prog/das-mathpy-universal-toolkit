@@ -19,17 +19,20 @@ import M24_HolographicCutProjectMonotile
 import M25_ATG_AdelicTensorCore
 import M26_COTG_ObstructionForcingBridge
 import M27_ArithmeticInvariantJumpAndLTECertifier
+import M28_DualEnvelopePotentialConnection
 
 /-!
 # M19_UnifiedFullMetaAudit.lean
 
 Full-spectrum zero-axiom kernel meta-auditor importing ALL **16 domain modules** (`M01`–`M07`,
 `M09`–`M17`, covering all 17 mathematical disciplines of `mathpy` without discrimination), the
-**Higher-Abstraction Unifying Meta-Layer (`M18`)**, PLUS the **Phase 8/9 Cognitive-Core Expansion
+**Higher-Abstraction Unifying Meta-Layer (`M18`)**, PLUS the **Phase 8–10 Cognitive-Core Expansion
 Modules (`M24` Hat Monotile Holography, `M25` ATG Adelic Tensor Core, `M26` COTG Obstruction-Forcing
-Bridge)** (= 20 active core modules; 22 Lean files total including `M08` and `M19`) — **99
-unconditional headline theorems total** (including 21 literal zero-axiom `[]` theorems in `M24`–`M26`)
-— and printing `#print axioms` on EVERY SINGLE ONE so `lake clean && lake build` +
+Bridge, `M27` Arithmetic Invariant Jump & LTE Certifier, `M28` Dual-Envelope Peak-Skyline &
+Potential-Connection Field)** (= 22 active core modules; 24 Lean files total including `M08` and
+`M19`) — **121 unconditional headline theorems total** (including **43 literal zero-axiom `[]`**
+theorems in `M24`–`M28`, and **54 literal `[]`** overall) — and printing `#print axioms` on EVERY
+SINGLE ONE so `lake clean && lake build` +
 `lake env leanchecker --fresh M19_UnifiedFullMetaAudit` cryptographically certifies:
 - ZERO external dependencies (`Mathlib`-free);
 - ZERO `sorry` / `admit` / `native_decide` / `unsafe` / custom axioms;
@@ -183,3 +186,20 @@ unconditional headline theorems total** (including 21 literal zero-axiom `[]` th
 #print axioms DAS.MathToolkit.M27.wieferich_order3_super_lift_criterion
 #print axioms DAS.MathToolkit.M27.arithmetic_invariant_jump_certificate
 #print axioms DAS.MathToolkit.M27.crt_coprime_jump_recombination
+
+-- M28: Dual-Envelope Peak-Skyline & Potential-Connection Field (15 theorems, literal [])
+#print axioms DAS.MathToolkit.M28.dual_flip_trajectory_iso
+#print axioms DAS.MathToolkit.M28.naive_local_trap_witness
+#print axioms DAS.MathToolkit.M28.ridge_occludes_valley_universal
+#print axioms DAS.MathToolkit.M28.peak_sees_taller_peak_unoccluded
+#print axioms DAS.MathToolkit.M28.upper_envelope_dominates_terrain
+#print axioms DAS.MathToolkit.M28.interior_trapped_point_excluded_from_envelope
+#print axioms DAS.MathToolkit.M28.supporting_dual_certifies_global_peak
+#print axioms DAS.MathToolkit.M28.heat_step_preserves_mass
+#print axioms DAS.MathToolkit.M28.heat_step_damps_alternating_forest_noise
+#print axioms DAS.MathToolkit.M28.heat_step_tv_bounded_ring
+#print axioms DAS.MathToolkit.M28.heat_step_max_principle_ring
+#print axioms DAS.MathToolkit.M28.metadynamics_deflation_forces_escape
+#print axioms DAS.MathToolkit.M28.weighted_barycenter_equivariant_and_confined
+#print axioms DAS.MathToolkit.M28.connection_holonomy_gauge_invariant
+#print axioms DAS.MathToolkit.M28.truncated_horizon_lipschitz_pinch

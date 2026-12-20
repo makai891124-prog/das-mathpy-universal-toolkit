@@ -1,16 +1,16 @@
-# DAS–MathPy Universal Mathematical Structure Toolkit (`v0.4.0` — Cognitive Core)
+# DAS–MathPy Universal Mathematical Structure Toolkit (`v0.6.0` — Cognitive Core)
 
-[![Coverage](https://img.shields.io/badge/Disciplines-17%2F17%20%2B%20M20--M27%20Cognitive%20Core-0F766E)](#full-spectrum-17-discipline-unconditional-lean-4360-formalization-m01m19)
-[![Lean 4.36.0](https://img.shields.io/badge/Lean-4.36.0%20Zero--Import%20(99%20Thms%20%7C%2022%20Files)-0284C7)](#full-spectrum-17-discipline-unconditional-lean-4360-formalization-m01m19)
-[![Engines](https://img.shields.io/badge/Python%2FCUDA%20Engines-25%2F25%20PASS-15803D)](das_math_toolkit/agi_meta_orchestrator.py)
+[![Coverage](https://img.shields.io/badge/Disciplines-17%2F17%20%2B%20M20--M28%20Cognitive%20Core-0F766E)](#full-spectrum-17-discipline-unconditional-lean-4360-formalization-m01m19)
+[![Lean 4.36.0](https://img.shields.io/badge/Lean-4.36.0%20Zero--Import%20(121%20Thms%20%7C%2024%20Files)-0284C7)](#full-spectrum-17-discipline-unconditional-lean-4360-formalization-m01m19)
+[![Engines](https://img.shields.io/badge/Python%2FCUDA%20Engines-27%2F27%20PASS-15803D)](das_math_toolkit/agi_meta_orchestrator.py)
 [![License: MIT](https://img.shields.io/badge/License-MIT-slate)](LICENSE)
 
-> **What's New in `v0.4.0` (Phase 8/9 Cognitive-Core Expansion)**:
-> - **`M24_HolographicCutProjectMonotile`** (Lean 4.36.0 + Python): **21 literal zero-axiom `[]` theorems** (6 flagship audited in `M19`) proving $\sqrt{5}\notin\mathbb{Q}$, $\mathbb{Z}[\phi]$ ring/norm laws, lossless 4D$\leftrightarrow$2D cut-and-project bulk-boundary bijection, Smith–Myers–Kaplan Hat monotile HTPF $\phi^4$ chiral reflection ratio, $\mathbb{Z}/2$ chirality-flip holonomy obstruction, and exact holographic window erasure recovery.
-> - **`M25_ATG_AdelicTensorCore`** (Lean 4.36.0 + Python): **8 literal zero-axiom `[]` theorems** unifying $0\leftrightarrow\infty$ projective involution, Ostrowski adelic product balance, Kronecker tensor-rank submultiplicativity, char-2/3 Frobenius normal forms, and denominator-free Bareiss companion norms.
-> - **`M26_COTG_ObstructionForcingBridge`** (Lean 4.36.0 + Python): **7 literal zero-axiom `[]` theorems** unifying local-overlap lifting obstruction, $\mathbb{Z}/2$ holonomy, Schur commutator flux gauge invariance in $H^2$, bidirectional forcing chisel, Lorentzian inertia obstruction, and Farkas 2-domination lower bounds.
-> - **`StructuralMorphismMapper` (`das_math_toolkit/structural_morphism_mapper.py`)**: 7-dimensional canonical structural signature extractor, 24-module functorial resonance router, structural gap vector analyzer, cross-domain Math$\leftrightarrow$Physics transfer hypothesis detector, and empirical `M27+` expansion blueprint synthesizer.
-> - **Total Verified Lean 4.36.0 Audit**: **22 zero-import `.lean` files, 99 headline theorems** (`lake build` + `lake env leanchecker --fresh M19_UnifiedFullMetaAudit` exit code `0`; **all 21 M24–M26 headline theorems strictly literal `[]`**); **25/25 Python/CUDA engines** passing with deterministic SHA-256 receipts and `20/20` unit tests passing.
+> **What's New in `v0.6.0` (Cycle 1 / Phase 10 — `M28` Dual-Envelope Peak-Skyline & Potential-Connection Field)**:
+> - **`M28_DualEnvelopePotentialConnection`** (Lean 4.36.0 + Python, report: [`docs/M28_DUAL_ENVELOPE_POTENTIAL_CONNECTION_REPORT.md`](docs/M28_DUAL_ENVELOPE_POTENTIAL_CONNECTION_REPORT.md)): **15 literal zero-axiom `[]` theorems** separating naive sign-flip equivalence (`TIER-0`) from visibility/upper-concave-envelope asymmetry, periodic heat-kernel smoothing, metadynamics escape, weighted gravitational barycenters, 3-peak gauge-connection holonomy invariance, and truncated 1-Lipschitz horizons (`Xinghan-Project` transfer).
+> - **`M27_ArithmeticInvariantJumpAndLTECertifier`** (`v0.5.0`): **7 literal zero-axiom `[]` theorems** covering constructive LTE tower lifting, order-3 super-Wieferich criterion, telescoping jumps, and Bézout/CRT recombination.
+> - **`M24_HolographicCutProjectMonotile`**, **`M25_ATG_AdelicTensorCore`**, **`M26_COTG_ObstructionForcingBridge`** (`v0.4.0`): **21 literal zero-axiom `[]` headline theorems** audited in `M19`.
+> - **`StructuralMorphismMapper` (`das_math_toolkit/structural_morphism_mapper.py`)**: 7D canonical signature extractor, **26** registered module profiles (`M01`–`M18`, `M20`–`M28`).
+> - **Total Verified Lean 4.36.0 Audit**: **24 zero-import `.lean` files, 121 headline theorems** (`lake clean && lake build` + `lake env leanchecker --fresh M08_UnifiedMetaAudit` + `M19_UnifiedFullMetaAudit` exit code `0`; **43 literal `[]` across `M24`–`M28`**, **54 literal `[]` overall**); **27/27 Python engines** passing (`results/universal_toolkit_v060_benchmarks.json`; note `results/universal_toolkit_benchmarks.json` is the archived `v0.2.0` RTX 4070 Ti SUPER GPU sweep).
 
 Without discriminating against **any** credible branch of mathematics, `v0.2.0` unifies **all 17 mathematical disciplines** represented across our complete local mirror of [`makai891124-prog/mathpy`](https://github.com/makai891124-prog/mathpy) (forked from `openai/math`: **379** result families, **748** active manuscripts + **3** withdrawn Family 032 manuscripts logged in `history.md`, **211,642** `.lean` files totaling **38,069,145** LOC and **2,800,455** theorems/lemmas, **456** Comparator challenges, and **91** standalone Python verification entrypoints) with our DAS/TCOP local quantum-like AGI framework ([`das-unified-ql-agi`](https://github.com/makai891124-prog/das-unified-ql-agi)).
 
@@ -71,16 +71,16 @@ Full multi-round trail archived in [`results/multi_agent_adversarial_audit.json`
 ## Quick Start
 
 ```bash
-# Run all 17 mathematical structure engines (M01-M07, M09-M18) and emit a deterministic SHA-256 receipt
+# Run all 27 mathematical structure engines (M01-M07, M09-M18, M20-M28) and emit a deterministic SHA-256 receipt
 python -B -m das_math_toolkit bench-all
 
-# Run the complete 18-test unit, adversarial regression, 78-theorem Lean-receipt & secret-hygiene suite
+# Run the complete 26-test unit, adversarial regression, 121-theorem Lean-receipt & secret-hygiene suite
 python -B -m unittest discover -s tests -v
 
-# Re-run all CPU + CUDA RTX 4070 Ti SUPER scaling sweeps (M01-M18) and sibling crosslink checks
+# Re-run archived v0.2.0 CPU + CUDA RTX 4070 Ti SUPER scaling sweeps (M01-M18) and sibling crosslink checks
 python -B experiments/run_toolkit_benchmarks.py
 
-# Independently rebuild and kernel-verify all 19 Lean 4.36.0 modules (78 headline theorems)
+# Independently rebuild and kernel-verify all 24 Lean 4.36.0 files (121 headline theorems; 43 literal [] in M24-M28)
 python -B -m das_math_toolkit audit-lean
 
 # Regenerate all 5 vector figures and the 10-page LaTeX + PDF monograph from live results/

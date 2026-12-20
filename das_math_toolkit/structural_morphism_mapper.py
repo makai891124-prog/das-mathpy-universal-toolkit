@@ -1,15 +1,15 @@
-"""M27-Meta / Cognitive-Core Structural Morphism Mapper & Cross-Domain Transfer Engine (v0.4.0).
+"""M27-Meta / Cognitive-Core Structural Morphism Mapper & Cross-Domain Transfer Engine (v0.6.0).
 
 Turns `das-mathpy-universal-toolkit` from a static library into an active mathematical
 cognitive core capable of:
   1. Extracting a deterministic 7-dimensional Canonical Structural Signature from any
      formal Lean statement, mathematical conjecture, or theoretical physics theorem;
-  2. Mapping problems to optimal core modules (`M01`–`M18`, `M20`–`M26`) via functorial
+  2. Mapping problems to optimal core modules (`M01`–`M18`, `M20`–`M28`) via functorial
      resonance and computing explicit per-axis Structural Gap Vectors;
   3. Discovering cross-domain transfer hypotheses (Math <-> Theoretical Physics,
      Number Theory <-> Gauge/QFT, Hat Quasicrystal Holography <-> HQEC/Spin Glass)
      from BOTH successful proofs AND diagnosed obstruction/failure contours;
-  4. Synthesizing next-generation tool expansion blueprints (`M27+`) directly from
+  4. Synthesizing next-generation tool expansion blueprints (`M29+`) directly from
      empirical failure/gap contours.
 
 Zero external dependencies (Python standard library only); deterministic SHA-256 receipts.
@@ -51,7 +51,7 @@ class CoreModuleProfile:
     lean_module: str
 
 
-# All 24 verified engines (`M01`–`M07`, `M09`–`M18`, `M20`–`M26`) registered in 7D structural space.
+# All 26 verified engines (`M01`–`M07`, `M09`–`M18`, `M20`–`M28`) registered in 7D structural space.
 CORE_MODULE_PROFILES: Tuple[CoreModuleProfile, ...] = (
     CoreModuleProfile(
         module_id="M01",
@@ -328,6 +328,17 @@ CORE_MODULE_PROFILES: Tuple[CoreModuleProfile, ...] = (
         transfer_domains=("oeis_order_3_wieferich", "padic_hensel_towers", "modular_period_forcing", "zero_axiom_number_theory"),
         lean_module="M27_ArithmeticInvariantJumpAndLTECertifier",
     ),
+    CoreModuleProfile(
+        module_id="M28",
+        name="DualEnvelopePotentialConnection",
+        discipline="Dual_Optimization_Potential_Geometry",
+        signature=(0.25, 0.72, 0.10, 0.65, 0.98, 0.85, 0.92),
+        input_premises=("upper_concave_envelope", "ridge_visibility_test", "periodic_heat_kernel", "weighted_peak_connection"),
+        output_invariants=("sign_flip_equivalence_nogo", "envelope_trap_exclusion", "heat_mass_tv_max_bounds", "metadynamics_escape", "barycenter_holonomy_gauge_invariance"),
+        obstruction_boundaries=("high_dim_ray_casting_curse", "nonzero_holonomy_no_flat_potential", "naive_local_sign_flip_trap"),
+        transfer_domains=("cev_skyline_problem_capture", "coarse_to_fine_curriculum", "primal_dual_optimization", "gauge_connection_transfer"),
+        lean_module="M28_DualEnvelopePotentialConnection",
+    ),
 )
 
 PROFILE_BY_ID: Dict[str, CoreModuleProfile] = {p.module_id: p for p in CORE_MODULE_PROFILES}
@@ -450,7 +461,7 @@ def map_problem_to_core_modules(
     lean_statement: str = "",
     top_k: int = 5,
 ) -> Dict[str, Any]:
-    """Map a mathematical or physical problem to the cognitive core (`M01`–`M26`) and compute Gap Vector."""
+    """Map a mathematical or physical problem to the cognitive core (`M01`–`M28`) and compute Gap Vector."""
     sig = extract_structural_signature(description, tags=tags, lean_statement=lean_statement)
     q_vec = sig["vector"]
     combined_lower = f"{description} {' '.join(tags or ())} {lean_statement}".lower()
@@ -617,7 +628,7 @@ def detect_cross_domain_transfers(
 
 
 def synthesize_expansion_blueprint(gap_records: Sequence[Mapping[str, Any]]) -> Dict[str, Any]:
-    """Aggregate empirical gap vectors (successes + failures) to propose next core module M27+."""
+    """Aggregate empirical gap vectors (successes + failures) to propose next core module M29+."""
     axis_pressure = {axis: 0.0 for axis in STRUCTURAL_AXES}
     outcome_counts: Dict[str, int] = {}
     contributing_ids: List[str] = []

@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "das-mathpy-universal-toolkit"
-version = "0.4.0"
-description = "Full-spectrum 17-discipline + M20-M26 Cognitive-Core (Hat Monotile Holography, ATG, COTG, Structural Morphism Mapper): 22 zero-import Lean 4.36.0 files (99 headline theorems) + 25 Python/CUDA engines"
+version = "0.6.0"
+description = "Full-spectrum 17-discipline + M20-M28 Cognitive-Core (incl. Dual-Envelope Peak-Skyline & Potential-Connection Field): 24 zero-import Lean 4.36.0 files (121 headline theorems, 43 literal [] in M24-M28) + 27 Python/CUDA engines"
 readme = "README.md"
 license = {text = "MIT"}
 requires-python = ">=3.10"

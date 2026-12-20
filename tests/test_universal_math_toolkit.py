@@ -1,4 +1,4 @@
-"""Comprehensive unit, adversarial, regression, 99-theorem Lean-4-receipt, and secret-hygiene tests (v0.4.0)."""
+"""Comprehensive unit, adversarial, regression, 121-theorem Lean-4-receipt, and secret-hygiene tests (v0.6.0)."""
 
 from __future__ import annotations
 
@@ -278,15 +278,16 @@ class TestExpandedDisciplinesM09ToM18(unittest.TestCase):
 
 
 class TestFullSpectrumOrchestrationLeanAndHygiene(unittest.TestCase):
-    def test_25_engines_deterministic_roundtrip_sha256(self) -> None:
+    def test_27_engines_deterministic_roundtrip_sha256(self) -> None:
         r1 = run_all_toolkit_verifications()
         r2 = run_all_toolkit_verifications()
-        self.assertEqual(r1["toolkit_version"], "0.5.0")
-        self.assertEqual(r1["total_engines"], 26)
+        self.assertEqual(r1["toolkit_version"], "0.6.0")
+        self.assertEqual(r1["total_engines"], 27)
         self.assertTrue(r1["all_17_engines_passed"])
         self.assertTrue(r1["all_21_engines_passed"])
         self.assertTrue(r1["all_25_engines_passed"])
         self.assertTrue(r1["all_26_engines_passed"])
+        self.assertTrue(r1["all_27_engines_passed"])
         self.assertEqual(r1["receipt_sha256"], r2["receipt_sha256"])
         reloaded = json.loads(json.dumps(r1))
         rehash = hashlib.sha256(json.dumps(reloaded["modules"], sort_keys=True).encode("utf-8")).hexdigest()
@@ -313,7 +314,7 @@ class TestFullSpectrumOrchestrationLeanAndHygiene(unittest.TestCase):
                 i += 1
         return "".join(out)
 
-    def test_lean4_full_99_theorems_zero_sorry_zero_custom_axioms(self) -> None:
+    def test_lean4_full_121_theorems_zero_sorry_zero_custom_axioms(self) -> None:
         audit_path = ROOT / "results" / "lean4_universal_toolkit_audit.txt"
         self.assertTrue(audit_path.exists())
         txt = audit_path.read_text(encoding="utf-8")
@@ -325,21 +326,30 @@ class TestFullSpectrumOrchestrationLeanAndHygiene(unittest.TestCase):
             ln for ln in txt.splitlines()
             if "M19_UnifiedFullMetaAudit.lean:" in ln and ("depends on axioms:" in ln or "does not depend on any axioms" in ln)
         ]
-        self.assertEqual(len(m19_lines), 106, f"Expected 106 headline theorems in M19, found {len(m19_lines)}")
-        m24_to_m27_lines = [
+        self.assertEqual(len(m19_lines), 121, f"Expected 121 headline theorems in M19, found {len(m19_lines)}")
+        m24_to_m28_lines = [
             ln for ln in m19_lines
-            if any(tok in ln for tok in ("DAS.MathToolkit.M24.", "DAS.MathToolkit.M25.", "DAS.MathToolkit.M26.", "DAS.MathToolkit.M27."))
+            if any(
+                tok in ln
+                for tok in (
+                    "DAS.MathToolkit.M24.",
+                    "DAS.MathToolkit.M25.",
+                    "DAS.MathToolkit.M26.",
+                    "DAS.MathToolkit.M27.",
+                    "DAS.MathToolkit.M28.",
+                )
+            )
         ]
-        self.assertEqual(len(m24_to_m27_lines), 28, f"Expected 28 literal zero-axiom M24-M27 theorems, found {len(m24_to_m27_lines)}")
-        for ln in m24_to_m27_lines:
-            self.assertIn("does not depend on any axioms", ln, f"M24-M27 theorem must be literal zero-axiom: {ln}")
+        self.assertEqual(len(m24_to_m28_lines), 43, f"Expected 43 literal zero-axiom M24-M28 theorems, found {len(m24_to_m28_lines)}")
+        for ln in m24_to_m28_lines:
+            self.assertIn("does not depend on any axioms", ln, f"M24-M28 theorem must be literal zero-axiom: {ln}")
         for ln in m19_lines:
             if "depends on axioms:" in ln:
                 bracket = ln.split("[", 1)[1].split("]", 1)[0]
                 used = {a.strip() for a in bracket.split(",") if a.strip()}
                 self.assertTrue(used.issubset(allowed), f"Unexpected axiom in line: {ln}")
         lean_files = sorted((ROOT / "lean").glob("*.lean"))
-        self.assertEqual(len(lean_files), 23, f"Expected 23 Lean modules, found {len(lean_files)}")
+        self.assertEqual(len(lean_files), 24, f"Expected 24 Lean modules, found {len(lean_files)}")
         for lf in lean_files:
             code = self._strip_lean_comments(lf.read_text(encoding="utf-8"))
             self.assertNotRegex(code, r"\bsorry\b", f"Forbidden sorry in {lf.name}")
@@ -359,7 +369,7 @@ class TestFullSpectrumOrchestrationLeanAndHygiene(unittest.TestCase):
             if not d.exists():
                 continue
             for p in d.rglob("*"):
-                if p.is_file() and p.suffix in {".py", ".lean", ".toml", ".md", ".tex", ".json"}:
+                if p.is_file() and p.suffix in {".py", ".lean", ".toml", ".md", ".tex", ".json", ".txt"}:
                     if ".lake" in p.parts or "discipline_inputs" in p.parts or "discipline_analyses" in p.parts:
                         continue
                     content = p.read_text(encoding="utf-8", errors="ignore")

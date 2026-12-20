@@ -731,7 +731,8 @@ theorem peak_sees_taller_peak_unoccluded (h : Nat → Nat) (p q : Nat)
               (Nat.succ_le_succ (Nat.succ_le_succ (Nat.succ_le_succ (Nat.succ_le_succ (Nat.zero_le k4))))) hk2)
 
 /-- **Headline Theorem 5 (`upper_envelope_dominates_terrain`, `TIER-1`)**:
-Affine upper majorant contact dominance `h u + a * p ≤ h p + a * u` for all `u`. -/
+`Nat`-slope/intercept affine upper majorant contact dominance `h u + a * p ≤ h p + a * u` for all
+`u : Nat` on `Nat → Nat` (finite-domain negative and non-integer slopes handled in `M29`). -/
 theorem upper_envelope_dominates_terrain (h : Nat → Nat) (a b p : Nat)
     (hmaj : ∀ u : Nat, h u ≤ a * u + b)
     (htouch : h p = a * p + b) :
@@ -745,8 +746,9 @@ theorem upper_envelope_dominates_terrain (h : Nat → Nat) (a b p : Nat)
   exact h1
 
 /-- **Headline Theorem 6 (`interior_trapped_point_excluded_from_envelope`, `TIER-1`)**:
-Any point strictly below a chord joining `x < p < y` is strictly excluded from EVERY affine
-upper supporting line `a * u + b ≥ h u`. -/
+Any point strictly below a chord joining `x < p < y` is strictly excluded from EVERY `a, b : Nat`
+affine upper supporting line `a * u + b ≥ h u` on `Nat → Nat` (finite-domain `Int`/`ℚ` and 2D
+extensions are proved in `M29`). -/
 theorem interior_trapped_point_excluded_from_envelope (h : Nat → Nat) (x p y : Nat)
     (hxp : x < p) (hpy : p < y)
     (hoccluded : (y - x) * h p < (y - p) * h x + (p - x) * h y) :
@@ -791,7 +793,7 @@ theorem interior_trapped_point_excluded_from_envelope (h : Nat → Nat) (x p y :
 
 /-- **Headline Theorem 7 (`supporting_dual_certifies_global_peak`, `TIER-1`)**:
 Zero-gap flat dual upper certificate certifying global optimality, positive skyline gap,
-and `max B₁ B₂` union composition. -/
+and a separate `capMax B₁ B₂` union bound lemma. -/
 theorem supporting_dual_certifies_global_peak {α : Type}
     (h : α → Nat) (B : Nat) (p q : α)
     (hdual : ∀ u : α, h u ≤ B)

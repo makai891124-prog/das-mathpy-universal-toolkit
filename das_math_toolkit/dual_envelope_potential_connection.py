@@ -288,15 +288,22 @@ def spherical_cap_area_fraction(dim: int, half_angle_deg: float, panels: int = 2
     Computes `∫_0^θ sin^{d-2}(t) dt / (√π * Γ((d-1)/2) / Γ(d/2))` in log-space using composite
     Simpson's rule so high dimensions (`d = 100+`) remain free of overflow/underflow.
     """
-    if dim < 2:
-        raise ValueError("dim must be >= 2")
-    theta = math.radians(half_angle_deg)
+    if isinstance(dim, bool) or not isinstance(dim, int) or dim < 2:
+        raise ValueError("dim must be an integer >= 2")
+    if isinstance(panels, bool) or not isinstance(panels, int) or panels < 2:
+        raise ValueError("panels must be an integer >= 2")
+    if isinstance(half_angle_deg, bool) or not isinstance(half_angle_deg, (int, float)):
+        raise ValueError("half_angle_deg must be a real number")
+    if not math.isfinite(float(half_angle_deg)):
+        raise ValueError("half_angle_deg must be finite")
+    theta = math.radians(float(half_angle_deg))
     if theta <= 0.0:
         return 0.0
     if theta >= math.pi:
         return 1.0
     if dim == 3:
-        return 0.5 * (1.0 - math.cos(theta))
+        s_half = math.sin(0.5 * theta)
+        return min(1.0, max(0.0, s_half * s_half))
     if panels % 2 == 1:
         panels += 1
     p = dim - 2
@@ -318,7 +325,7 @@ def spherical_cap_area_fraction(dim: int, half_angle_deg: float, panels: int = 2
     integral_scaled = acc * h / 3.0
     if integral_scaled <= 0.0:
         return 0.0
-    return math.exp(math.log(integral_scaled) + log_peak - log_denom)
+    return min(1.0, max(0.0, math.exp(math.log(integral_scaled) + log_peak - log_denom)))
 
 
 # ---------------------------------------------------------------------------
@@ -372,6 +379,10 @@ def run_dual_envelope_skyline_ascent(
         raise ValueError("barrier_sigma must be finite and strictly positive")
     if sat_sigma <= 0.0 or not math.isfinite(sat_sigma):
         raise ValueError("sat_sigma must be finite and strictly positive")
+    if barrier_weight < 0.0 or not math.isfinite(barrier_weight):
+        raise ValueError("barrier_weight must be finite and non-negative")
+    if sat_weight < 0.0 or not math.isfinite(sat_weight):
+        raise ValueError("sat_weight must be finite and non-negative")
 
     n = len(vals)
     if n == 0 or budget <= 0:
@@ -389,7 +400,12 @@ def run_dual_envelope_skyline_ascent(
     xs = np.arange(n, dtype=np.float64)
     base_field = heat_smooth_float(h, smooth_steps) if use_smoothing else h.copy()
     global_max = float(np.max(h))
-    median_h = float(np.median(h))
+    sorted_h = np.sort(h)
+    if n % 2 == 1:
+        median_h = float(sorted_h[n // 2])
+    else:
+        median_h = 0.5 * float(sorted_h[n // 2 - 1]) + 0.5 * float(sorted_h[n // 2])
+    peak_tol = max(1e-9 * abs(global_max), 1e-12)
 
     visited: List[int] = []
     rep_field = np.zeros(n, dtype=np.float64)
@@ -412,7 +428,7 @@ def run_dual_envelope_skyline_ascent(
         if h[cur] > best_h:
             best_h = float(h[cur])
             best_idx = cur
-        if steps_to_global is None and abs(best_h - global_max) <= 1e-9:
+        if steps_to_global is None and abs(best_h - global_max) <= peak_tol:
             steps_to_global = t + 1
 
         if use_saturation and h[cur] >= median_h:
@@ -425,11 +441,16 @@ def run_dual_envelope_skyline_ascent(
 
         if use_skyline_launch:
             eff = base_field - rep_field
-            # Normalize base_field cleanly before integer chord test to prevent int overflow on huge magnitudes
-            span_val = float(np.max(base_field) - np.min(base_field))
+            # Rescale by magnitude first to prevent float64 span overflow on extreme inputs like [-1e308, 0, 1e308]
+            max_abs = float(np.max(np.abs(base_field)))
+            if max_abs > 0.0:
+                unit_base = base_field / max_abs
+            else:
+                unit_base = base_field
+            span_val = float(np.max(unit_base) - np.min(unit_base))
             scale = 10000.0 / span_val if span_val > 1e-12 else 1.0
-            offset = float(np.min(base_field))
-            scaled_base = [int(round((v - offset) * scale)) for v in base_field]
+            offset = float(np.min(unit_base))
+            scaled_base = [int(round((float(v) - offset) * scale)) for v in unit_base]
             vis_bonus = np.zeros(n, dtype=np.float64)
             for j in range(n):
                 if j != cur and is_unoccluded_int(scaled_base, cur, j):
@@ -442,7 +463,7 @@ def run_dual_envelope_skyline_ascent(
         "best_idx": best_idx,
         "best_height": round(best_h, 6),
         "global_max": round(global_max, 6),
-        "hit_global_peak": bool(abs(best_h - global_max) <= 1e-9),
+        "hit_global_peak": bool(abs(best_h - global_max) <= peak_tol),
         "steps_to_global_peak": steps_to_global,
         "distinct_peaks_visited": len(set(visited)),
         "visited_sequence": visited,

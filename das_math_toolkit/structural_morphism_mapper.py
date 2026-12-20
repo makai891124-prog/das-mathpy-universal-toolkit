@@ -339,6 +339,17 @@ CORE_MODULE_PROFILES: Tuple[CoreModuleProfile, ...] = (
         transfer_domains=("cev_skyline_problem_capture", "coarse_to_fine_curriculum", "primal_dual_optimization", "gauge_connection_transfer"),
         lean_module="M28_DualEnvelopePotentialConnection",
     ),
+    CoreModuleProfile(
+        module_id="M29",
+        name="MultiDimDualEnvelopeAndNonAbelianHolonomy",
+        discipline="NonAbelian_Holonomy_Schur_Abel_Duality",
+        signature=(0.82, 0.88, 0.62, 0.58, 0.96, 0.86, 0.95),
+        input_premises=("int_rat_2d_support_plane", "quaternion_q8_holonomy", "schur_complement_energy", "discrete_abel_single_crossing", "odd_cycle_vertex_potential"),
+        output_invariants=("multidim_envelope_exclusion", "euler_4sq_left_gram_norm", "pure_gauge_conjugation_invariants", "noncomm_affine_pair_sep", "schur_144_65_lb", "abel_moment_dominance"),
+        obstruction_boundaries=("raw_octonion_nonassociativity", "speculative_drop_tv_bias", "high_dim_convex_hull_exponential"),
+        transfer_domains=("nonabelian_gauge_holonomy", "signed_cycle_conflict_pricing", "spectral_sieve_moments", "hypercomplex_left_envelope"),
+        lean_module="M29_MultiDimDualEnvelopeAndNonAbelianHolonomy",
+    ),
 )
 
 PROFILE_BY_ID: Dict[str, CoreModuleProfile] = {p.module_id: p for p in CORE_MODULE_PROFILES}
@@ -461,7 +472,7 @@ def map_problem_to_core_modules(
     lean_statement: str = "",
     top_k: int = 5,
 ) -> Dict[str, Any]:
-    """Map a mathematical or physical problem to the cognitive core (`M01`–`M28`) and compute Gap Vector."""
+    """Map a mathematical or physical problem to the cognitive core (`M01`–`M29`) and compute Gap Vector."""
     sig = extract_structural_signature(description, tags=tags, lean_statement=lean_statement)
     q_vec = sig["vector"]
     combined_lower = f"{description} {' '.join(tags or ())} {lean_statement}".lower()

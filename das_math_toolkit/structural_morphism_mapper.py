@@ -1,10 +1,10 @@
-"""M27-Meta / Cognitive-Core Structural Morphism Mapper & Cross-Domain Transfer Engine (v0.6.0).
+"""M27-Meta / Cognitive-Core Structural Morphism Mapper & Cross-Domain Transfer Engine (v0.8.0).
 
 Turns `das-mathpy-universal-toolkit` from a static library into an active mathematical
 cognitive core capable of:
   1. Extracting a deterministic 7-dimensional Canonical Structural Signature from any
      formal Lean statement, mathematical conjecture, or theoretical physics theorem;
-  2. Mapping problems to optimal core modules (`M01`–`M18`, `M20`–`M28`) via functorial
+  2. Mapping problems to optimal core modules (`M01`–`M18`, `M20`–`M30`) via functorial
      resonance and computing explicit per-axis Structural Gap Vectors;
   3. Discovering cross-domain transfer hypotheses (Math <-> Theoretical Physics,
      Number Theory <-> Gauge/QFT, Hat Quasicrystal Holography <-> HQEC/Spin Glass)

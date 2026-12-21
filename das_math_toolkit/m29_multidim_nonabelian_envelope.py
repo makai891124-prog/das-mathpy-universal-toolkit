@@ -16,10 +16,25 @@ from __future__ import annotations
 
 import hashlib
 import json
+import numbers
 from fractions import Fraction
 from typing import Any, Dict, List, Mapping, Optional, Sequence, Tuple
 
 import numpy as np
+
+
+def _to_exact_nonbool(v: Any, name: str) -> int | Fraction:
+    if isinstance(v, Fraction):
+        return v
+    if isinstance(v, numbers.Integral) and not isinstance(v, (bool, np.bool_)):
+        return int(v)
+    raise ValueError(f"{name} must contain only exact non-bool int or Fraction values, got {v!r}")
+
+
+def _to_int_nonbool(v: Any, name: str) -> int:
+    if isinstance(v, numbers.Integral) and not isinstance(v, (bool, np.bool_)):
+        return int(v)
+    raise ValueError(f"{name} must be a non-bool integer, got {v!r}")
 
 
 # ---------------------------------------------------------------------------
@@ -38,9 +53,9 @@ def int_or_rat_chord_excluded(
     intercept: Fraction | int,
 ) -> Dict[str, Any]:
     """Exact rational test verifying finite-domain exclusion for any sign/denominator slope."""
-    fx, fp, fy = Fraction(x), Fraction(p), Fraction(y)
-    fhx, fhp, fhy = Fraction(hx), Fraction(hp), Fraction(hy)
-    fa, fb = Fraction(slope), Fraction(intercept)
+    fx, fp, fy = (Fraction(_to_exact_nonbool(v, "x/p/y")) for v in (x, p, y))
+    fhx, fhp, fhy = (Fraction(_to_exact_nonbool(v, "h")) for v in (hx, hp, hy))
+    fa, fb = Fraction(_to_exact_nonbool(slope, "slope")), Fraction(_to_exact_nonbool(intercept, "intercept"))
     if not (fx < fp < fy):
         raise ValueError("Require strict interior ordering x < p < y")
     chord_val = ((fy - fp) * fhx + (fp - fx) * fhy) / (fy - fx)
@@ -64,14 +79,15 @@ def two_dim_triangle_exclusion(
     interior_pt: Tuple[int | Fraction, int | Fraction, int | Fraction],
     plane_abc: Tuple[int | Fraction, int | Fraction, int | Fraction],
 ) -> Dict[str, Any]:
-    """Check 2D barycentric interior exclusion under exact `a*x + b*y + c` supporting plane."""
+    """Check 2D barycentric closed-simplex exclusion under exact `a*x + b*y + c` supporting plane."""
     if len(tri_pts) != 3:
         raise ValueError("tri_pts must contain exactly 3 vertices")
     (x1, y1, h1), (x2, y2, h2), (x3, y3, h3) = [
-        (Fraction(t[0]), Fraction(t[1]), Fraction(t[2])) for t in tri_pts
+        (Fraction(_to_exact_nonbool(t[0], "tri_pts")), Fraction(_to_exact_nonbool(t[1], "tri_pts")), Fraction(_to_exact_nonbool(t[2], "tri_pts")))
+        for t in tri_pts
     ]
-    px, py, hp = Fraction(interior_pt[0]), Fraction(interior_pt[1]), Fraction(interior_pt[2])
-    a, b, c = Fraction(plane_abc[0]), Fraction(plane_abc[1]), Fraction(plane_abc[2])
+    px, py, hp = (Fraction(_to_exact_nonbool(v, "interior_pt")) for v in interior_pt)
+    a, b, c = (Fraction(_to_exact_nonbool(v, "plane_abc")) for v in plane_abc)
 
     for vx, vy, vh in ((x1, y1, h1), (x2, y2, h2), (x3, y3, h3)):
         if px == vx and py == vy and hp != vh:
@@ -219,10 +235,10 @@ def schur_min_energy_exact(
     rhs_vec: Sequence[Fraction | int],
 ) -> Dict[str, Any]:
     """Exact diagonal Schur-complement min energy sum(r_i^2 / d_i) with Cauchy-Schwarz LB."""
-    if not weights_diag or len(weights_diag) != len(rhs_vec):
+    if len(weights_diag) == 0 or len(weights_diag) != len(rhs_vec):
         raise ValueError("weights_diag and rhs_vec must be non-empty and equal length")
-    ds = [Fraction(d) for d in weights_diag]
-    rs = [Fraction(r) for r in rhs_vec]
+    ds = [Fraction(_to_exact_nonbool(d, "weights_diag")) for d in weights_diag]
+    rs = [Fraction(_to_exact_nonbool(r, "rhs_vec")) for r in rhs_vec]
     if any(d <= 0 for d in ds):
         raise ValueError("All diagonal weights must be strictly positive")
     exact_e = sum((r * r) / d for d, r in zip(ds, rs))
@@ -258,8 +274,8 @@ def signed_triangle_vertex_potential_check(
     weights: Tuple[int, int, int],
 ) -> Dict[str, Any]:
     """Verify odd-signed triangle (e01 flipped, e12/e20 unflipped) bound |p0| <= w01+w12+w20."""
-    p0, p1, p2 = int(potentials[0]), int(potentials[1]), int(potentials[2])
-    w01, w12, w20 = int(weights[0]), int(weights[1]), int(weights[2])
+    p0, p1, p2 = (_to_int_nonbool(v, "potentials") for v in potentials)
+    w01, w12, w20 = (_to_int_nonbool(v, "weights") for v in weights)
     if min(w01, w12, w20) < 0:
         raise ValueError("Edge weights must be non-negative")
     e01_ok = abs(p0 + p1) <= 2 * w01
@@ -289,23 +305,42 @@ def W_pow(k: int, t: int) -> int:
     return 2 if t == 0 else w_pow(k, t)
 
 
+def _profile_tails_exact(xs: Sequence[int], horizon: int) -> List[int]:
+    """Compute exact integer tails `sum(d - t for d in xs if d > t)` for `t = 0..horizon` in O(n log n + H)."""
+    sorted_desc = sorted(xs, reverse=True)
+    tails = [0] * (horizon + 1)
+    idx = 0
+    n = len(sorted_desc)
+    running_sum = 0
+    for t in range(horizon, -1, -1):
+        while idx < n and sorted_desc[idx] > t:
+            running_sum += sorted_desc[idx]
+            idx += 1
+        tails[t] = running_sum - idx * t
+    return tails
+
+
 def discrete_abel_moment_analysis(
     profile_t: Sequence[int],
     profile_u: Sequence[int],
     max_k: int = 8,
 ) -> Dict[str, Any]:
     """Check second-moment parity, exact Abel identity, single-crossing, and all-k dominance."""
-    if not profile_t or not profile_u or any(x < 0 for x in profile_t) or any(x < 0 for x in profile_u):
+    if len(profile_t) == 0 or len(profile_u) == 0:
         raise ValueError("Profiles must be non-empty lists of non-negative integers")
-    if max_k < 3:
+    pt_vals = [_to_int_nonbool(x, "profile_t") for x in profile_t]
+    pu_vals = [_to_int_nonbool(x, "profile_u") for x in profile_u]
+    if any(x < 0 for x in pt_vals) or any(x < 0 for x in pu_vals):
+        raise ValueError("Profiles must be non-empty lists of non-negative integers")
+    mk = _to_int_nonbool(max_k, "max_k")
+    if mk < 3:
         raise ValueError("max_k must be >= 3")
-    horizon = max(max(profile_t), max(profile_u))
+    horizon = max(max(pt_vals), max(pu_vals))
 
-    def tail(xs: Sequence[int], t: int) -> int:
-        return sum(d - t for d in xs if d > t)
-
+    tails_t = _profile_tails_exact(pt_vals, horizon)
+    tails_u = _profile_tails_exact(pu_vals, horizon)
     mu = [
-        (tail(profile_t, t) - tail(profile_u, t)) * (1 if t == 0 else 2)
+        (tails_t[t] - tails_u[t]) * (1 if t == 0 else 2)
         for t in range(horizon + 1)
     ]
 
@@ -329,8 +364,8 @@ def discrete_abel_moment_analysis(
 
     abel_checks: Dict[str, bool] = {}
     moment_diffs: Dict[str, int] = {}
-    for k in range(2, max_k + 1):
-        lhs = 2 * (sum(d**k for d in profile_t) - sum(d**k for d in profile_u))
+    for k in range(2, mk + 1):
+        lhs = 2 * (sum(d**k for d in pt_vals) - sum(d**k for d in pu_vals))
         rhs = sum(W_pow(k, t) * mu[t] for t in range(horizon + 1))
         abel_checks[f"k={k}"] = (lhs == rhs)
         moment_diffs[f"k={k}"] = lhs // 2
@@ -344,7 +379,7 @@ def discrete_abel_moment_analysis(
         "abel_identities_all_exact": all(abel_checks.values()),
         "moment_diffs_T_minus_U": moment_diffs,
         "all_higher_moments_strictly_pos": all(
-            moment_diffs[f"k={k}"] > 0 for k in range(3, max_k + 1)
+            moment_diffs[f"k={k}"] > 0 for k in range(3, mk + 1)
         ),
     }
 
@@ -355,9 +390,11 @@ def discrete_abel_moment_analysis(
 
 
 def speculative_drop_tv_bias(a: int, denom: int) -> Dict[str, Any]:
-    if not (0 < a < denom):
+    ai = _to_int_nonbool(a, "a")
+    di = _to_int_nonbool(denom, "denom")
+    if not (0 < ai < di):
         raise ValueError("Require 0 < a < denom")
-    fa, fd = Fraction(a), Fraction(denom)
+    fa, fd = Fraction(ai), Fraction(di)
     p = fa / fd
     shifted = p + (1 - p) * p
     tv = shifted - p
@@ -372,12 +409,13 @@ def speculative_drop_tv_bias(a: int, denom: int) -> Dict[str, Any]:
 
 
 def canonical_vs_mechanical_gauge(p: int, A: int, chi: int) -> Dict[str, Any]:
-    p_prime, A_prime = p + chi, A + chi
+    pi, Ai, ci = _to_int_nonbool(p, "p"), _to_int_nonbool(A, "A"), _to_int_nonbool(chi, "chi")
+    p_prime, A_prime = pi + ci, Ai + ci
     return {
-        "mechanical_before": p - A,
+        "mechanical_before": pi - Ai,
         "mechanical_after": p_prime - A_prime,
-        "mechanical_invariant": (p_prime - A_prime) == (p - A),
-        "canonical_shifted": (p_prime != p) if chi != 0 else (p_prime == p),
+        "mechanical_invariant": (p_prime - A_prime) == (pi - Ai),
+        "canonical_shifted": (p_prime != pi) if ci != 0 else (p_prime == pi),
     }
 
 

@@ -13,7 +13,7 @@
   "all_17_engines_passed": true,
   "all_7_modules_passed": true,
   "elapsed_s": 0.815,
-  "receipt_sha256": "bdc393fd83612146c4b091ed7f132a2b6d469bb1574fa6d4fefe11e5dfee274c",
+  "receipt_sha256": "e7e020944c89ef9504772bd4aea57f040f77f85a105a450659e5d36f701f384b",
   "modules": {
     "M01_tensor_bilinear_rank": {
       "karatsuba_complex_muls": 3,
@@ -2243,13 +2243,18 @@
           "r27_sum_dm": 144,
           "r27_sum_dm2": 9360,
           "r27_exact_energy": "144/65",
-          "r27_axis_swap_energy": "0",
+          "r27_cauchy_schwarz_ok": true,
+          "axis_swap_15_nonempty_zero": true,
+          "axis_swap_empty_face_residual": 1,
+          "joint_opt_diff_faces_zero": true,
+          "legal_col_budget_sep": true,
+          "r27_external_swap_provenance": "Xinghan-Project@d54c71ea arithmetic/r27shape.md Batch-2 residual F=0 on 15 non-empty faces; full matrix C / r27swap.json not embedded",
           "r27_ok": true,
           "passed": true
         }
       },
       "passed": true,
-      "receipt_sha256": "c5890fb7df1bab88f1034737b2f8aac2632ce2033166a3949708e21846768d94"
+      "receipt_sha256": "d7d903e8b2daa35a951ffc9b546c8e5dccce4cb5858a66b87dc249096a694c27"
     }
   }
 }

@@ -51,7 +51,7 @@ class CoreModuleProfile:
     lean_module: str
 
 
-# All 29 module profiles covering 30 verified engines (`M01`–`M07`, `M09`–`M18`, `M20`–`M31`; `M27` maps to 2 engines, `M08` legacy excluded).
+# All 30 module profiles covering 31 verified engines (`M01`–`M07`, `M09`–`M18`, `M20`–`M32`; `M27` maps to 2 engines, `M08` legacy excluded).
 CORE_MODULE_PROFILES: Tuple[CoreModuleProfile, ...] = (
     CoreModuleProfile(
         module_id="M01",
@@ -505,7 +505,7 @@ def map_problem_to_core_modules(
     lean_statement: str = "",
     top_k: int = 5,
 ) -> Dict[str, Any]:
-    """Map a mathematical or physical problem to the cognitive core (`M01`–`M31`) and compute Gap Vector."""
+    """Map a mathematical or physical problem to the cognitive core (`M01`–`M32`) and compute Gap Vector."""
     sig = extract_structural_signature(description, tags=tags, lean_statement=lean_statement)
     q_vec = sig["vector"]
     combined_lower = f"{description} {' '.join(tags or ())} {lean_statement}".lower()
@@ -672,7 +672,7 @@ def detect_cross_domain_transfers(
 
 
 def synthesize_expansion_blueprint(gap_records: Sequence[Mapping[str, Any]]) -> Dict[str, Any]:
-    """Aggregate empirical gap vectors (successes + failures) to propose next core module M29+."""
+    """Aggregate empirical gap vectors (successes + failures) to propose next core module M33+."""
     axis_pressure = {axis: 0.0 for axis in STRUCTURAL_AXES}
     outcome_counts: Dict[str, int] = {}
     contributing_ids: List[str] = []

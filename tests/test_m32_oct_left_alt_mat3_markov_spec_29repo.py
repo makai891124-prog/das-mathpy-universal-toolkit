@@ -8,10 +8,14 @@ import sys
 import unittest
 from pathlib import Path
 
+from unittest.mock import patch
+
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
+from das_math_toolkit import agi_meta_orchestrator
 from das_math_toolkit.m32_oct_left_alt_mat3_markov_spec_29repo import (
+    _zs_pow,
     benchmark_m32_oct_left_alt_mat3_markov_spec_29repo,
     verify_fsg_exact_invariants,
     verify_grqc_dirac_and_taylor,
@@ -34,6 +38,9 @@ class TestM32OctAltMat3MarkovSpec29Repo(unittest.TestCase):
         self.assertEqual(r1["receipt_sha256"], r2["receipt_sha256"])
         rehash = hashlib.sha256(json.dumps(r1["checks"], sort_keys=True).encode("utf-8")).hexdigest()
         self.assertEqual(rehash, r1["receipt_sha256"])
+        archived = json.loads((ROOT / "results" / "m32_benchmarks.json").read_text(encoding="utf-8"))
+        self.assertEqual(archived, r1)
+        self.assertEqual(json.dumps(archived, sort_keys=True), json.dumps(r1, sort_keys=True))
 
     def test_octonion_alternativity_multiple_samples(self) -> None:
         samples = [
@@ -65,24 +72,88 @@ class TestM32OctAltMat3MarkovSpec29Repo(unittest.TestCase):
             res = verify_speculative_markov_tstep(10, 3, 2, t)
             self.assertTrue(res["passed"])
         self.assertTrue(verify_hyperssm_sign_and_affine()["passed"])
-        self.assertTrue(verify_grqc_dirac_and_taylor(5, 25, 24, 3, 4)["passed"])
+        for p_val in (0, 1, -1, 3, 10**200):
+            self.assertTrue(verify_grqc_dirac_and_taylor(p_val, 25, 24, 3, 4)["passed"])
         big17 = verify_grqc_dirac_and_taylor(10**17, 10**17, 10**17 - 1, 2, 3)
         self.assertTrue(big17["passed"])
         big200 = verify_grqc_dirac_and_taylor(10**200, 10**200, 10**200 - 1, 2, 3)
         self.assertTrue(big200["passed"])
         self.assertIsNone(big200["r_at_2D_float"])
-        self.assertTrue(verify_fsg_exact_invariants()["passed"])
-        self.assertTrue(verify_mahler_and_xinghan_r27()["passed"])
+        # Exact sqrt(5) cancellation in Z[sqrt(5)] icosahedral frame potential for t=1..6
+        for t in range(1, 7):
+            self.assertEqual(_zs_pow((5, 1), t)[1] + _zs_pow((5, -1), t)[1], 0)
+        fsg = verify_fsg_exact_invariants()
+        self.assertTrue(fsg["passed"])
+        r27 = verify_mahler_and_xinghan_r27()
+        self.assertTrue(r27["passed"])
+        self.assertTrue(r27["r27_cauchy_schwarz_ok"])
+        self.assertTrue(r27["axis_swap_15_nonempty_zero"])
+        self.assertEqual(r27["axis_swap_empty_face_residual"], 1)
+        self.assertTrue(r27["joint_opt_diff_faces_zero"])
+        self.assertTrue(r27["legal_col_budget_sep"])
+        self.assertNotIn("r27_axis_swap_energy", r27)
+        # Huge coprime D must not crash int_max_str_digits formatting
+        huge_d = 10**2000 + 1
+        mk_huge = verify_speculative_markov_tstep(huge_d, 3, 2, 3)
+        self.assertTrue(mk_huge["passed"])
+        self.assertIsNone(mk_huge["p_t"])
+        self.assertIsNone(mk_huge["p_t_plus_1"])
+        self.assertIsNone(mk_huge["gap_exact"])
+
+    def test_w5_dos_bounds_and_orchestrator_fail_mock(self) -> None:
+        with self.assertRaises(ValueError):
+            verify_mat3_intertwining_fold((1,) * 9, (1,) * 9, (1,) * 9, 1025)
+        with self.assertRaises(ValueError):
+            verify_mat3_intertwining_fold((1,) * 9, (1,) * 9, (1,) * 9, 2, max_n=True)  # type: ignore[arg-type]
+        with self.assertRaises(ValueError):
+            verify_speculative_markov_tstep(10, 3, 2, 4300)
+        with self.assertRaises(ValueError):
+            verify_speculative_markov_tstep(10, 3, 2, 1, max_t=-1)
+        with patch.object(
+            agi_meta_orchestrator,
+            "benchmark_m32_oct_left_alt_mat3_markov_spec_29repo",
+            return_value={"passed": False},
+        ):
+            out = agi_meta_orchestrator.run_all_toolkit_verifications()
+        self.assertFalse(out["all_31_engines_passed"])
+        for k in (
+            "all_30_engines_passed",
+            "all_29_engines_passed",
+            "all_28_engines_passed",
+            "all_27_engines_passed",
+            "all_26_engines_passed",
+            "all_25_engines_passed",
+            "all_21_engines_passed",
+            "all_17_engines_passed",
+        ):
+            self.assertTrue(out[k], f"Expected {k}=True when only M32 fails")
 
     def test_strict_input_guards(self) -> None:
+        import numpy as np
+
+        class SneakyInt(int):
+            pass
+
         with self.assertRaises(ValueError):
             verify_octonion_cd3_alternativity({0: (1, 2, 3, 4), 1: (1, 2, 3, 4)}, ((0, 0, 0, 0), (0, 0, 0, 0)))  # type: ignore[arg-type]
         with self.assertRaises(ValueError):
             verify_octonion_cd3_alternativity(((True, 0, 0, 0), (0, 0, 0, 0)), ((0, 0, 0, 0), (0, 0, 0, 0)))
         with self.assertRaises(ValueError):
+            verify_octonion_cd3_alternativity(((np.int64(1), 0, 0, 0), (0, 0, 0, 0)), ((0, 0, 0, 0), (0, 0, 0, 0)))  # type: ignore[arg-type]
+        with self.assertRaises(ValueError):
+            verify_octonion_cd3_alternativity(((SneakyInt(1), 0, 0, 0), (0, 0, 0, 0)), ((0, 0, 0, 0), (0, 0, 0, 0)))
+        with self.assertRaises(ValueError):
             verify_mat3_delta_rule(True, 1, (1, 0, 0), (1, 0, 0))  # type: ignore[arg-type]
         with self.assertRaises(ValueError):
+            verify_mat3_delta_rule(np.bool_(True), 1, (1, 0, 0), (1, 0, 0))  # type: ignore[arg-type]
+        with self.assertRaises(ValueError):
+            verify_mat3_delta_rule(float("nan"), 1, (1, 0, 0), (1, 0, 0))  # type: ignore[arg-type]
+        with self.assertRaises(ValueError):
+            verify_mat3_delta_rule(float("inf"), 1, (1, 0, 0), (1, 0, 0))  # type: ignore[arg-type]
+        with self.assertRaises(ValueError):
             verify_mat3_delta_rule(1, 1, b"123", (1, 0, 0))  # type: ignore[arg-type]
+        with self.assertRaises(ValueError):
+            verify_mat3_intertwining_fold((x for x in range(9)), (1,) * 9, (1,) * 9, 1)  # type: ignore[arg-type]
         with self.assertRaises(ValueError):
             verify_mat3_intertwining_fold((1,) * 9, (1,) * 9, (1,) * 9, -1)
         with self.assertRaises(ValueError):
@@ -95,7 +166,7 @@ class TestM32OctAltMat3MarkovSpec29Repo(unittest.TestCase):
             verify_grqc_dirac_and_taylor(1, 5, 2, 0, 1)
 
     def test_mapper_registers_m32_30_profiles(self) -> None:
-        self.assertGreaterEqual(len(CORE_MODULE_PROFILES), 30)
+        self.assertEqual(len(CORE_MODULE_PROFILES), 30)
         self.assertIn("M32", PROFILE_BY_ID)
         self.assertEqual(PROFILE_BY_ID["M32"].lean_module, "M32_UniversalOctAltMat3MarkovSpecAnd29RepoCore")
 

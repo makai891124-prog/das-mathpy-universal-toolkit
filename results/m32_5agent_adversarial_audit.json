@@ -6,8 +6,8 @@
   "round1_summary": "0/5 PASS (all findings fixed before Round 2)",
   "round2_summary": "5/5 PASS (0 Critical, 0 Moderate)",
   "overall_verdict": "PASS",
-  "m32_receipt_sha256": "c5890fb7df1bab88f1034737b2f8aac2632ce2033166a3949708e21846768d94",
-  "v0100_receipt_sha256": "bdc393fd83612146c4b091ed7f132a2b6d469bb1574fa6d4fefe11e5dfee274c",
+  "m32_receipt_sha256": "d7d903e8b2daa35a951ffc9b546c8e5dccce4cb5858a66b87dc249096a694c27",
+  "v0100_receipt_sha256": "e7e020944c89ef9504772bd4aea57f040f77f85a105a450659e5d36f701f384b",
   "agents": [
     {
       "agent_id": "#1",
@@ -27,7 +27,7 @@
       "round2_verdict": "PASS",
       "round2_critical": 0,
       "round2_moderate": 0,
-      "key_checks": "Revised Thm 8 verified non-vacuous over 192 Int tuples and soundly implies R bounds; 13/14 other theorems verified universal/exact; 2,053 lines & 14/14 anchors exact; 6/6 receipts exact"
+      "key_checks": "Revised Thm 8 verified non-vacuous with floor bracket E^2<=1+p^2<(E+1)^2 + explicit 0<2D^2-q; Thm 10 adds sqrt(5) cancellation; Thm 14 proves AxisSwap 15-face F=0, f+(cd-ab)z=0 & prime budget sep; 2,109 lines & 14/14 anchors exact"
     },
     {
       "agent_id": "#3",
@@ -37,7 +37,7 @@
       "round2_verdict": "PASS",
       "round2_critical": 0,
       "round2_moderate": 0,
-      "key_checks": "60/60 oversized random DAG fuzz trials + whitespace-key guards pass; verify_grqc exact int/isqrt tested up to 10^200; 56/56 toolkit & 30/30 orchestrator tests OK; all receipts exact"
+      "key_checks": "max_n/max_t DoS caps + _fmt_fraction_safe for huge coprime D; verify_grqc exact int/isqrt floor bracket tested up to 10^200; 61/61 toolkit & 34/34 orchestrator (Phases 10-14) tests OK post-Wave-5; all receipts exact"
     },
     {
       "agent_id": "#4",
@@ -47,7 +47,7 @@
       "round2_verdict": "PASS",
       "round2_critical": 0,
       "round2_moderate": 0,
-      "key_checks": "29/29 uniform is_fork/is_private live match, 61/61 HTTP-200, top-5 27 PDFs (11 YC / 15 -C / 1 --) with base/formalized_in/queued_for & ## Scope & cev_v2_score, points_weight==0.0, ledger 43 entries untouched"
+      "key_checks": "29/29 uniform is_fork/is_private live match, 61/61 HTTP-200, top-5 27 PDFs (11 YC / 15 -C / 1 --) with base/formalized_in/queued_for, scope_excerpts & cev_v2_score (+ provenance), points_weight==0.0, ledger 43 entries untouched"
     },
     {
       "agent_id": "#5",
@@ -57,8 +57,16 @@
       "round2_verdict": "PASS",
       "round2_critical": 0,
       "round2_moderate": 0,
-      "key_checks": "PYC_COUNT=0, scan_repo_hygiene clean=true on orchestrator, 0 secret/path hits in all 23 changed/new files, protected repos/files untouched, README.md & audit header synced to v0.10.0/28/189/111/122/31/30"
+      "key_checks": "PYC_COUNT=0, scan_repo_hygiene clean=true on orchestrator, 0 secret/path hits in all 25 changed/new files (17 toolkit + 8 orchestrator), protected repos/files untouched, README.md & audit header synced to v0.10.0/28/189/111/122/31/30"
     }
   ],
-  "receipt_sha256": "8c0ed0dd70c8a14bb409b8000723e72e7d5652d5178a26f189c717a53b202cad"
+  "wave5_cross_review_fixes": [
+    "M32 Lean Thm 8: reversed ceiling hE replaced with floor bracket E^2<=1+p^2<(E+1)^2 + explicit 0<2D^2-q",
+    "M32 Lean Thm 10: added exact (zsPow rp t).b + (zsPow rm t).b = 0 for t=1..6; Thms 11 & 13 docstrings tightened",
+    "M32 Lean Thm 14: removed hardcoded sumDM_swap:=0; proved Cauchy-Schwarz, AxisSwap 15-face F=0 & empty=1, f+(cd-ab)z=0, and 97*11*17 < 97*733*1381",
+    "m32 Python: added max_n/max_t=1024 caps, _fmt_fraction_safe for int_max_str_digits, reused a_pow/b_pow, replaced tautological swap_energy=0 with AxisSwap 16-face verification",
+    "structural_morphism_mapper.py: updated stale docstrings (30 profiles / 31 engines / M01-M32 / M33+)",
+    "test_m32: added exact 30-profile, live benchmark parity, M32 fail-mock, DoS/huge-D, and strict numpy/SneakyInt/generator checks"
+  ],
+  "receipt_sha256": "1e6a4ffed56f6bf714bd991c8f1162261a9470c575a696673db04aac95b40bb3"
 }

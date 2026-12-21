@@ -1780,41 +1780,39 @@ theorem hyperssm_affine_real_sign_order_sep :
   refine ⟨rfl, rfl, ?_⟩
   intro h; exact Int.noConfusion h
 
-/-- Theorem 8 (`gr-qc@47e1687a`): Block Dirac matrix `[[1, p], [p, −1]]` has positive-energy
-eigenvector ratio `r(p) = |p| / (√(1+p²) + 1)` strictly `< 1` pointwise, yet admits **NO uniform
-contraction bound `< 1`**. Formulated with **non-vacuous** integer inequalities inhabited for all
-`p : Int` (e.g. `E = |p| + 1`) and all `0 ≤ q < D` (`D ≥ 1`):
-1. `1 + p² ≤ E²` with `E > 0` implies `p² < (E + 1)²` (pointwise `r(p) < 1`, exact equality holds for `E = √(1+p²) ∈ ℝ`);
+/-- Theorem 8 (`gr-qc@47e1687a`): For the algebraic ratio `r(p) = |p| / (√(1+p²) + 1)` (arising from
+the positive-energy eigenvector of the 2×2 block Dirac symbol `[[1, p], [p, −1]]`, not separately
+diagonalized in Lean), non-vacuous integer floor-bracket inequalities inhabited for all `p : Int`
+(take `E = ⌊√(1+p²)⌋`) and all `0 ≤ q < D` (`D ≥ 1`) prove:
+1. `0 ≤ E`, `E² ≤ 1 + p² < (E + 1)²` implies `p² < (E + 1)²` (since `E ≤ √(1+p²)` over `ℝ`, this
+   soundly implies `|p| < E + 1 ≤ √(1+p²) + 1`, i.e., pointwise `r(p) < 1`);
 2. `(2D)² < 1 + (2D)² < (2D + 1)²` (so `2D < √(1 + 4D²) < 2D + 1`);
-3. `q·(2D + 2) < D·(2D)` (so `q·(√(1+4D²)+1) < 2D²`);
-4. `q²·(1 + (2D)²) < (2D² − q)²` (exact squared equivalence of `q/D < 2D/(√(1+4D²)+1) = r(2D)` over `ℝ`). -/
+3. `q·(2D + 2) < D·(2D)` and `0 < 2D² − q`;
+4. `q²·(1 + (2D)²) < (2D² − q)²` (exact squared equivalence of `q/D < 2D/(√(1+4D²)+1) = r(2D)` over `ℝ`,
+   showing no rational `q/D < 1` uniformly bounds `r(p)`). -/
 theorem grqc_dirac_ratio_pointwise_lt_one_sup_one (p E D q : Int)
-    (hE : 1 + p * p ≤ E * E) (hEpos : 0 < E) (hD : 0 < D) (hq0 : 0 ≤ q) (hq : q < D) :
+    (hE0 : 0 ≤ E) (hElo : E * E ≤ 1 + p * p) (hEhi : 1 + p * p < (E + 1) * (E + 1))
+    (hD : 0 < D) (hq0 : 0 ≤ q) (hq : q < D) :
     (p * p < (E + 1) * (E + 1)) ∧
     ((2 * D) * (2 * D) < 1 + (2 * D) * (2 * D)) ∧
     (1 + (2 * D) * (2 * D) < (2 * D + 1) * (2 * D + 1)) ∧
     (q * (2 * D + 2) < D * (2 * D)) ∧
+    (0 < 2 * D * D - q) ∧
     ((q * q) * (1 + (2 * D) * (2 * D)) < (2 * D * D - q) * (2 * D * D - q)) := by
+  let _ := hE0
+  let _ := hElo
   have h1 : p * p < (E + 1) * (E + 1) := by
     apply int_lt_of_sub_pos
-    have hgap : 0 ≤ E * E - (1 + p * p) := int_sub_nonneg_of_le hE
-    have hdiff : (E + 1) * (E + 1) - p * p - 1 = (E * E - (1 + p * p)) + 2 * (E - 1) + 3 :=
+    have hhi : Int.NonNeg ((E + 1) * (E + 1) - (1 + p * p) - 1) := int_sub_pos_of_lt hEhi
+    have hdiff : (E + 1) * (E + 1) - p * p - 1 = ((E + 1) * (E + 1) - (1 + p * p) - 1) + 1 :=
       mpoly_eq (fun | 0 => E | _ => p)
         (.sub (.sub (.mul (.add (.var 0) (.const 1)) (.add (.var 0) (.const 1))) (.mul (.var 1) (.var 1))) (.const 1))
-        (.add (.add (.sub (.mul (.var 0) (.var 0)) (.add (.const 1) (.mul (.var 1) (.var 1)))) (.mul (.const 2) (.sub (.var 0) (.const 1)))) (.const 3)) rfl
+        (.add (.sub (.sub (.mul (.add (.var 0) (.const 1)) (.add (.var 0) (.const 1))) (.add (.const 1) (.mul (.var 1) (.var 1)))) (.const 1)) (.const 1)) rfl
     change Int.NonNeg ((E + 1) * (E + 1) - p * p - 1)
     rw [hdiff]
-    change Int.NonNeg (E * E - (1 + p * p) - 0) at hgap
-    change Int.NonNeg (E - 1) at hEpos
-    cases hg : E * E - (1 + p * p) - 0 with
-    | negSucc _ => rw [hg] at hgap; exact absurd hgap (fun h => nomatch h)
-    | ofNat k1 =>
-      have hg0 : E * E - (1 + p * p) = Int.ofNat k1 := by
-        have hz : E * E - (1 + p * p) = E * E - (1 + p * p) - 0 := by rw [int_sub_eq_add_neg]; exact (int_add_zero _).symm
-        rw [hz, hg]
-      cases he : E - 1 with
-      | negSucc _ => rw [he] at hEpos; exact absurd hEpos (fun h => nomatch h)
-      | ofNat k2 => rw [hg0]; exact Int.NonNeg.mk (k1 + 2 * k2 + 3)
+    cases hg : (E + 1) * (E + 1) - (1 + p * p) - 1 with
+    | negSucc _ => rw [hg] at hhi; exact absurd hhi (fun h => nomatch h)
+    | ofNat k => exact Int.NonNeg.mk (k + 1)
   have h2 : (2 * D) * (2 * D) < 1 + (2 * D) * (2 * D) := by
     apply int_lt_of_sub_pos
     have hdiff : (1 + (2 * D) * (2 * D)) - (2 * D) * (2 * D) = 1 :=
@@ -1855,24 +1853,38 @@ theorem grqc_dirac_ratio_pointwise_lt_one_sup_one (p E D q : Int)
     cases hp : (2 * D + 2) * ((D - q) - 1) - 0 with
     | negSucc _ => rw [hp] at hprod_nn; exact absurd hprod_nn (fun h => nomatch h)
     | ofNat k => exact Int.NonNeg.mk (k + 1)
+  have hlin : q * (2 * D + 1) < 2 * D * D - q := by
+    apply int_lt_of_sub_pos
+    have hl : (2 * D * D - q) - q * (2 * D + 1) = D * (2 * D) - q * (2 * D + 2) :=
+      mpoly_eq (fun | 0 => D | _ => q)
+        (.sub (.sub (.mul (.mul (.const 2) (.var 0)) (.var 0)) (.var 1)) (.mul (.var 1) (.add (.mul (.const 2) (.var 0)) (.const 1))))
+        (.sub (.mul (.var 0) (.mul (.const 2) (.var 0))) (.mul (.var 1) (.add (.mul (.const 2) (.var 0)) (.const 2)))) rfl
+    rw [hl]; exact int_sub_pos_of_lt h4
+  have hlin_nn : 0 ≤ q * (2 * D + 1) := by
+    have h2D1_nn : 0 ≤ 2 * D + 1 := by
+      change Int.NonNeg (D - 1) at hD
+      cases hd : D - 1 with
+      | negSucc _ => rw [hd] at hD; exact absurd hD (fun h => nomatch h)
+      | ofNat d1 =>
+        have hr : (2 * D + 1) - 0 = 2 * (D - 1) + 3 :=
+          mpoly_eq (fun _ => D) (.sub (.add (.mul (.const 2) (.var 0)) (.const 1)) (.const 0)) (.add (.mul (.const 2) (.sub (.var 0) (.const 1))) (.const 3)) rfl
+        change Int.NonNeg ((2 * D + 1) - 0); rw [hr, hd]; exact Int.NonNeg.mk (2 * d1 + 3)
+    exact m32_mul_nonneg hq0 h2D1_nn
+  have hrhs_pos : 0 < 2 * D * D - q := by
+    have hr : (2 * D * D - q) - 1 = ((2 * D * D - q) - q * (2 * D + 1) - 1) + (q * (2 * D + 1) - 0) :=
+      mpoly_eq (fun | 0 => 2 * D * D - q | _ => q * (2 * D + 1))
+        (.sub (.var 0) (.const 1))
+        (.add (.sub (.sub (.var 0) (.var 1)) (.const 1)) (.sub (.var 1) (.const 0))) rfl
+    change Int.NonNeg ((2 * D * D - q) - 1); rw [hr]
+    have ha : Int.NonNeg ((2 * D * D - q) - q * (2 * D + 1) - 1) := int_sub_pos_of_lt hlin
+    change Int.NonNeg (q * (2 * D + 1) - 0) at hlin_nn
+    cases hsa : (2 * D * D - q) - q * (2 * D + 1) - 1 with
+    | negSucc _ => rw [hsa] at ha; exact absurd ha (fun h => nomatch h)
+    | ofNat ka =>
+      cases hsb : q * (2 * D + 1) - 0 with
+      | negSucc _ => rw [hsb] at hlin_nn; exact absurd hlin_nn (fun h => nomatch h)
+      | ofNat kb => exact Int.NonNeg.mk (ka + kb)
   have h5 : (q * q) * (1 + (2 * D) * (2 * D)) < (2 * D * D - q) * (2 * D * D - q) := by
-    have hlin : q * (2 * D + 1) < 2 * D * D - q := by
-      apply int_lt_of_sub_pos
-      have hl : (2 * D * D - q) - q * (2 * D + 1) = D * (2 * D) - q * (2 * D + 2) :=
-        mpoly_eq (fun | 0 => D | _ => q)
-          (.sub (.sub (.mul (.mul (.const 2) (.var 0)) (.var 0)) (.var 1)) (.mul (.var 1) (.add (.mul (.const 2) (.var 0)) (.const 1))))
-          (.sub (.mul (.var 0) (.mul (.const 2) (.var 0))) (.mul (.var 1) (.add (.mul (.const 2) (.var 0)) (.const 2)))) rfl
-      rw [hl]; exact int_sub_pos_of_lt h4
-    have hlin_nn : 0 ≤ q * (2 * D + 1) := by
-      have h2D1_nn : 0 ≤ 2 * D + 1 := by
-        change Int.NonNeg (D - 1) at hD
-        cases hd : D - 1 with
-        | negSucc _ => rw [hd] at hD; exact absurd hD (fun h => nomatch h)
-        | ofNat d1 =>
-          have hr : (2 * D + 1) - 0 = 2 * (D - 1) + 3 :=
-            mpoly_eq (fun _ => D) (.sub (.add (.mul (.const 2) (.var 0)) (.const 1)) (.const 0)) (.add (.mul (.const 2) (.sub (.var 0) (.const 1))) (.const 3)) rfl
-          change Int.NonNeg ((2 * D + 1) - 0); rw [hr, hd]; exact Int.NonNeg.mk (2 * d1 + 3)
-      exact m32_mul_nonneg hq0 h2D1_nn
     have hsq_le : (q * q) * (1 + (2 * D) * (2 * D)) ≤ (q * (2 * D + 1)) * (q * (2 * D + 1)) := by
       apply int_le_of_sub_nonneg
       have hf : (q * (2 * D + 1)) * (q * (2 * D + 1)) - (q * q) * (1 + (2 * D) * (2 * D)) =
@@ -1932,7 +1944,7 @@ theorem grqc_dirac_ratio_pointwise_lt_one_sup_one (p E D q : Int)
       cases hsb : (q * (2 * D + 1)) * (q * (2 * D + 1)) - (q * q) * (1 + (2 * D) * (2 * D)) - 0 with
       | negSucc _ => rw [hsb] at hb; exact absurd hb (fun h => nomatch h)
       | ofNat kb => exact Int.NonNeg.mk (ka + kb)
-  exact ⟨h1, h2, h3, h4, h5⟩
+  exact ⟨h1, h2, h3, h4, hrhs_pos, h5⟩
 
 /-- Theorem 9 (`gr-qc@47e1687a`): At high momentum `p = 2 m c` (with `m, c ≠ 0`), the dimensionless
 dispersion variable `x = p² / (m² c²) = 4` strictly exceeds the Taylor convergence radius `1`
@@ -1966,26 +1978,28 @@ def zsPow (x : ZSqrt5) : Nat → ZSqrt5
   | n + 1 => zsMul x (zsPow x n)
 
 /-- Theorem 10 (`finite-simple-group-obstruction-forcing@997ff6ce`): Exact `Z[√5]` icosahedral
-12-vertex Bloch frame potential `F_t = (1 + 5((5+√5)/10)^t + 5((5−√5)/10)^t) / 12` satisfies
-`F_t = 1/(t+1)` for ALL `t ∈ {1,2,3,4,5}` (exact spherical 5-design!), and strictly exceeds `1/7`
-at `t = 6` (`F_6 = 43/300 = 1/7 + 1/2100`, verified denominator-free via `intPow`). -/
+12-vertex Bloch frame potential `F_t = (1 + 5((5+√5)/10)^t + 5((5−√5)/10)^t) / 12` satisfies exact
+`√5`-coefficient cancellation (`(zsPow rp t).b + (zsPow rm t).b = 0`) and `F_t = 1/(t+1)` for ALL
+`t ∈ {1,2,3,4,5}` (exact spherical 5-design!), and strictly exceeds `1/7` at `t = 6`
+(`F_6 = 43/300 = 1/7 + 1/2100`, verified denominator-free via `intPow`). -/
 theorem fsg_icosahedral_frame_potential_t1_to_t6 :
     let rp : ZSqrt5 := { a := 5, b := 1 }
     let rm : ZSqrt5 := { a := 5, b := -1 }
     let num (t : Nat) : Int := intPow 10 t + 5 * ((zsPow rp t).a + (zsPow rm t).a)
     let den (t : Nat) : Int := 12 * intPow 10 t
-    (num 1 * 2 = den 1) ∧
-    (num 2 * 3 = den 2) ∧
-    (num 3 * 4 = den 3) ∧
-    (num 4 * 5 = den 4) ∧
-    (num 5 * 6 = den 5) ∧
-    (num 6 * 300 = 43 * den 6) ∧
+    ((zsPow rp 1).b + (zsPow rm 1).b = 0 ∧ num 1 * 2 = den 1) ∧
+    ((zsPow rp 2).b + (zsPow rm 2).b = 0 ∧ num 2 * 3 = den 2) ∧
+    ((zsPow rp 3).b + (zsPow rm 3).b = 0 ∧ num 3 * 4 = den 3) ∧
+    ((zsPow rp 4).b + (zsPow rm 4).b = 0 ∧ num 4 * 5 = den 4) ∧
+    ((zsPow rp 5).b + (zsPow rm 5).b = 0 ∧ num 5 * 6 = den 5) ∧
+    ((zsPow rp 6).b + (zsPow rm 6).b = 0 ∧ num 6 * 300 = 43 * den 6) ∧
     (43 * 7 = 300 * 1 + 1) := by
-  refine ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
+  exact ⟨⟨rfl, rfl⟩, ⟨rfl, rfl⟩, ⟨rfl, rfl⟩, ⟨rfl, rfl⟩, ⟨rfl, rfl⟩, ⟨rfl, rfl⟩, rfl⟩
 
-/-- Theorem 11 (`finite-simple-group-obstruction-forcing@997ff6ce`): Matching Euler characteristic
-`χ = −7` with even simplex difference `378 = 2 · 189` between `(77,231,147)` and `(35,42,0)`
-(necessary but strictly insufficient condition for elementary collapse). -/
+/-- Theorem 11 (`finite-simple-group-obstruction-forcing@997ff6ce`): Arithmetic `f`-vector check
+showing `(77,231,147)` and `(35,42,0)` share Euler characteristic `χ = −7` and even total
+simplex-count difference `378 = 2 · 189` (necessary arithmetic parity check; does NOT formalize
+simplicial complexes or prove existence/non-existence of an elementary collapse). -/
 theorem fsg_euler_char_match_not_collapse :
     ((77 : Int) - 231 + 147 = -7) ∧
     ((35 : Int) - 42 + 0 = -7) ∧
@@ -2007,9 +2021,11 @@ theorem fsg_list_abel_witness_p2_to_p6 :
     (D 2 = 0) ∧ (D 1 = -2) ∧ (0 < D 3) ∧ (0 < D 4) ∧ (0 < D 5) ∧ (0 < D 6) := by
   exact ⟨rfl, rfl, Int.NonNeg.mk 9, Int.NonNeg.mk 47, Int.NonNeg.mk 177, Int.NonNeg.mk 599⟩
 
-/-- Theorem 13 (`mathpy` Family `087.md`): Classical 2D Mahler volume product `vol(K)·vol(K°)`
-equals `8` for both the square `[-1,1]²` (`4·2`) and `L₁` diamond (`2·4`), strictly exceeding the
-centered simplex/triangle product `27/4` (denominator-free: `27 < 32 = 8·4`). -/
+/-- Theorem 13 (`mathpy` Family `087.md`): External 2D Mahler volume baseline arithmetic ratios —
+symmetric square `[-1,1]²` (`4·2 = 8`) and `L₁` diamond (`2·4 = 8`) match the symmetric Mahler
+lower bound `4²/2! = 8`, strictly exceeding the non-symmetric centered triangle baseline `27/4`
+(`3³/(2!)²`, denominator-free: `27 < 32 = 8·4`). Does NOT formalize convex bodies, polarity, or the
+general `n`-dimensional Mahler conjecture. -/
 theorem mahler_polar_volume_simplex_vs_cube :
     let cubeProd : Int := 4 * 2
     let diamondProd : Int := 2 * 4
@@ -2018,11 +2034,43 @@ theorem mahler_polar_volume_simplex_vs_cube :
     (cubeProd = diamondProd) ∧ (triNum < cubeProd * triDen) := by
   exact ⟨rfl, Int.NonNeg.mk 4⟩
 
-/-- Theorem 14 (`Xinghan-Project@d54c71ea` + `M30.r27cube_80cell_schur_exact_lean`): At identical
-80-cell counts (`sumD = 720` from `[(72,8),(216,-4),(288,2),(144,-1)]`) and identical second-moment
-denominator (`sumDM2 = 9360`), axis-aligned `sumDM = 144` yields exact Schur sieve energy
-`sumDM² / sumDM2 = 144/65 > 2` (`65 * sumDM² = 144 * sumDM2 ∧ 2 * sumDM2 < sumDM²`), whereas an
-axis-swapped zero-correlation profile (`sumDM_swap = 0`) collapses exact Schur energy to `0`. -/
+/-- Boolean-to-integer indicator for the 16-face `Xinghan-Project@d54c71ea` `r27shape.md` check. -/
+def b2i : Bool → Int
+  | false => 0
+  | true => 1
+
+/-- Exact Batch-2 (`h = c·d`) residual `F(a,b,c,d) = (1−a)(1−b)(1−c)(1−d) − abcd + (cd)ab` from
+`Xinghan-Project@d54c71ea` (`arithmetic/r27shape.md`). Vanishes on all 15 non-empty Boolean faces
+and equals `1` on the empty face `(false,false,false,false)`. -/
+def axisSwapF (a b c d : Bool) : Int :=
+  let ia := b2i a; let ib := b2i b; let ic := b2i c; let id := b2i d
+  (1 - ia) * (1 - ib) * (1 - ic) * (1 - id) - ia * ib * ic * id + (ic * id) * ia * ib
+
+/-- Exact joint-optimum target `f(a,b,c,d) = −(2−3a)(2−3b)(2−3c)(2−3d)` from `r27shape.md`. -/
+def axisSwapTarget (a b c d : Bool) : Int :=
+  let ia := b2i a
+  let ib := b2i b
+  let ic := b2i c
+  let id_ := b2i d
+  0 - ((2 - 3 * ia) * (2 - 3 * ib) * (2 - 3 * ic) * (2 - 3 * id_))
+
+/-- Exact joint-optimum multiplier `z(a,b,c,d) = 4 − 6(a+b) + 4ab + 6ab(c+d)` from `r27shape.md`. -/
+def axisSwapZ (a b c d : Bool) : Int :=
+  let ia := b2i a
+  let ib := b2i b
+  let ic := b2i c
+  let id_ := b2i d
+  4 - 6 * (ia + ib) + 4 * ia * ib + 6 * ia * ib * (ic + id_)
+
+/-- Theorem 14 (`Xinghan-Project@d54c71ea` + `M30.r27cube_80cell_schur_exact_lean`):
+1. 80-cell profile `[(72,8),(216,−4),(288,2),(144,−1)]` yields `sumD = 720`, `sumDM = 144`,
+   `sumDM2 = 9360`, exact Schur sieve energy `sumDM² / sumDM2 = 144/65 > 2`, and Cauchy–Schwarz
+   bound `sumDM² ≤ sumD · sumDM2`.
+2. Exact Batch-2 (`h = cd`) `AxisSwap` residual `axisSwapF` vanishes on ALL 15 non-empty Boolean
+   faces and equals `1` on the empty face.
+3. Exact joint-optimum identity `f + (cd − ab)·z = 0` holds on every Boolean face with `cd ≠ ab`.
+4. Legal-column prime-product budget separation `97·11·17 = 18,139 < 98,190,481 = 97·733·1381`.
+(External full matrix `C` / `r27swap.json` is not embedded.) -/
 def sumD_r27 : List (Int × Int) → Int
   | [] => 0
   | (d, _) :: rest => d + sumD_r27 rest
@@ -2040,14 +2088,22 @@ theorem xinghan_r27_axis_swap_energy_collapse :
     let sumD := sumD_r27 cells
     let sumDM := sumDM_r27 cells
     let sumDM2 := sumDM2_r27 cells
-    let sumDM_swap : Int := 0
     (sumD = 720) ∧
     (sumDM = 144) ∧
     (sumDM2 = 9360) ∧
     (65 * (sumDM * sumDM) = 144 * sumDM2) ∧
     (2 * sumDM2 < sumDM * sumDM) ∧
-    (sumDM_swap * sumDM_swap = 0) ∧
-    (sumDM_swap * sumDM_swap < sumDM * sumDM) := by
-  exact ⟨rfl, rfl, rfl, rfl, Int.NonNeg.mk 2015, rfl, Int.NonNeg.mk 20735⟩
+    (sumDM * sumDM ≤ sumD * sumDM2) ∧
+    (∀ a b c d : Bool, (a || b || c || d) = true → axisSwapF a b c d = 0) ∧
+    (axisSwapF false false false false = 1) ∧
+    (∀ a b c d : Bool, (c && d) ≠ (a && b) →
+      axisSwapTarget a b c d + (b2i c * b2i d - b2i a * b2i b) * axisSwapZ a b c d = 0) ∧
+    ((97 : Int) * 11 * 17 < 97 * 733 * 1381) := by
+  refine ⟨rfl, rfl, rfl, rfl, Int.NonNeg.mk 2015, Int.NonNeg.mk 6718464, ?_, rfl, ?_, ?_⟩
+  · intro a b c d h
+    cases a <;> cases b <;> cases c <;> cases d <;> first | rfl | exact absurd h (fun hh => Bool.noConfusion hh)
+  · intro a b c d h
+    cases a <;> cases b <;> cases c <;> cases d <;> first | rfl | exact absurd rfl h
+  · apply int_lt_of_sub_pos; exact Int.NonNeg.mk 98172341
 
 end DAS.MathToolkit.M32

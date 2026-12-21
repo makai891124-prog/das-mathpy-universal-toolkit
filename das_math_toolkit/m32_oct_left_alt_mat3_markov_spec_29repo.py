@@ -18,7 +18,7 @@ Covers:
  11. Matching Euler characteristic `chi = -7` with even simplex difference `378 = 2*189` (`finite-simple-group-obstruction-forcing@997ff6ce`).
  12. Single-crossing Abel witness `T = [3], U = [2, 2, 1]` for `p = 1..6` (`finite-simple-group-obstruction-forcing@997ff6ce`).
  13. Classical 2D Mahler volume product `vol(K)*vol(K^o)`: square/diamond `8` vs triangle `27/4` (`mathpy` Family `087.md`).
- 14. 80-cell `r27cube` Schur energy `144/65 > 2` vs zero-correlation axis-swap collapse `0` (`Xinghan-Project@d54c71ea`).
+ 14. 80-cell `r27cube` Schur energy `144/65 > 2`, Batch-2 `AxisSwap` 15-face residual & joint-optimum identity, and prime-product budget separation (`Xinghan-Project@d54c71ea`).
 """
 
 from __future__ import annotations
@@ -26,6 +26,7 @@ from __future__ import annotations
 import hashlib
 import json
 import math
+import sys
 from fractions import Fraction
 from typing import Any, Dict, List, Sequence, Tuple
 
@@ -242,21 +243,34 @@ def verify_mat3_delta_rule(d: int, eta: int, k: Sequence[int], v: Sequence[int])
     }
 
 
+def _fmt_fraction_safe(num: int, den: int) -> str | None:
+    """Format exact Fraction without tripping Python's int_max_str_digits DoS cap."""
+    try:
+        return str(Fraction(num, den))
+    except ValueError:
+        return None
+
+
 def verify_mat3_intertwining_fold(
-    A: Sequence[int], B: Sequence[int], V: Sequence[int], n: int
+    A: Sequence[int], B: Sequence[int], V: Sequence[int], n: int, *, max_n: int = 1024
 ) -> Dict[str, Any]:
     """Exact counterpart of M32 Thm 4 (`mat3_intertwining_fold_telescoping`)."""
     mA = _require_mat3(A, "A")
     mB = _require_mat3(B, "B")
     mV = _require_mat3(V, "V")
     steps = _require_nonneg_int(n, "n")
+    cap_n = _require_nonneg_int(max_n, "max_n")
+    if steps > cap_n:
+        raise ValueError(f"n={steps} exceeds max_n={cap_n}")
     diff = _m3_sub(_m3_mul(mA, mV), _m3_mul(mV, mB))
     err = _m3_zero()
+    a_pow = _m3_id()
     b_pow = _m3_id()
     for _ in range(steps):
         err = _m3_add(_m3_mul(mA, err), _m3_mul(diff, b_pow))
+        a_pow = _m3_mul(mA, a_pow)
         b_pow = _m3_mul(mB, b_pow)
-    lhs = _m3_sub(_m3_mul(_m3_pow(mA, steps), mV), _m3_mul(mV, _m3_pow(mB, steps)))
+    lhs = _m3_sub(_m3_mul(a_pow, mV), _m3_mul(mV, b_pow))
     return {
         "n": steps,
         "lhs": list(lhs),
@@ -267,28 +281,29 @@ def verify_mat3_intertwining_fold(
     }
 
 
-def verify_speculative_markov_tstep(D: int, a: int, p0: int, t: int) -> Dict[str, Any]:
+def verify_speculative_markov_tstep(
+    D: int, a: int, p0: int, t: int, *, max_t: int = 1024
+) -> Dict[str, Any]:
     """Exact counterpart of M32 Thm 5 (`speculative_markov_tstep_drift_closed_form`)."""
     D = _require_pos_int(D, "D")
     a = _require_int(a, "a")
     p0 = _require_int(p0, "p0")
     t = _require_nonneg_int(t, "t")
+    cap_t = _require_nonneg_int(max_t, "max_t")
+    if t > cap_t:
+        raise ValueError(f"t={t} exceeds max_t={cap_t}")
     if not (0 < a < D):
         raise ValueError(f"Expected 0 < a < D, got a={a}, D={D}")
     if not (0 <= p0 < D):
         raise ValueError(f"Expected 0 <= p0 < D, got p0={p0}, D={D}")
 
-    def iter_num(k: int) -> int:
-        val = p0
-        d_pow = D
-        for _ in range(k):
-            val = a * d_pow + (D - a) * val
-            d_pow *= D
-        return val
-
-    num_t = iter_num(t)
-    num_t1 = iter_num(t + 1)
-    den_t = D ** (t + 1)
+    num_t = p0
+    d_pow = D
+    for _ in range(t):
+        num_t = a * d_pow + (D - a) * num_t
+        d_pow *= D
+    num_t1 = a * d_pow + (D - a) * num_t
+    den_t = d_pow
     lhs = den_t - num_t
     rhs = ((D - a) ** t) * (D - p0)
     below_one = num_t < den_t
@@ -299,9 +314,9 @@ def verify_speculative_markov_tstep(D: int, a: int, p0: int, t: int) -> Dict[str
         "a": a,
         "p0": p0,
         "t": t,
-        "p_t": str(Fraction(num_t, den_t)),
-        "p_t_plus_1": str(Fraction(num_t1, den_t * D)),
-        "gap_exact": str(Fraction(rhs, den_t)),
+        "p_t": _fmt_fraction_safe(num_t, den_t),
+        "p_t_plus_1": _fmt_fraction_safe(num_t1, den_t * D),
+        "gap_exact": _fmt_fraction_safe(rhs, den_t),
         "closed_form_holds": lhs == rhs,
         "strictly_below_one": below_one,
         "strictly_increasing": strict_inc,
@@ -346,13 +361,15 @@ def verify_grqc_dirac_and_taylor(p_val: int = 3, D_val: int = 10, q_val: int = 9
         raise ValueError(f"Expected 0 <= q < D, got q={q_val}, D={D_val}")
     if m == 0 or c == 0:
         raise ValueError("m and c must be nonzero")
-    # Exact non-vacuous integer checks (mirroring revised M32 Theorem 8):
-    # 1. E_ceil = isqrt(1 + p^2) + 1 satisfies 1 + p^2 <= E_ceil^2 and p^2 < (E_ceil + 1)^2;
-    #    furthermore exact p^2 < (isqrt(1 + p^2) + 1)^2 holds for all p in Z because
-    #    sqrt(1 + p^2) >= isqrt(1 + p^2).
+    # Exact non-vacuous integer floor-bracket checks (mirroring fixed M32 Theorem 8):
+    # E_floor = isqrt(1 + p^2) satisfies 0 <= E_floor and E_floor^2 <= 1 + p^2 < (E_floor + 1)^2,
+    # soundly implying p^2 < (E_floor + 1)^2 <= (sqrt(1 + p^2) + 1)^2 over R.
     E_floor = math.isqrt(1 + p_val * p_val)
-    E_ceil = E_floor + 1
-    pointwise_lt = (1 + p_val * p_val <= E_ceil * E_ceil) and (p_val * p_val < (E_floor + 1) * (E_floor + 1)) and (p_val * p_val < (E_ceil + 1) * (E_ceil + 1))
+    pointwise_lt = (
+        (0 <= E_floor)
+        and (E_floor * E_floor <= 1 + p_val * p_val < (E_floor + 1) * (E_floor + 1))
+        and (p_val * p_val < (E_floor + 1) * (E_floor + 1))
+    )
     # 2. (2D)^2 < 1 + (2D)^2 < (2D + 1)^2
     twoD = 2 * D_val
     sq_sandwich = (twoD * twoD < 1 + twoD * twoD) and (1 + twoD * twoD < (twoD + 1) * (twoD + 1))
@@ -438,15 +455,40 @@ def verify_mahler_and_xinghan_r27() -> Dict[str, Any]:
     sum_dm = sum(d * m for d, m in cells)
     sum_dm2 = sum(d * m * m for d, m in cells)
     energy = Fraction(sum_dm * sum_dm, sum_dm2)
-    swap_energy = Fraction(0, sum_dm2)
+    cs_ok = (sum_dm * sum_dm) <= (sum_d * sum_dm2)
+
+    # Exact Batch-2 (h = c*d) AxisSwap residual & joint-optimum identity across all 16 Boolean faces
+    empty_res = None
+    nonempty_all_zero = True
+    joint_opt_ok = True
+    for a in (0, 1):
+        for b in (0, 1):
+            for c in (0, 1):
+                for d in (0, 1):
+                    res = (1 - a) * (1 - b) * (1 - c) * (1 - d) - a * b * c * d + (c * d) * a * b
+                    if (a or b or c or d):
+                        if res != 0:
+                            nonempty_all_zero = False
+                    else:
+                        empty_res = res
+                    if (c * d) != (a * b):
+                        f_val = -((2 - 3 * a) * (2 - 3 * b) * (2 - 3 * c) * (2 - 3 * d))
+                        z_val = 4 - 6 * (a + b) + 4 * a * b + 6 * a * b * (c + d)
+                        if f_val + (c * d - a * b) * z_val != 0:
+                            joint_opt_ok = False
+    budget_sep_ok = (97 * 11 * 17 == 18139) and (97 * 733 * 1381 == 98190481) and (18139 < 98190481)
+
     r27_ok = (
         (sum_d == 720)
         and (sum_dm == 144)
         and (sum_dm2 == 9360)
         and (energy == Fraction(144, 65))
         and (energy > 2)
-        and (swap_energy == 0)
-        and (swap_energy < energy)
+        and cs_ok
+        and nonempty_all_zero
+        and (empty_res == 1)
+        and joint_opt_ok
+        and budget_sep_ok
     )
     return {
         "mahler_square": cube_prod,
@@ -457,7 +499,15 @@ def verify_mahler_and_xinghan_r27() -> Dict[str, Any]:
         "r27_sum_dm": sum_dm,
         "r27_sum_dm2": sum_dm2,
         "r27_exact_energy": str(energy),
-        "r27_axis_swap_energy": str(swap_energy),
+        "r27_cauchy_schwarz_ok": cs_ok,
+        "axis_swap_15_nonempty_zero": nonempty_all_zero,
+        "axis_swap_empty_face_residual": empty_res,
+        "joint_opt_diff_faces_zero": joint_opt_ok,
+        "legal_col_budget_sep": budget_sep_ok,
+        "r27_external_swap_provenance": (
+            "Xinghan-Project@d54c71ea arithmetic/r27shape.md Batch-2 residual F=0 on 15 non-empty faces; "
+            "full matrix C / r27swap.json not embedded"
+        ),
         "r27_ok": r27_ok,
         "passed": mahler_ok and r27_ok,
     }

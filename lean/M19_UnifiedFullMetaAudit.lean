@@ -23,22 +23,25 @@ import M28_DualEnvelopePotentialConnection
 import M29_MultiDimDualEnvelopeAndNonAbelianHolonomy
 import M30_GeneralOddCycleAbelAndOctonionCore
 import M31_NonCommDeltaMoufangBlochAndBudgetCore
+import M32_UniversalOctAltMat3MarkovSpecAnd29RepoCore
 
 /-!
 # M19_UnifiedFullMetaAudit.lean
 
 Full-spectrum zero-axiom kernel meta-auditor importing ALL **16 domain modules** (`M01`–`M07`,
 `M09`–`M17`, covering all 17 mathematical disciplines of `mathpy` without discrimination), the
-**Higher-Abstraction Unifying Meta-Layer (`M18`)**, PLUS the **Phase 8–13 Cognitive-Core Expansion
+**Higher-Abstraction Unifying Meta-Layer (`M18`)**, PLUS the **Phase 8–14 Cognitive-Core Expansion
 Modules (`M24` Hat Monotile Holography, `M25` ATG Adelic Tensor Core, `M26` COTG Obstruction-Forcing
 Bridge, `M27` Arithmetic Invariant Jump & LTE Certifier, `M28` Dual-Envelope Peak-Skyline &
 Potential-Connection Field, `M29` Multi-Dimensional Dual Envelope, Non-Abelian `Q₈` Holonomy,
 Schur Energy & Discrete Abel Moments, `M30` General Odd-Cycle Strong Duality, All-Order Abel
 Dichotomy, Octonion `L₈`/Sedenion `CD4` & 9 Cross-Repo Invariants from 8 Repos, `M31` Non-Commutative
 `Mat2Z` Delta Rule & Folding, Budget Trace Invariant, Degen 8-Square & Sedenion Moufang Failure,
-Bloch/QEC, `H2Q`, `QRLM`, `hyperssm`, `DAS-AGI`, Möbius & Speculative Drift)** (= 25 active core
-modules; 27 Lean files total including `M08` and `M19`) — **175 unconditional headline theorems total**
-(including **97 literal zero-axiom `[]`** theorems in `M24`–`M31`, and **108 literal `[]`** overall) —
+Bloch/QEC, `H2Q`, `QRLM`, `hyperssm`, `DAS-AGI`, Möbius & Speculative Drift, `M32` Universal `CD3`
+Octonion Left/Right Alternativity, `Mat3Z` Delta/Fold, `T`-Step Speculative Markov Drift &
+29/29 GitHub Account Synergy: `HyperSSM`, `gr-qc`, `FSG`, `Mahler`, `Xinghan`)** (= 26 active core
+modules; 28 Lean files total including `M08` and `M19`) — **189 unconditional headline theorems total**
+(including **111 literal zero-axiom `[]`** theorems in `M24`–`M32`, and **122 literal `[]`** overall) —
 and printing `#print axioms` on EVERY SINGLE ONE so `lake clean && lake build` +
 `lake env leanchecker --fresh M19_UnifiedFullMetaAudit` cryptographically certifies:
 - ZERO external dependencies (`Mathlib`-free);
@@ -270,3 +273,19 @@ and printing `#print axioms` on EVERY SINGLE ONE so `lake clean && lake build` +
 #print axioms DAS.MathToolkit.M31.quotient_group_word_collision_cap
 #print axioms DAS.MathToolkit.M31.mobius_double_cover_no_global_section
 #print axioms DAS.MathToolkit.M31.speculative_rejection_drift_bias
+
+-- M32: Universal CD3 Octonion Alternativity, Mat3Z Delta/Fold, T-Step Speculative Markov Drift & 29/29 Account Synergy (14 theorems, literal [])
+#print axioms DAS.MathToolkit.M32.octonion_cd3_left_alternativity_universal
+#print axioms DAS.MathToolkit.M32.octonion_cd3_right_alternativity_universal
+#print axioms DAS.MathToolkit.M32.mat3_delta_contraction_and_amplification
+#print axioms DAS.MathToolkit.M32.mat3_intertwining_fold_telescoping
+#print axioms DAS.MathToolkit.M32.speculative_markov_tstep_drift_closed_form
+#print axioms DAS.MathToolkit.M32.hyperssm_rank1_proj_sign_collision
+#print axioms DAS.MathToolkit.M32.hyperssm_affine_real_sign_order_sep
+#print axioms DAS.MathToolkit.M32.grqc_dirac_ratio_pointwise_lt_one_sup_one
+#print axioms DAS.MathToolkit.M32.grqc_taylor_ratio_high_momentum_diverge
+#print axioms DAS.MathToolkit.M32.fsg_icosahedral_frame_potential_t1_to_t6
+#print axioms DAS.MathToolkit.M32.fsg_euler_char_match_not_collapse
+#print axioms DAS.MathToolkit.M32.fsg_list_abel_witness_p2_to_p6
+#print axioms DAS.MathToolkit.M32.mahler_polar_volume_simplex_vs_cube
+#print axioms DAS.MathToolkit.M32.xinghan_r27_axis_swap_energy_collapse

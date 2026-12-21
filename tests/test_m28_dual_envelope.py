@@ -157,6 +157,72 @@ class TestM28DualEnvelopePotentialConnection(unittest.TestCase):
         ms = b1["planted_multi_ridge_ablation"]["multistart_32_sweep"]
         self.assertGreater(ms["smoothed_hits"], ms["raw_hits"])
 
+    def test_cross_review_regressions_numpy_overflow_tol_and_cap(self) -> None:
+        # NumPy emptiness checks (np.array([0]) must not be treated as empty; multi-element must not crash)
+        self.assertEqual(upper_concave_envelope_indices(np.array([0]), np.array([5])), [0])
+        self.assertEqual(upper_concave_envelope_indices(np.array([0, 1, 2]), np.array([0, 0, 2])), [0, 2])
+        with self.assertRaises(ValueError):
+            upper_concave_envelope_indices(
+                [np.float32(0), np.float32(1), np.float32(2)],
+                [np.float32(0), np.float32("nan"), np.float32(1)],
+            )
+        # Extreme float coordinates in upper concave envelope must not NaN out cross products
+        self.assertEqual(upper_concave_envelope_indices([0.0, 1.0, 2.0], [1e308, -1e308, -1e308]), [0, 2])
+        self.assertEqual(upper_concave_envelope_indices([0.0, 1.0, 2.0], [-1e308, 0.0, 1e308]), [0, 2])
+        # Huge integer hull works exactly; eval raises explicit OverflowError beyond float64 range
+        self.assertEqual(upper_concave_envelope_indices([0, 1, 2], [0, 10**400, 0]), [0, 1, 2])
+        with self.assertRaises(OverflowError):
+            upper_concave_envelope_eval([0, 1, 2], [0, 10**400, 0])
+
+        # Barycenter NumPy array support, coordinate overflow safety, bool/ndim/zero-mass-NaN validation
+        bc_np = weighted_barycenter(np.array([1.0, 3.0]), np.array([[0.0], [4.0]]))
+        self.assertEqual(bc_np["barycenter"], [3.0])
+        bc_coord_big = weighted_barycenter([1.0, 1.0], [[1e308], [1e308]])
+        self.assertTrue(bc_coord_big["confined"])
+        self.assertEqual(bc_coord_big["barycenter"], [1e308])
+        with self.assertRaises(ValueError):
+            weighted_barycenter([0.0], [[float("nan")]])
+        with self.assertRaises(ValueError):
+            weighted_barycenter([True, False], [[1.0], [2.0]])
+        with self.assertRaises(ValueError):
+            weighted_barycenter([1.0, 1.0], [[[1.0]], [[2.0]]])
+
+        # Invalid step_mode, float visibility truncation, negative/bool cap_min_lipschitz
+        with self.assertRaises(ValueError):
+            local_descent_trajectory([5.0, 3.0, 4.0], 1, 2, step_mode="left_only")
+        with self.assertRaises(ValueError):
+            local_ascent_trajectory([5.0, 3.0, 4.0], 1, 2, step_mode="invalid")
+        with self.assertRaises(ValueError):
+            is_unoccluded_int([0, 1.9, 2.0], 0, 2)
+        with self.assertRaises(ValueError):
+            cap_min_lipschitz([-10, 5], 3)
+        with self.assertRaises(ValueError):
+            cap_min_lipschitz([0, 1], True)
+
+        # Spherical cap exact regularized incomplete beta handles huge dim & extreme finite angle
+        self.assertAlmostEqual(spherical_cap_area_fraction(100_000_000, 90.0), 0.5, places=12)
+        self.assertEqual(spherical_cap_area_fraction(4, 1e308), 1.0)
+        self.assertAlmostEqual(spherical_cap_area_fraction(2, 45.0), 0.25, places=12)
+
+        # Exact global peak equality (no 1e13 or 1e-13 tolerance false-positive)
+        r_hi = run_dual_envelope_skyline_ascent(
+            [1e13, 0.0, 1e13 + 500.0], start_idx=0, budget=1, use_smoothing=False, use_skyline_launch=False
+        )
+        self.assertFalse(r_hi["hit_global_peak"])
+        self.assertIsNone(r_hi["steps_to_global_peak"])
+        r_lo = run_dual_envelope_skyline_ascent(
+            [0.0, 1e-13, 0.0, 5e-13], start_idx=0, budget=2, use_smoothing=False, use_skyline_launch=False
+        )
+        self.assertFalse(r_lo["hit_global_peak"])
+        # Shift-invariant visibility sweep must NOT flatten [1e13+1, 1e13, 1e13+5, 1e13+1, 1e13+6]
+        r_shift = run_dual_envelope_skyline_ascent(
+            [1e13 + 1.0, 1e13 + 0.0, 1e13 + 5.0, 1e13 + 1.0, 1e13 + 6.0],
+            start_idx=1,
+            budget=2,
+            use_smoothing=False,
+        )
+        self.assertTrue(r_shift["hit_global_peak"])
+
 
 if __name__ == "__main__":
     unittest.main()

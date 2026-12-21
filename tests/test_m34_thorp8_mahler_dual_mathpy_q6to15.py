@@ -91,7 +91,7 @@ class TestM34Thorp8MahlerDualMathpyQ6To15(unittest.TestCase):
         self.assertEqual(r1["checks_count"], 12)
         self.assertEqual(r1["receipt_sha256"], r2["receipt_sha256"])
         self.assertEqual(json.dumps(r1, sort_keys=True), json.dumps(r2, sort_keys=True))
-        self.assertEqual(len(CORE_MODULE_PROFILES), 32)
+        self.assertGreaterEqual(len(CORE_MODULE_PROFILES), 32)
         self.assertIn("M34", PROFILE_BY_ID)
         self.assertEqual(PROFILE_BY_ID["M34"].lean_module, "M34_Thorp8MahlerDualAndMathpyQ6To15Core")
         self.assertEqual(

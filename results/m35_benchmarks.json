@@ -1,0 +1,104 @@
+{
+  "all_passed": true,
+  "checks": {
+    "adaptive_flush_threshold_monotone": {
+      "cap": 12000,
+      "pairs_checked": 120,
+      "passed": true,
+      "q": 4
+    },
+    "false_sharing_chunk_lifetime_coupling": {
+      "d_a": 3,
+      "d_b": 7,
+      "passed": true,
+      "penalty_bytes": 1024,
+      "s_a": 1024,
+      "s_b": 2048,
+      "strict_penalty_steps": 4
+    },
+    "fsg_abel_eighth_int": {
+      "brackets_verified": 11,
+      "neg_range": "1..15",
+      "passed": true,
+      "pos_checked": 24,
+      "pos_range": "17..40",
+      "zero_at_m": 16
+    },
+    "mahler_submult_strict": {
+      "boundary_checked": 17,
+      "passed": true,
+      "strict_pairs": 64
+    },
+    "mathpy_017_diophantine_bracket": {
+      "convergents": [
+        "3/1",
+        "333/106",
+        "355/113",
+        "22/7"
+      ],
+      "ordered": true,
+      "passed": true,
+      "unimodular_det1_pairs": 4
+    },
+    "mathpy_126_psd_shift_matching_rank": {
+      "passed": true,
+      "q2_s0_witness": -2,
+      "q3_s0_witness": -2,
+      "samples_checked": 258
+    },
+    "mathpy_218_ising_pinned_transfer": {
+      "max_n": 12,
+      "passed": true,
+      "states_checked": 52
+    },
+    "mathpy_229_kesten_stigum_tree": {
+      "neg_half_d2_vs_d5": [
+        2,
+        4,
+        5
+      ],
+      "passed": true,
+      "q3_ks_lhs_le_rhs": [
+        8,
+        9
+      ],
+      "q4_ks_lhs_gt_rhs": [
+        18,
+        16
+      ]
+    },
+    "mathpy_260_penrose_horizon_rigidity": {
+      "passed": true,
+      "rn_triples_checked": 5,
+      "schwarzschild_checked": 210
+    },
+    "thorp_2powr_both_inverses": {
+      "bijection_checks": 340,
+      "max_r": 4,
+      "passed": true
+    },
+    "vec_n_inhom_contraction": {
+      "d_den": 4,
+      "e_bias": 50,
+      "final_geom": 3367,
+      "n_num": 3,
+      "passed": true,
+      "steps": 5
+    },
+    "welch_gram_cauchy_schwarz": {
+      "cs_lhs": 1024,
+      "cs_rhs": 1632,
+      "passed": true,
+      "sic_saturated_dims": [
+        2,
+        3,
+        6
+      ]
+    }
+  },
+  "checks_count": 12,
+  "module": "M35_FalseSharingAdaptiveMathpyQ16To25Core",
+  "passed": true,
+  "receipt_sha256": "3f5c34feecd0e7a469d6ae56f0776ac01cf2a94626d20ef3ff86cb9d21f129f7",
+  "version": "0.13.0"
+}

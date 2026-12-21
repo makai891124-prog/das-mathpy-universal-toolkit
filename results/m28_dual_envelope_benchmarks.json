@@ -1,0 +1,187 @@
+{
+  "module": "M28_DualEnvelopePotentialConnection",
+  "receipt_sha256": "1e6eacf09b8319d1c166b3c63e604324ac92e1f5de9c5b5347756d10c3e3eb11",
+  "tier0_sign_flip_exact_iso": {
+    "descent_traj": [
+      0,
+      1,
+      1,
+      1,
+      1
+    ],
+    "ascent_neg_traj": [
+      0,
+      1,
+      1,
+      1,
+      1
+    ],
+    "stalled_at_local_trap": 1,
+    "passed": true
+  },
+  "visibility_and_upper_envelope": {
+    "ridge_terrain": [
+      1,
+      0,
+      5,
+      1,
+      6
+    ],
+    "valley1_sees_valley3": false,
+    "valley1_sees_peak4": false,
+    "peak2_sees_peak4": true,
+    "upper_envelope_hull_indices": [
+      0,
+      2,
+      4
+    ],
+    "upper_envelope_values": [
+      1.0,
+      3.0,
+      5.0,
+      5.5,
+      6.0
+    ],
+    "passed": true
+  },
+  "heat4_smoothing_conservation": {
+    "nyquist_annihilated_even_ring_8_to_40": true,
+    "mass_conserved_4x": true,
+    "tv_orig": 70,
+    "tv_smoothed_4x": 46,
+    "tv_bounded_4x": true,
+    "max_principle_ok": true,
+    "passed": true
+  },
+  "barycenter_and_holonomy": {
+    "barycenter": {
+      "total_mass": 10.0,
+      "barycenter": [
+        0.56,
+        0.49
+      ],
+      "convex_hull_lo": [
+        0.2,
+        0.3
+      ],
+      "convex_hull_hi": [
+        0.9,
+        0.8
+      ],
+      "confined": true
+    },
+    "translation_equivariant": true,
+    "holonomy_before_gauge": 4,
+    "holonomy_after_gauge": 4,
+    "gauge_invariant_nonzero_flux": true,
+    "passed": true
+  },
+  "truncated_horizon_lipschitz": {
+    "horizon": 3,
+    "capped": [
+      0,
+      1,
+      2,
+      3,
+      3,
+      3,
+      3
+    ],
+    "orig_max_edge_lip": 1,
+    "capped_max_edge_lip": 1,
+    "non_expansive": true,
+    "exact_inside_horizon": true,
+    "passed": true
+  },
+  "planted_multi_ridge_ablation": {
+    "global_peak_idx": 104,
+    "global_peak_height": 10.175801,
+    "naive_descent_final_idx": 4,
+    "naive_descent_final_height": 1.41064,
+    "naive_sign_flip_ascent_identical": true,
+    "unsaturated_peak_attraction": {
+      "best_idx": 4,
+      "best_height": 1.41064,
+      "global_max": 10.175801,
+      "hit_global_peak": false,
+      "steps_to_global_peak": null,
+      "distinct_peaks_visited": 1,
+      "visited_sequence": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ]
+    },
+    "raw_no_smooth_skyline": {
+      "best_idx": 104,
+      "best_height": 10.175801,
+      "global_max": 10.175801,
+      "hit_global_peak": true,
+      "steps_to_global_peak": 2,
+      "distinct_peaks_visited": 12,
+      "visited_sequence": [
+        4,
+        104,
+        62,
+        20,
+        100,
+        76,
+        122,
+        40,
+        54,
+        88,
+        110,
+        28
+      ]
+    },
+    "full_m28_dual_envelope_ascent": {
+      "best_idx": 104,
+      "best_height": 10.175801,
+      "global_max": 10.175801,
+      "hit_global_peak": true,
+      "steps_to_global_peak": 2,
+      "distinct_peaks_visited": 11,
+      "visited_sequence": [
+        4,
+        104,
+        62,
+        20,
+        104,
+        48,
+        78,
+        126,
+        32,
+        92,
+        68,
+        116
+      ]
+    },
+    "multistart_32_sweep": {
+      "starts": 32,
+      "budget": 12,
+      "raw_hits": 20,
+      "raw_mean_steps_when_hit": 1.95,
+      "smoothed_hits": 29,
+      "smoothed_mean_steps_when_hit": 2.3103
+    },
+    "passed": true
+  },
+  "tier3_high_dim_boundary": {
+    "half_angle_deg": 15.0,
+    "d_3_exact": 0.01703709,
+    "d_7_exact": 4.819707e-05,
+    "d_100_exact": 3.186916e-60,
+    "method": "log_space_composite_simpson_regularized_beta",
+    "note": "Exact spherical-cap fraction decays exponentially in dim; skyline must run on low-dim structural/dual charts."
+  },
+  "passed": true
+}

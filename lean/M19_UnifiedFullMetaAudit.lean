@@ -19,17 +19,22 @@ import M24_HolographicCutProjectMonotile
 import M25_ATG_AdelicTensorCore
 import M26_COTG_ObstructionForcingBridge
 import M27_ArithmeticInvariantJumpAndLTECertifier
+import M28_DualEnvelopePotentialConnection
+import M29_MultiDimDualEnvelopeAndNonAbelianHolonomy
 
 /-!
 # M19_UnifiedFullMetaAudit.lean
 
 Full-spectrum zero-axiom kernel meta-auditor importing ALL **16 domain modules** (`M01`–`M07`,
 `M09`–`M17`, covering all 17 mathematical disciplines of `mathpy` without discrimination), the
-**Higher-Abstraction Unifying Meta-Layer (`M18`)**, PLUS the **Phase 8/9 Cognitive-Core Expansion
+**Higher-Abstraction Unifying Meta-Layer (`M18`)**, PLUS the **Phase 8–11 Cognitive-Core Expansion
 Modules (`M24` Hat Monotile Holography, `M25` ATG Adelic Tensor Core, `M26` COTG Obstruction-Forcing
-Bridge)** (= 20 active core modules; 22 Lean files total including `M08` and `M19`) — **99
-unconditional headline theorems total** (including 21 literal zero-axiom `[]` theorems in `M24`–`M26`)
-— and printing `#print axioms` on EVERY SINGLE ONE so `lake clean && lake build` +
+Bridge, `M27` Arithmetic Invariant Jump & LTE Certifier, `M28` Dual-Envelope Peak-Skyline &
+Potential-Connection Field, `M29` Multi-Dimensional Dual Envelope, Non-Abelian `Q₈` Holonomy,
+Schur Energy & Discrete Abel Moments)** (= 23 active core modules; 25 Lean files total including
+`M08` and `M19`) — **137 unconditional headline theorems total** (including **59 literal zero-axiom `[]`**
+theorems in `M24`–`M29`, and **70 literal `[]`** overall) — and printing `#print axioms` on EVERY
+SINGLE ONE so `lake clean && lake build` +
 `lake env leanchecker --fresh M19_UnifiedFullMetaAudit` cryptographically certifies:
 - ZERO external dependencies (`Mathlib`-free);
 - ZERO `sorry` / `admit` / `native_decide` / `unsafe` / custom axioms;
@@ -183,3 +188,38 @@ unconditional headline theorems total** (including 21 literal zero-axiom `[]` th
 #print axioms DAS.MathToolkit.M27.wieferich_order3_super_lift_criterion
 #print axioms DAS.MathToolkit.M27.arithmetic_invariant_jump_certificate
 #print axioms DAS.MathToolkit.M27.crt_coprime_jump_recombination
+
+-- M28: Dual-Envelope Peak-Skyline & Potential-Connection Field (15 theorems, literal [])
+#print axioms DAS.MathToolkit.M28.dual_flip_trajectory_iso
+#print axioms DAS.MathToolkit.M28.naive_local_trap_witness
+#print axioms DAS.MathToolkit.M28.ridge_occludes_valley_universal
+#print axioms DAS.MathToolkit.M28.peak_sees_taller_peak_unoccluded
+#print axioms DAS.MathToolkit.M28.upper_envelope_dominates_terrain
+#print axioms DAS.MathToolkit.M28.interior_trapped_point_excluded_from_envelope
+#print axioms DAS.MathToolkit.M28.supporting_dual_certifies_global_peak
+#print axioms DAS.MathToolkit.M28.heat_step_preserves_mass
+#print axioms DAS.MathToolkit.M28.heat_step_damps_alternating_forest_noise
+#print axioms DAS.MathToolkit.M28.heat_step_tv_bounded_ring
+#print axioms DAS.MathToolkit.M28.heat_step_max_principle_ring
+#print axioms DAS.MathToolkit.M28.metadynamics_deflation_forces_escape
+#print axioms DAS.MathToolkit.M28.weighted_barycenter_equivariant_and_confined
+#print axioms DAS.MathToolkit.M28.connection_holonomy_gauge_invariant
+#print axioms DAS.MathToolkit.M28.truncated_horizon_lipschitz_pinch
+
+-- M29: Multi-Dimensional Dual Envelope, Non-Abelian Q₈ Holonomy, Schur Energy & Abel Moments (16 theorems, literal [])
+#print axioms DAS.MathToolkit.M29.int_affine_majorant_finite_domain_exclusion
+#print axioms DAS.MathToolkit.M29.rat_exact_chord_exclusion
+#print axioms DAS.MathToolkit.M29.two_dim_support_plane_exclusion
+#print axioms DAS.MathToolkit.M29.two_dim_support_plane_dominates
+#print axioms DAS.MathToolkit.M29.q8_holonomy_nonabelian_order_sep
+#print axioms DAS.MathToolkit.M29.q8_norm_multiplicative
+#print axioms DAS.MathToolkit.M29.q8_pure_gauge_conjugation_invariants
+#print axioms DAS.MathToolkit.M29.affine_pair_noncomm_order_sep
+#print axioms DAS.MathToolkit.M29.signed_edge_vertex_potential_weak_duality
+#print axioms DAS.MathToolkit.M29.schur_cauchy_schwarz_min_energy_lb
+#print axioms DAS.MathToolkit.M29.discrete_abel_second_diff_pos
+#print axioms DAS.MathToolkit.M29.discrete_abel_single_crossing_moment3_dom
+#print axioms DAS.MathToolkit.M29.discrete_abel_plancherel_mu_sum_zero
+#print axioms DAS.MathToolkit.M29.left_envelope_norm_preserve_quat
+#print axioms DAS.MathToolkit.M29.speculative_drop_bias_identity
+#print axioms DAS.MathToolkit.M29.canonical_vs_mechanical_gauge_shift

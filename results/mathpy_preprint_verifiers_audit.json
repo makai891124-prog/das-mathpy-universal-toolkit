@@ -94,7 +94,7 @@
       "returncode": 1,
       "elapsed_s": 0.289,
       "stdout_tail": "",
-      "stderr_tail": "a()\r\n  File \"D:\\manhua\\mathpy\\preprints\\A-sharp-Fourier-certificate-for-planar-circle-packing-September-23-2026\\verification\\certificate_data.py\", line 44, in load_data\r\n    assert source_sha256 == EXPECTED_SHA, \"Certificate manifest hash mismatch\"\r\nAssertionError: Certificate manifest hash mismatch"
+      "stderr_tail": "a()\r\n  File \"<PORTFOLIO_ROOT>/mathpy\\preprints\\A-sharp-Fourier-certificate-for-planar-circle-packing-September-23-2026\\verification\\certificate_data.py\", line 44, in load_data\r\n    assert source_sha256 == EXPECTED_SHA, \"Certificate manifest hash mismatch\"\r\nAssertionError: Certificate manifest hash mismatch"
     },
     {
       "index": 8,
@@ -105,7 +105,7 @@
       "returncode": 1,
       "elapsed_s": 0.224,
       "stdout_tail": "",
-      "stderr_tail": "Traceback (most recent call last):\r\n  File \"D:\\manhua\\mathpy\\preprints\\A-sharp-Fourier-certificate-for-planar-circle-packing-September-23-2026\\verification\\interval_certificate.py\", line 13, in <module>\r\n    import flint\r\nModuleNotFoundError: No module named 'flint'"
+      "stderr_tail": "Traceback (most recent call last):\r\n  File \"<PORTFOLIO_ROOT>/mathpy\\preprints\\A-sharp-Fourier-certificate-for-planar-circle-packing-September-23-2026\\verification\\interval_certificate.py\", line 13, in <module>\r\n    import flint\r\nModuleNotFoundError: No module named 'flint'"
     },
     {
       "index": 9,
@@ -116,7 +116,7 @@
       "returncode": 1,
       "elapsed_s": 0.208,
       "stdout_tail": "",
-      "stderr_tail": "\r\n    from interval_certificate import run_certificate as run_finite\r\n  File \"D:\\manhua\\mathpy\\preprints\\A-sharp-Fourier-certificate-for-planar-circle-packing-September-23-2026\\verification\\interval_certificate.py\", line 13, in <module>\r\n    import flint\r\nModuleNotFoundError: No module named 'flint'"
+      "stderr_tail": "\r\n    from interval_certificate import run_certificate as run_finite\r\n  File \"<PORTFOLIO_ROOT>/mathpy\\preprints\\A-sharp-Fourier-certificate-for-planar-circle-packing-September-23-2026\\verification\\interval_certificate.py\", line 13, in <module>\r\n    import flint\r\nModuleNotFoundError: No module named 'flint'"
     },
     {
       "index": 10,
@@ -160,7 +160,7 @@
       "returncode": 1,
       "elapsed_s": 0.14,
       "stdout_tail": "",
-      "stderr_tail": "tmp/newc22'))\r\n  File \"D:\\manhua\\mathpy\\preprints\\Complex-Matrix-Multiplication-Below-2.258-and-Rectangular-Bounds-September-24-2026\\verification\\certificate\\checkers\\rooLS.py\", line 4, in loadS\r\n    it=iter(open(path));A={};B={}\r\nFileNotFoundError: [Errno 2] No such file or directory: '/tmp/newc22'"
+      "stderr_tail": "tmp/newc22'))\r\n  File \"<PORTFOLIO_ROOT>/mathpy\\preprints\\Complex-Matrix-Multiplication-Below-2.258-and-Rectangular-Bounds-September-24-2026\\verification\\certificate\\checkers\\rooLS.py\", line 4, in loadS\r\n    it=iter(open(path));A={};B={}\r\nFileNotFoundError: [Errno 2] No such file or directory: '/tmp/newc22'"
     },
     {
       "index": 14,
@@ -171,7 +171,7 @@
       "returncode": 1,
       "elapsed_s": 0.271,
       "stdout_tail": "",
-      "stderr_tail": "sor.open(self, mode, buffering, encoding, errors,\r\nFileNotFoundError: [Errno 2] No such file or directory: 'D:\\\\manhua\\\\mathpy\\\\preprints\\\\Complex-Matrix-Multiplication-Below-2.258-and-Rectangular-Bounds-September-24-2026\\\\verification\\\\certificate\\\\source\\\\dynamic-edit-recovery\\\\full-cat\\\\rooLS.py'"
+      "stderr_tail": "sor.open(self, mode, buffering, encoding, errors,\r\nFileNotFoundError: [Errno 2] No such file or directory: '<PORTFOLIO_ROOT>/mathpy\\\\preprints\\\\Complex-Matrix-Multiplication-Below-2.258-and-Rectangular-Bounds-September-24-2026\\\\verification\\\\certificate\\\\source\\\\dynamic-edit-recovery\\\\full-cat\\\\rooLS.py'"
     },
     {
       "index": 15,
@@ -182,7 +182,7 @@
       "returncode": 1,
       "elapsed_s": 0.122,
       "stdout_tail": "",
-      "stderr_tail": "n self._accessor.open(self, mode, buffering, encoding, errors,\r\nFileNotFoundError: [Errno 2] No such file or directory: 'D:\\\\manhua\\\\mathpy\\\\preprints\\\\Complex-Matrix-Multiplication-Below-2.258-and-Rectangular-Bounds-September-24-2026\\\\verification\\\\certificate\\\\checkers\\\\qP780_gmp.certificate.json'"
+      "stderr_tail": "n self._accessor.open(self, mode, buffering, encoding, errors,\r\nFileNotFoundError: [Errno 2] No such file or directory: '<PORTFOLIO_ROOT>/mathpy\\\\preprints\\\\Complex-Matrix-Multiplication-Below-2.258-and-Rectangular-Bounds-September-24-2026\\\\verification\\\\certificate\\\\checkers\\\\qP780_gmp.certificate.json'"
     },
     {
       "index": 16,
@@ -193,7 +193,7 @@
       "returncode": 1,
       "elapsed_s": 0.162,
       "stdout_tail": "",
-      "stderr_tail": "cessor.open(self, mode, buffering, encoding, errors,\r\nFileNotFoundError: [Errno 2] No such file or directory: 'D:\\\\manhua\\\\mathpy\\\\preprints\\\\Complex-Matrix-Multiplication-Below-2.258-and-Rectangular-Bounds-September-24-2026\\\\verification\\\\certificate\\\\audit\\\\chart-check\\\\qP780_gmp.certificate.json'"
+      "stderr_tail": "cessor.open(self, mode, buffering, encoding, errors,\r\nFileNotFoundError: [Errno 2] No such file or directory: '<PORTFOLIO_ROOT>/mathpy\\\\preprints\\\\Complex-Matrix-Multiplication-Below-2.258-and-Rectangular-Bounds-September-24-2026\\\\verification\\\\certificate\\\\audit\\\\chart-check\\\\qP780_gmp.certificate.json'"
     },
     {
       "index": 17,
@@ -379,7 +379,7 @@
       "root_cause": "OTHER_RUNTIME_ERROR",
       "returncode": 1,
       "elapsed_s": 1.023,
-      "stdout_tail": "RUN  environment\r\nFAIL environment (0.78s)\r\nFAIL: results in D:\\manhua\\mathpy\\preprints\\Hellinger-contraction-with-arbitrary-Boolean-output-bias-September-24-2026\\verification\\certificate-results-j_cgqgo9",
+      "stdout_tail": "RUN  environment\r\nFAIL environment (0.78s)\r\nFAIL: results in <PORTFOLIO_ROOT>/mathpy\\preprints\\Hellinger-contraction-with-arbitrary-Boolean-output-bias-September-24-2026\\verification\\certificate-results-j_cgqgo9",
       "stderr_tail": ""
     },
     {
@@ -424,7 +424,7 @@
       "returncode": 1,
       "elapsed_s": 0.197,
       "stdout_tail": "",
-      "stderr_tail": "   require(hashlib.sha256(raw).hexdigest() == DATA_SHA256, 'literal SHA256 mismatch')\r\n  File \"D:\\manhua\\mathpy\\preprints\\Snaky-in-21-Maker-moves-September-25-2026\\verification\\supporting\\route21\\independent.py\", line 26, in require\r\n    raise ValueError(message)\r\nValueError: literal SHA256 mismatch"
+      "stderr_tail": "   require(hashlib.sha256(raw).hexdigest() == DATA_SHA256, 'literal SHA256 mismatch')\r\n  File \"<PORTFOLIO_ROOT>/mathpy\\preprints\\Snaky-in-21-Maker-moves-September-25-2026\\verification\\supporting\\route21\\independent.py\", line 26, in require\r\n    raise ValueError(message)\r\nValueError: literal SHA256 mismatch"
     },
     {
       "index": 38,
@@ -435,7 +435,7 @@
       "returncode": 1,
       "elapsed_s": 0.155,
       "stdout_tail": "",
-      "stderr_tail": "n\r\n    require(hashlib.sha256(raw).hexdigest() == DATA_SHA256, 'literal SHA256 mismatch')\r\n  File \"D:\\manhua\\mathpy\\preprints\\Snaky-in-21-Maker-moves-September-25-2026\\verification\\supporting\\route21\\primary.py\", line 19, in require\r\n    raise ValueError(message)\r\nValueError: literal SHA256 mismatch"
+      "stderr_tail": "n\r\n    require(hashlib.sha256(raw).hexdigest() == DATA_SHA256, 'literal SHA256 mismatch')\r\n  File \"<PORTFOLIO_ROOT>/mathpy\\preprints\\Snaky-in-21-Maker-moves-September-25-2026\\verification\\supporting\\route21\\primary.py\", line 19, in require\r\n    raise ValueError(message)\r\nValueError: literal SHA256 mismatch"
     },
     {
       "index": 39,
@@ -446,7 +446,7 @@
       "returncode": 1,
       "elapsed_s": 0.37,
       "stdout_tail": "",
-      "stderr_tail": "n\r\n    require(hashlib.sha256(raw).hexdigest() == DATA_SHA256, 'literal SHA256 mismatch')\r\n  File \"D:\\manhua\\mathpy\\preprints\\Snaky-in-21-Maker-moves-September-25-2026\\verification\\supporting\\route21\\primary.py\", line 19, in require\r\n    raise ValueError(message)\r\nValueError: literal SHA256 mismatch"
+      "stderr_tail": "n\r\n    require(hashlib.sha256(raw).hexdigest() == DATA_SHA256, 'literal SHA256 mismatch')\r\n  File \"<PORTFOLIO_ROOT>/mathpy\\preprints\\Snaky-in-21-Maker-moves-September-25-2026\\verification\\supporting\\route21\\primary.py\", line 19, in require\r\n    raise ValueError(message)\r\nValueError: literal SHA256 mismatch"
     },
     {
       "index": 40,
@@ -468,7 +468,7 @@
       "returncode": 1,
       "elapsed_s": 0.536,
       "stdout_tail": "",
-      "stderr_tail": "File \"D:\\manhua\\mathpy\\preprints\\Snaky-in-21-Maker-moves-September-25-2026\\verification\\supporting\\route25\\run_tests.py\", line 25, in require\r\n    raise RuntimeError(message)\r\nRuntimeError: verify_certificate.py canonical.default: expected success=True; rc=1; stderr='FAIL: literal SHA256 mismatch\\n'"
+      "stderr_tail": "File \"<PORTFOLIO_ROOT>/mathpy\\preprints\\Snaky-in-21-Maker-moves-September-25-2026\\verification\\supporting\\route25\\run_tests.py\", line 25, in require\r\n    raise RuntimeError(message)\r\nRuntimeError: verify_certificate.py canonical.default: expected success=True; rc=1; stderr='FAIL: literal SHA256 mismatch\\n'"
     },
     {
       "index": 42,
@@ -490,7 +490,7 @@
       "returncode": 1,
       "elapsed_s": 0.14,
       "stdout_tail": "",
-      "stderr_tail": "= TABLE_SHA256, 'Table byte checksum mismatch')\r\n  File \"D:\\manhua\\mathpy\\preprints\\Snaky-in-21-Maker-moves-September-25-2026\\verification\\supporting\\route35\\independent_certificate.py\", line 22, in require\r\n    raise CertificateError(message)\r\n__main__.CertificateError: Table byte checksum mismatch"
+      "stderr_tail": "= TABLE_SHA256, 'Table byte checksum mismatch')\r\n  File \"<PORTFOLIO_ROOT>/mathpy\\preprints\\Snaky-in-21-Maker-moves-September-25-2026\\verification\\supporting\\route35\\independent_certificate.py\", line 22, in require\r\n    raise CertificateError(message)\r\n__main__.CertificateError: Table byte checksum mismatch"
     },
     {
       "index": 44,
@@ -501,7 +501,7 @@
       "returncode": 1,
       "elapsed_s": 0.141,
       "stdout_tail": "",
-      "stderr_tail": "() == TABLE_SHA256, 'Table byte checksum mismatch')\r\n  File \"D:\\manhua\\mathpy\\preprints\\Snaky-in-21-Maker-moves-September-25-2026\\verification\\supporting\\route35\\independent_opening.py\", line 20, in require\r\n    raise CertificateError(message)\r\n__main__.CertificateError: Table byte checksum mismatch"
+      "stderr_tail": "() == TABLE_SHA256, 'Table byte checksum mismatch')\r\n  File \"<PORTFOLIO_ROOT>/mathpy\\preprints\\Snaky-in-21-Maker-moves-September-25-2026\\verification\\supporting\\route35\\independent_opening.py\", line 20, in require\r\n    raise CertificateError(message)\r\n__main__.CertificateError: Table byte checksum mismatch"
     },
     {
       "index": 45,
@@ -512,7 +512,7 @@
       "returncode": 1,
       "elapsed_s": 0.178,
       "stdout_tail": "",
-      "stderr_tail": "ire(digest(raw) == TABLE_SHA256, 'Literal certificate identity mismatch')\r\n  File \"D:\\manhua\\mathpy\\preprints\\Snaky-in-21-Maker-moves-September-25-2026\\verification\\supporting\\route35\\run_tests.py\", line 26, in require\r\n    raise ValueError(message)\r\nValueError: Literal certificate identity mismatch"
+      "stderr_tail": "ire(digest(raw) == TABLE_SHA256, 'Literal certificate identity mismatch')\r\n  File \"<PORTFOLIO_ROOT>/mathpy\\preprints\\Snaky-in-21-Maker-moves-September-25-2026\\verification\\supporting\\route35\\run_tests.py\", line 26, in require\r\n    raise ValueError(message)\r\nValueError: Literal certificate identity mismatch"
     },
     {
       "index": 46,
@@ -523,7 +523,7 @@
       "returncode": 1,
       "elapsed_s": 0.158,
       "stdout_tail": "",
-      "stderr_tail": "heck\r\n    require(digest == TABLE_SHA256, \"Table byte checksum mismatch\")\r\n  File \"D:\\manhua\\mathpy\\preprints\\Snaky-in-21-Maker-moves-September-25-2026\\verification\\supporting\\route35\\verify_certificate.py\", line 26, in require\r\n    raise ValueError(message)\r\nValueError: Table byte checksum mismatch"
+      "stderr_tail": "heck\r\n    require(digest == TABLE_SHA256, \"Table byte checksum mismatch\")\r\n  File \"<PORTFOLIO_ROOT>/mathpy\\preprints\\Snaky-in-21-Maker-moves-September-25-2026\\verification\\supporting\\route35\\verify_certificate.py\", line 26, in require\r\n    raise ValueError(message)\r\nValueError: Table byte checksum mismatch"
     },
     {
       "index": 47,
@@ -611,7 +611,7 @@
       "returncode": 1,
       "elapsed_s": 0.122,
       "stdout_tail": "",
-      "stderr_tail": "s\\boundary-independent.py\", line 243, in <module>\r\n    main()\r\n  File \"D:\\manhua\\mathpy\\preprints\\The-critical-dimension-for-one-phase-Bernoulli-minimizers-September-24-2026\\verification\\checks\\original\\checks\\boundary-independent.py\", line 187, in main\r\n    assert digest == EXPECTED\r\nAssertionError"
+      "stderr_tail": "s\\boundary-independent.py\", line 243, in <module>\r\n    main()\r\n  File \"<PORTFOLIO_ROOT>/mathpy\\preprints\\The-critical-dimension-for-one-phase-Bernoulli-minimizers-September-24-2026\\verification\\checks\\original\\checks\\boundary-independent.py\", line 187, in main\r\n    assert digest == EXPECTED\r\nAssertionError"
     },
     {
       "index": 55,
@@ -809,7 +809,7 @@
       "returncode": 1,
       "elapsed_s": 0.208,
       "stdout_tail": "",
-      "stderr_tail": "1119, in open\r\n    return self._accessor.open(self, mode, buffering, encoding, errors,\r\nFileNotFoundError: [Errno 2] No such file or directory: 'D:\\\\manhua\\\\mathpy\\\\preprints\\\\The-periodic-spin-one-Haldane-gap-September-24-2026\\\\verification\\\\computations\\\\source2\\\\runs\\\\independent-arithmetic.json'"
+      "stderr_tail": "1119, in open\r\n    return self._accessor.open(self, mode, buffering, encoding, errors,\r\nFileNotFoundError: [Errno 2] No such file or directory: '<PORTFOLIO_ROOT>/mathpy\\\\preprints\\\\The-periodic-spin-one-Haldane-gap-September-24-2026\\\\verification\\\\computations\\\\source2\\\\runs\\\\independent-arithmetic.json'"
     },
     {
       "index": 73,
@@ -853,7 +853,7 @@
       "returncode": 1,
       "elapsed_s": 0.206,
       "stdout_tail": "",
-      "stderr_tail": "thlib.py\", line 1119, in open\r\n    return self._accessor.open(self, mode, buffering, encoding, errors,\r\nFileNotFoundError: [Errno 2] No such file or directory: 'D:\\\\manhua\\\\mathpy\\\\preprints\\\\The-periodic-spin-one-Haldane-gap-September-24-2026\\\\verification\\\\computations\\\\trials\\\\certificate72.json'"
+      "stderr_tail": "thlib.py\", line 1119, in open\r\n    return self._accessor.open(self, mode, buffering, encoding, errors,\r\nFileNotFoundError: [Errno 2] No such file or directory: '<PORTFOLIO_ROOT>/mathpy\\\\preprints\\\\The-periodic-spin-one-Haldane-gap-September-24-2026\\\\verification\\\\computations\\\\trials\\\\certificate72.json'"
     },
     {
       "index": 77,
@@ -897,7 +897,7 @@
       "returncode": 1,
       "elapsed_s": 0.291,
       "stdout_tail": "",
-      "stderr_tail": "anifest[\"verify_py_sha256\"], \"verify.py differs from its source manifest.\")\r\n  File \"D:\\manhua\\mathpy\\preprints\\The-periodic-spin-one-Haldane-gap-September-24-2026\\verification\\verify.py\", line 28, in require\r\n    raise RuntimeError(message)\r\nRuntimeError: verify.py differs from its source manifest."
+      "stderr_tail": "anifest[\"verify_py_sha256\"], \"verify.py differs from its source manifest.\")\r\n  File \"<PORTFOLIO_ROOT>/mathpy\\preprints\\The-periodic-spin-one-Haldane-gap-September-24-2026\\verification\\verify.py\", line 28, in require\r\n    raise RuntimeError(message)\r\nRuntimeError: verify.py differs from its source manifest."
     },
     {
       "index": 81,
@@ -908,7 +908,7 @@
       "returncode": 1,
       "elapsed_s": 0.232,
       "stdout_tail": "",
-      "stderr_tail": "ificate source input hash mismatch\")\r\n  File \"D:\\manhua\\mathpy\\preprints\\The-Reconstruction-Threshold-for-the-Ferromagnetic-Four-State-Potts-Model-October-5-2026\\verification\\checks\\verify.py\", line 25, in require\r\n    raise RuntimeError(message)\r\nRuntimeError: Certificate source input hash mismatch"
+      "stderr_tail": "ificate source input hash mismatch\")\r\n  File \"<PORTFOLIO_ROOT>/mathpy\\preprints\\The-Reconstruction-Threshold-for-the-Ferromagnetic-Four-State-Potts-Model-October-5-2026\\verification\\checks\\verify.py\", line 25, in require\r\n    raise RuntimeError(message)\r\nRuntimeError: Certificate source input hash mismatch"
     },
     {
       "index": 82,
@@ -974,7 +974,7 @@
       "returncode": 1,
       "elapsed_s": 0.181,
       "stdout_tail": "",
-      "stderr_tail": "Traceback (most recent call last):\r\n  File \"D:\\manhua\\mathpy\\preprints\\Universal-Tensor-Squares-for-Symmetric-Groups-September-24-2026\\verification\\code\\smallcode_verify.py\", line 8, in <module>\r\n    import resource\r\nModuleNotFoundError: No module named 'resource'"
+      "stderr_tail": "Traceback (most recent call last):\r\n  File \"<PORTFOLIO_ROOT>/mathpy\\preprints\\Universal-Tensor-Squares-for-Symmetric-Groups-September-24-2026\\verification\\code\\smallcode_verify.py\", line 8, in <module>\r\n    import resource\r\nModuleNotFoundError: No module named 'resource'"
     },
     {
       "index": 88,
@@ -985,7 +985,7 @@
       "returncode": 1,
       "elapsed_s": 0.424,
       "stdout_tail": "",
-      "stderr_tail": "erify.py\", line 10, in <module>\r\n    import smallcode_verify as verify\r\n  File \"D:\\manhua\\mathpy\\preprints\\Universal-Tensor-Squares-for-Symmetric-Groups-September-24-2026\\verification\\code\\smallcode_verify.py\", line 8, in <module>\r\n    import resource\r\nModuleNotFoundError: No module named 'resource'"
+      "stderr_tail": "erify.py\", line 10, in <module>\r\n    import smallcode_verify as verify\r\n  File \"<PORTFOLIO_ROOT>/mathpy\\preprints\\Universal-Tensor-Squares-for-Symmetric-Groups-September-24-2026\\verification\\code\\smallcode_verify.py\", line 8, in <module>\r\n    import resource\r\nModuleNotFoundError: No module named 'resource'"
     },
     {
       "index": 89,

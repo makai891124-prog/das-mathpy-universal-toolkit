@@ -1169,8 +1169,8 @@ private theorem m2Mul_pow_comm (B : Mat2Z) : ∀ n : Nat, m2Mul B (m2Pow B n) = 
     rw [m2Mul_assoc B (m2Pow B n) B, ← m2Mul_pow_comm B n]
 
 /-- Theorem 1 (`das-distinction-foundations`): Full `Mat2Z` denominator-free delta-rule operator
-`M = d I - η k kᵀ` satisfies exact norm identity, orthogonal preservation, contraction (strict
-when `0 < η`, `η ‖k‖² < 2 d`, `k · v ≠ 0`), and amplification when `η ‖k‖² > 2 d`. -/
+`M = d I - η k kᵀ`: norm identity, orthogonal preservation, contraction (`0 ≤ η`, `η ‖k‖² ≤ 2 d`;
+strict if `0 < η`, `η ‖k‖² < 2 d`, `k · v ≠ 0`), strict amplification (`0 < η`, `η ‖k‖² > 2 d`, `k · v ≠ 0`). -/
 theorem mat2_delta_contraction_and_amplification (d eta : Int) (k v : Vec2Z) :
     let M := m2DeltaOp d eta k
     let kv := v2Dot k v
@@ -1580,7 +1580,7 @@ private theorem qMul_scalar_mid (p r : QuatZ) (s : Int) :
             (.mul (.var 3) (.sub (.sub (.sub (.mul (.var 8) (.var 4)) (.mul (.const 0) (.var 5))) (.mul (.const 0) (.var 6))) (.mul (.const 0) (.var 7)))))
       (.mul (.var 8) (.add (.sub (.add (.mul (.var 0) (.var 7)) (.mul (.var 1) (.var 6))) (.mul (.var 2) (.var 5))) (.mul (.var 3) (.var 4)))) rfl
 
-/-- Euler 4-square identity `qNorm (qMul p q) = qNorm p * qNorm q` (reused from M29). -/
+/-- Euler 4-square identity `qNorm (qMul p q) = qNorm p * qNorm q` (adapted/re-proved privately from M29). -/
 private theorem qNorm_mul (p q : QuatZ) :
     qNorm (qMul p q) = qNorm p * qNorm q := by
   have h1 : qNorm (qMul p q) = (qMul (qMul p q) (qConj (qMul p q))).w :=
@@ -1725,7 +1725,7 @@ theorem sedenion_cd4_moufang_failure :
 /-! ## 4. `quat-qec-sim` Bloch Multiplier, `d=3` Cross-Term & `p_eq` Ambiguity (Theorems 7–9) -/
 
 /-- Theorem 7 (`quat-qec-sim`): Denominator-free Bloch multiplier norm identity
-`(D − 2p)² + (2b)² = D² + 4(b² − p(D − p))`, giving `‖λ‖² ≤ 1 ↔ b² ≤ p(D − p)`. -/
+`(D − 2p)² + (2b)² = D² + 4(b² − p(D − p))`, giving `‖λ‖² ≤ 1 ↔ b² ≤ p(D − p)` (for `D ≠ 0`; CPTP uses `D > 0, 0 ≤ p ≤ D`). -/
 theorem qec_bloch_lambda_norm_identity (D p b : Int) :
     ((D - 2 * p) * (D - 2 * p) + (2 * b) * (2 * b) = D * D + 4 * (b * b - p * (D - p))) ∧
     ((D - 2 * p) * (D - 2 * p) + (2 * b) * (2 * b) ≤ D * D ↔ b * b ≤ p * (D - p)) := by
@@ -1765,7 +1765,7 @@ def intMin (a b : Int) : Int :=
 /-- Theorem 8 (`quat-qec-sim`): Distance-3 binomial failure polynomial `P_L(p) = 3p² − 2p³`
 has exact cubic cross-term `−2p³` (`−2` at `p = 1`), strict contraction at `p = 1/3`
 (denominator-free scaled by `D³ = 27`: `3 D p² − 2 p³ = 7 < 9 = p D²`),
-and union-bound cap `min(D, T·δ) ≤ D ∧ min(D, T·δ) ≤ T·δ`. -/
+and exact `Int` lattice bound `intMin D (T·δ) ≤ D ∧ intMin D (T·δ) ≤ T·δ` (no probability measure formalized). -/
 theorem qec_d3_binomial_crossterm_and_contraction (p : Int) (D T delta : Int) :
     let d3AtOneThird : Int := 3 * 3 * (1 * 1) - 2 * (1 * 1 * 1)
     let pAtOneThird : Int := 1 * (3 * 3)
@@ -2013,8 +2013,8 @@ theorem mobius_double_cover_no_global_section :
   intro s0 s1 s2 ⟨h1, h2, h3⟩
   rw [h2, h1] at h3; cases s0 <;> exact Bool.noConfusion h3
 
-/-- Theorem 18 (`qwen4-hyperstream`): Exact speculative rejection-resampling drift
-`q = 2a − a²`, strictly inflating draft probability (`a < q`) whenever `0 < a < 1`,
+/-- Theorem 18 (`qwen4-hyperstream`): Naive independent fallback rejection-resampling drift
+`q = 2a − a²`, strictly inflating draft probability (`a < q`) whenever `0 < a < D` (scaled),
 with total variation distance `TV(q, p) = a(1−a) ≤ 1/4` (denominator-free scaled by `D²`:
 `qNum = 2 D a − a²`, `qNum − D a = a(D − a)`, `4 a(D − a) ≤ D²`). -/
 theorem speculative_rejection_drift_bias (D a : Int) (ha : 0 < a) (hlt : a < D) :

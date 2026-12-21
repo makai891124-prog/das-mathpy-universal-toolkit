@@ -205,6 +205,36 @@ class TestM29MultiDimAndNonAbelian(unittest.TestCase):
         schur = schur_min_energy_exact([1, 2], [1, 1])
         self.assertIn("external_reference", schur["axis_swap_collapse_energy_provenance"])
 
+    def test_cross_review_regressions_numpy_bool_and_linear_abel(self) -> None:
+        import numpy as np
+
+        # NumPy array support in Schur & discrete Abel
+        schur_np = schur_min_energy_exact(np.array([1, 2]), np.array([1, 1]))
+        self.assertTrue(schur_np["lb_holds"])
+        abel_np = discrete_abel_moment_analysis(np.array([0, 4, 5]), np.array([3, 4, 4]), max_k=6)
+        self.assertEqual(abel_np["mu_sum"], 0)
+        self.assertTrue(abel_np["abel_identities_all_exact"])
+
+        # Reject bool and float truncation
+        with self.assertRaises(ValueError):
+            discrete_abel_moment_analysis([True, False], [False, True])
+        with self.assertRaises(ValueError):
+            signed_triangle_vertex_potential_check((3.9, -1.9, 1.9), (1, 1, 1))
+        with self.assertRaises(ValueError):
+            speculative_drop_tv_bias(True, 2)
+        with self.assertRaises(ValueError):
+            int_or_rat_chord_excluded(0, 1, 2, 0, 0, 2, 0.5, 0)
+
+        # Verify O(n log n + H) suffix-sum tail produces exact Abel identities on large horizon
+        large = discrete_abel_moment_analysis([0, 4000, 5000], [3000, 4000, 4000], max_k=4)
+        self.assertEqual(large["mu_sum"], 0)
+        self.assertTrue(large["single_crossing_pos"])
+        self.assertTrue(large["abel_identities_all_exact"])
+        self.assertEqual(large["horizon"], 5000)
+        asym = discrete_abel_moment_analysis([0, 20000], [10000, 10000], max_k=4)
+        self.assertEqual(asym["mu_sum"], 200_000_000)
+        self.assertTrue(asym["abel_identities_all_exact"])
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

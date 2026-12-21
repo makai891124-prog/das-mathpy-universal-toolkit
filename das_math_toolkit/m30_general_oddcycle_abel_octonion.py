@@ -41,25 +41,26 @@ def _sign_int(flip: bool) -> int:
 
 def solve_odd_signed_cycle_dual(edges: Sequence[Tuple[int, bool]]) -> Dict[str, Any]:
     """Construct exact tight vertex potentials proving strong duality for ANY odd-signed cycle."""
-    if not edges:
+    edges_list = list(edges)
+    if not edges_list:
         raise ValueError("edges must be non-empty")
-    for idx, (w, fl) in enumerate(edges):
+    for idx, (w, fl) in enumerate(edges_list):
         if type(w) is not int or w < 0:
             raise ValueError(f"edge[{idx}] weight must be a non-negative int, got {w!r}")
         if type(fl) is not bool:
             raise ValueError(f"edge[{idx}] flip must be bool, got {fl!r}")
     parity = False
-    for _, fl in edges:
+    for _, fl in edges_list:
         parity = parity ^ fl
     if not parity:
         raise ValueError("Cycle must have odd sign-flip parity")
 
-    w_sum = sum(w for w, _ in edges)
+    w_sum = sum(w for w, _ in edges_list)
     p_cur = w_sum
     acc_sign = False
     potentials = [p_cur]
     max_slack_violation = 0
-    for w, fl in edges:
+    for w, fl in edges_list:
         p_nxt = _sign_int(fl) * (p_cur - 2 * _sign_int(acc_sign) * w)
         diff = p_cur - _sign_int(fl) * p_nxt
         if abs(diff) > 2 * w:
@@ -70,7 +71,7 @@ def solve_odd_signed_cycle_dual(edges: Sequence[Tuple[int, bool]]) -> Dict[str, 
 
     closed_tight = potentials[-1] == potentials[0] == w_sum
     return {
-        "num_edges": len(edges),
+        "num_edges": len(edges_list),
         "weight_sum": w_sum,
         "potentials": potentials,
         "max_slack_violation": max_slack_violation,
@@ -85,14 +86,15 @@ def solve_odd_signed_cycle_dual(edges: Sequence[Tuple[int, bool]]) -> Dict[str, 
 
 def n_cell_weighted_cs(cells: Sequence[Tuple[int, int]]) -> Dict[str, Any]:
     """Verify denominator-free `(sum d_i m_i)^2 <= (sum d_i)(sum d_i m_i^2)`."""
-    for idx, (d, m) in enumerate(cells):
+    cells_list = list(cells)
+    for idx, (d, m) in enumerate(cells_list):
         if type(d) is not int or d < 0:
             raise ValueError(f"cell[{idx}] multiplicity d must be a non-negative int")
         if type(m) is not int:
             raise ValueError(f"cell[{idx}] score m must be an int")
-    s_d = sum(d for d, _ in cells)
-    s_dm = sum(d * m for d, m in cells)
-    s_dm2 = sum(d * m * m for d, m in cells)
+    s_d = sum(d for d, _ in cells_list)
+    s_dm = sum(d * m for d, m in cells_list)
+    s_dm2 = sum(d * m * m for d, m in cells_list)
     lhs = s_dm * s_dm
     rhs = s_d * s_dm2
     return {
@@ -119,34 +121,40 @@ def barycentric_hyperplane_check(
     p_height: int,
 ) -> Dict[str, Any]:
     """Exact integer test matching `d_dim_barycentric_hyperplane_exclusion`."""
-    d = len(normal)
-    if any(type(a) is not int for a in normal):
+    normal_list = list(normal)
+    p_coords_list = list(p_coords)
+    verts_raw = list(verts)
+    d = len(normal_list)
+    if any(type(a) is not int for a in normal_list):
         raise ValueError("normal coordinates must be exact ints")
     if type(offset) is not int or type(p_height) is not int:
         raise ValueError("offset and p_height must be exact ints")
-    if len(p_coords) != d or any(type(pi) is not int for pi in p_coords):
+    if len(p_coords_list) != d or any(type(pi) is not int for pi in p_coords_list):
         raise ValueError("p_coords must be exact ints matching normal dimension")
-    if not verts:
+    if not verts_raw:
         raise ValueError("verts must be non-empty")
-    for idx, (w, x, h) in enumerate(verts):
+    verts_list: List[Tuple[int, List[int], int]] = []
+    for idx, (w, x, h) in enumerate(verts_raw):
+        x_list = list(x)
         if type(w) is not int or w < 0:
             raise ValueError(f"vert[{idx}] weight must be a non-negative int")
         if type(h) is not int:
             raise ValueError(f"vert[{idx}] height must be an exact int")
-        if len(x) != d or any(type(xi) is not int for xi in x):
+        if len(x_list) != d or any(type(xi) is not int for xi in x_list):
             raise ValueError(f"vert[{idx}] coords must be exact ints matching normal dimension")
-    w_sum = sum(w for w, _, _ in verts)
+        verts_list.append((w, x_list, h))
+    w_sum = sum(w for w, _, _ in verts_list)
     if w_sum <= 0:
         raise ValueError("Total barycentric weight must be > 0")
-    bary = [sum(w * x[k] for w, x, _ in verts) for k in range(d)]
-    bary_ok = all(w_sum * p_coords[k] == bary[k] for k in range(d))
-    wh_sum = sum(w * h for w, _, h in verts)
+    bary = [sum(w * x[k] for w, x, _ in verts_list) for k in range(d)]
+    bary_ok = all(w_sum * p_coords_list[k] == bary[k] for k in range(d))
+    wh_sum = sum(w * h for w, _, h in verts_list)
     occluded = w_sum * p_height < wh_sum
-    maj_ok = all(h <= sum(a * xi for a, xi in zip(normal, x)) + offset for _, x, h in verts)
-    plane_at_p = sum(a * pi for a, pi in zip(normal, p_coords)) + offset
+    maj_ok = all(h <= sum(a * xi for a, xi in zip(normal_list, x)) + offset for _, x, h in verts_list)
+    plane_at_p = sum(a * pi for a, pi in zip(normal_list, p_coords_list)) + offset
     return {
         "dimension": d,
-        "num_vertices": len(verts),
+        "num_vertices": len(verts_list),
         "bary_ok": bary_ok,
         "occluded": occluded,
         "majorizes_all_verts": maj_ok,
@@ -171,44 +179,71 @@ def w_pow(k: int, t: int) -> int:
 
 
 def mu_weight(T: Sequence[int], U: Sequence[int], t: int) -> int:
+    T_list, U_list = list(T), list(U)
     if type(t) is not int or t < 0:
         raise ValueError(f"t must be an exact non-negative int, got {t!r}")
-    if any(type(d) is not int or d < 0 for d in T) or any(type(d) is not int or d < 0 for d in U):
+    if any(type(d) is not int or d < 0 for d in T_list) or any(type(d) is not int or d < 0 for d in U_list):
         raise ValueError("T and U entries must be exact non-negative ints")
-    tail_t = sum(max(0, d - t) for d in T)
-    tail_u = sum(max(0, d - t) for d in U)
+    tail_t = sum(max(0, d - t) for d in T_list)
+    tail_u = sum(max(0, d - t) for d in U_list)
     diff = tail_t - tail_u
     return diff if t == 0 else 2 * diff
+
+
+def _tail_sums_up_to(seq: Sequence[int], eff_m: int) -> List[int]:
+    """Compute `[sum(max(0, d - t) for d in seq) for t in range(eff_m + 1)]` in O(n log n + eff_m)."""
+    tails = [0] * (eff_m + 1)
+    sorted_desc = sorted(seq, reverse=True)
+    idx = 0
+    n = len(sorted_desc)
+    cnt_gt = 0
+    cur_tail = 0
+    for t in range(eff_m, -1, -1):
+        while idx < n and sorted_desc[idx] > t:
+            cnt_gt += 1
+            idx += 1
+        cur_tail += cnt_gt
+        tails[t] = cur_tail
+    return tails
 
 
 def verify_abel_single_crossing_all_k(
     T: Sequence[int], U: Sequence[int], M: int, tau: int, t_star: int, test_ks: Sequence[int] = (3, 4, 5, 10, 20)
 ) -> Dict[str, Any]:
     """Verify Plancherel cancellation, exact Abel identity, single crossing & all-order dominance."""
-    if not T or not U:
+    T_list = list(T)
+    U_list = list(U)
+    ks_list = list(test_ks)
+    if not T_list or not U_list:
         raise ValueError("T and U must be non-empty")
-    if any(type(d) is not int or d < 0 for d in T) or any(type(d) is not int or d < 0 for d in U):
+    if any(type(d) is not int or d < 0 for d in T_list) or any(type(d) is not int or d < 0 for d in U_list):
         raise ValueError("T and U entries must be exact non-negative ints")
     for name, val in (("M", M), ("tau", tau), ("t_star", t_star)):
         if type(val) is not int:
             raise ValueError(f"{name} must be an exact int, got {val!r}")
-    if M < max(max(T), max(U)):
+    eff_M = max(max(T_list), max(U_list))
+    if M < eff_M:
         raise ValueError("M must be >= max(T + U)")
-    if not test_ks or any(type(k) is not int or k < 3 for k in test_ks):
+    if not ks_list or any(type(k) is not int or k < 3 for k in ks_list):
         raise ValueError("test_ks must be non-empty with all exact ints >= 3")
-    planch_eq = sum(d * d for d in T) == sum(d * d for d in U)
-    mu_vals = [mu_weight(T, U, t) for t in range(M + 1)]
+    planch_eq = sum(d * d for d in T_list) == sum(d * d for d in U_list)
+    tail_t = _tail_sums_up_to(T_list, eff_M)
+    tail_u = _tail_sums_up_to(U_list, eff_M)
+    # mu_weight(T, U, t) == 0 identically for all t > eff_M
+    mu_vals = [(tail_t[t] - tail_u[t]) if t == 0 else 2 * (tail_t[t] - tail_u[t]) for t in range(eff_M + 1)]
     mu_sum = sum(mu_vals)
     idx_ok = 0 <= tau < t_star <= M
-    left_ok = idx_ok and all(mu_vals[t] <= 0 for t in range(tau + 1))
-    right_ok = idx_ok and all(mu_vals[t] >= 0 for t in range(tau + 1, M + 1))
-    strict_ok = idx_ok and mu_vals[t_star] > 0
-    w_mono_ok = all(w_pow(k, t) < w_pow(k, t + 1) for k in test_ks for t in range(M))
+    left_ok = idx_ok and all(mu_vals[t] <= 0 for t in range(min(tau, eff_M) + 1))
+    right_ok = idx_ok and all(mu_vals[t] >= 0 for t in range(tau + 1, eff_M + 1))
+    strict_ok = idx_ok and t_star <= eff_M and mu_vals[t_star] > 0
+    # WPow_strict_mono_all_k_ge_3 holds unconditionally for all k >= 3, t >= 0; sweep only through eff_M
+    w_mono_ok = all(w_pow(k, t) < w_pow(k, t + 1) for k in ks_list for t in range(eff_M))
     abel_exact = all(
-        2 * (sum(d ** k for d in T) - sum(d ** k for d in U)) == sum(w_pow(k, t) * mu_vals[t] for t in range(M + 1))
-        for k in test_ks
+        2 * (sum(d ** k for d in T_list) - sum(d ** k for d in U_list))
+        == sum(w_pow(k, t) * mu_vals[t] for t in range(eff_M + 1))
+        for k in ks_list
     )
-    dom_ok = all(sum(d ** k for d in U) < sum(d ** k for d in T) for k in test_ks)
+    dom_ok = all(sum(d ** k for d in U_list) < sum(d ** k for d in T_list) for k in ks_list)
     return {
         "plancherel_equal": planch_eq,
         "mu_sum_zero": mu_sum == 0,
@@ -218,7 +253,7 @@ def verify_abel_single_crossing_all_k(
         "w_strict_mono": w_mono_ok,
         "abel_identity_exact": abel_exact,
         "dominates_for_test_ks": dom_ok,
-        "test_ks": list(test_ks),
+        "test_ks": ks_list,
     }
 
 
@@ -227,9 +262,14 @@ def verify_abel_single_crossing_all_k(
 # ---------------------------------------------------------------------------
 
 
+def _require_int_tuple(x: Tuple[int, ...], n: int, name: str) -> None:
+    if not isinstance(x, tuple) or len(x) != n or any(type(v) is not int for v in x):
+        raise ValueError(f"{name} requires a {n}-tuple of exact ints")
+
+
 def q_mul(p: Tuple[int, ...], q: Tuple[int, ...]) -> Tuple[int, int, int, int]:
-    if len(p) != 4 or len(q) != 4:
-        raise ValueError("q_mul requires 4-tuples")
+    _require_int_tuple(p, 4, "q_mul")
+    _require_int_tuple(q, 4, "q_mul")
     return (
         p[0] * q[0] - p[1] * q[1] - p[2] * q[2] - p[3] * q[3],
         p[0] * q[1] + p[1] * q[0] + p[2] * q[3] - p[3] * q[2],
@@ -239,20 +279,18 @@ def q_mul(p: Tuple[int, ...], q: Tuple[int, ...]) -> Tuple[int, int, int, int]:
 
 
 def q_conj(p: Tuple[int, ...]) -> Tuple[int, int, int, int]:
-    if len(p) != 4:
-        raise ValueError("q_conj requires a 4-tuple")
+    _require_int_tuple(p, 4, "q_conj")
     return (p[0], -p[1], -p[2], -p[3])
 
 
 def q_norm(p: Tuple[int, ...]) -> int:
-    if len(p) != 4:
-        raise ValueError("q_norm requires a 4-tuple")
+    _require_int_tuple(p, 4, "q_norm")
     return sum(x * x for x in p)
 
 
 def o_mul(x: Tuple[int, ...], y: Tuple[int, ...]) -> Tuple[int, ...]:
-    if len(x) != 8 or len(y) != 8:
-        raise ValueError("o_mul requires 8-tuples")
+    _require_int_tuple(x, 8, "o_mul")
+    _require_int_tuple(y, 8, "o_mul")
     xl, xh, yl, yh = x[:4], x[4:], y[:4], y[4:]
     p1 = q_mul(xl, yl)
     p2 = q_mul(q_conj(yh), xh)
@@ -264,20 +302,18 @@ def o_mul(x: Tuple[int, ...], y: Tuple[int, ...]) -> Tuple[int, ...]:
 
 
 def o_conj(x: Tuple[int, ...]) -> Tuple[int, ...]:
-    if len(x) != 8:
-        raise ValueError("o_conj requires an 8-tuple")
+    _require_int_tuple(x, 8, "o_conj")
     return q_conj(x[:4]) + tuple(-v for v in x[4:])
 
 
 def o_norm(x: Tuple[int, ...]) -> int:
-    if len(x) != 8:
-        raise ValueError("o_norm requires an 8-tuple")
+    _require_int_tuple(x, 8, "o_norm")
     return sum(v * v for v in x)
 
 
 def s_mul(x: Tuple[int, ...], y: Tuple[int, ...]) -> Tuple[int, ...]:
-    if len(x) != 16 or len(y) != 16:
-        raise ValueError("s_mul requires 16-tuples")
+    _require_int_tuple(x, 16, "s_mul")
+    _require_int_tuple(y, 16, "s_mul")
     xl, xh, yl, yh = x[:8], x[8:], y[:8], y[8:]
     p1 = o_mul(xl, yl)
     p2 = o_mul(o_conj(yh), xh)
@@ -286,6 +322,21 @@ def s_mul(x: Tuple[int, ...], y: Tuple[int, ...]) -> Tuple[int, ...]:
     p4 = o_mul(xh, o_conj(yl))
     hi = tuple(a + b for a, b in zip(p3, p4))
     return lo + hi
+
+
+def _det4_int(mat: Sequence[Sequence[int]]) -> int:
+    """Exact integer 4x4 determinant via cofactor expansion (zero division)."""
+    def _det3(m: List[List[int]]) -> int:
+        return (
+            m[0][0] * (m[1][1] * m[2][2] - m[1][2] * m[2][1])
+            - m[0][1] * (m[1][0] * m[2][2] - m[1][2] * m[2][0])
+            + m[0][2] * (m[1][0] * m[2][1] - m[1][1] * m[2][0])
+        )
+    total = 0
+    for col in range(4):
+        minor = [[mat[r][c] for c in range(4) if c != col] for r in range(1, 4)]
+        total += ((-1) ** col) * mat[0][col] * _det3(minor)
+    return total
 
 
 def o_basis(i: int) -> Tuple[int, ...]:
@@ -380,13 +431,22 @@ def benchmark_m30_general_oddcycle_abel_octonion() -> Dict[str, Any]:
     fold_rhs = sum((fa ** (fn - 1 - j)) * (fa * fv - fv * fb) * (fb ** j) for j in range(fn))
     fold_ok = (fa ** fn) * fv - fv * (fb ** fn) == fold_rhs
 
-    # Thm 15: SU(2) microcanonical overrelaxation (unit V = (0, 1, 0, 0), arbitrary U, scale s = 7)
+    # Thm 15: SU(2) microcanonical overrelaxation across all 8 Q8 units (arbitrary U, scale s = 7)
     U_q = (3, -1, 4, 2)
-    V_q = (0, 1, 0, 0)
     sc = 7
-    Up_q = q_mul(q_mul(q_conj(V_q), q_conj(U_q)), q_conj(V_q))
-    S_q = tuple(sc * x for x in V_q)
-    su2_ok = q_norm(V_q) == 1 and q_norm(Up_q) == q_norm(U_q) and q_mul(Up_q, S_q)[0] == q_mul(U_q, S_q)[0]
+    q8_units = (
+        (1, 0, 0, 0), (-1, 0, 0, 0),
+        (0, 1, 0, 0), (0, -1, 0, 0),
+        (0, 0, 1, 0), (0, 0, -1, 0),
+        (0, 0, 0, 1), (0, 0, 0, -1),
+    )
+    su2_ok = True
+    for V_q in q8_units:
+        Up_q = q_mul(q_mul(q_conj(V_q), q_conj(U_q)), q_conj(V_q))
+        S_q = tuple(sc * x for x in V_q)
+        if not (q_norm(V_q) == 1 and q_norm(Up_q) == q_norm(U_q) and q_mul(Up_q, S_q)[0] == q_mul(U_q, S_q)[0]):
+            su2_ok = False
+            break
 
     # Thm 16: Full 4x4 non-symplectic det=1 shear
     M = [[1, 0, 0, 1], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
@@ -395,7 +455,7 @@ def benchmark_m30_general_oddcycle_abel_octonion() -> Dict[str, Any]:
     def _mm(A: List[List[int]], B: List[List[int]]) -> List[List[int]]:
         return [[sum(A[i][k] * B[k][j] for k in range(4)) for j in range(4)] for i in range(4)]
     G = _mm(_mm(MT, Om), M)
-    shear_ok = G[2][3] == -1 and G[3][2] == 1 and G != Om
+    shear_ok = _det4_int(M) == 1 and G[2][3] == -1 and G[3][2] == 1 and G != Om
 
     # Thm 17: Mean-masking vs positive-part regression
     regs = [9, -3, -3, -3]
@@ -428,7 +488,15 @@ def benchmark_m30_general_oddcycle_abel_octonion() -> Dict[str, Any]:
     payload = {
         "odd_cycle_strong_duality": {"c3": c3, "c5": c5, "c7": c7, "passed": odd_cycle_ok},
         "r27cube_80cell_schur": {**cs_r27, "passed": r27_ok},
-        "barycentric_3d_exclusion": {**bary3d, "passed": bool(bary3d["bary_ok"] and bary3d["occluded"] and bary3d["strictly_excludes_p"])},
+        "barycentric_3d_exclusion": {
+            **bary3d,
+            "passed": bool(
+                bary3d["bary_ok"]
+                and bary3d["occluded"]
+                and bary3d["majorizes_all_verts"]
+                and bary3d["strictly_excludes_p"]
+            ),
+        },
         "abel_all_order_dichotomy": {"2A5": sc_2a5, "2PSL2_7": sc_2psl, "3PSL3_4": sc_3psl, "passed": abel_ok},
         "cayley_dickson_cd3_cd4": {
             "oct_conj_anti_and_conj_norm": conj_ok,

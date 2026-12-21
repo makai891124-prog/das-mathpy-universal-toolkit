@@ -325,16 +325,19 @@ class TestFullSpectrumOrchestrationLeanAndHygiene(unittest.TestCase):
         self.assertIn("leanchecker --fresh M19_UnifiedFullMetaAudit exit code: 0", txt)
         self.assertNotIn("sorryAx", txt)
         allowed = {"propext", "Classical.choice", "Quot.sound"}
-        m19_lines = [
-            ln for ln in txt.splitlines()
-            if "M19_UnifiedFullMetaAudit.lean:" in ln and ("depends on axioms:" in ln or "does not depend on any axioms" in ln)
-        ]
-        self.assertEqual(len(m19_lines), 175, f"Expected 175 headline theorems in M19, found {len(m19_lines)}")
-        m24_to_m31_lines = [
-            ln for ln in m19_lines
+        m19_matches = list(
+            re.finditer(
+                r"M19_UnifiedFullMetaAudit\.lean:\d+:\d+:\s+'([^']+)'\s+(does not depend on any axioms|depends on axioms:\s*\[([^\]]*)\])",
+                txt,
+                re.S,
+            )
+        )
+        self.assertEqual(len(m19_matches), 175, f"Expected 175 headline theorems in M19, found {len(m19_matches)}")
+        m24_to_m31 = [
+            m for m in m19_matches
             if any(
-                tok in ln
-                for tok in (
+                m.group(1).startswith(pfx)
+                for pfx in (
                     "DAS.MathToolkit.M24.",
                     "DAS.MathToolkit.M25.",
                     "DAS.MathToolkit.M26.",
@@ -346,23 +349,39 @@ class TestFullSpectrumOrchestrationLeanAndHygiene(unittest.TestCase):
                 )
             )
         ]
-        self.assertEqual(len(m24_to_m31_lines), 97, f"Expected 97 literal zero-axiom M24-M31 theorems, found {len(m24_to_m31_lines)}")
-        for ln in m24_to_m31_lines:
-            self.assertIn("does not depend on any axioms", ln, f"M24-M31 theorem must be literal zero-axiom: {ln}")
-        lit_zero_all = [ln for ln in m19_lines if "does not depend on any axioms" in ln]
+        self.assertEqual(len(m24_to_m31), 97, f"Expected 97 literal zero-axiom M24-M31 theorems, found {len(m24_to_m31)}")
+        for m in m24_to_m31:
+            self.assertEqual(
+                m.group(2),
+                "does not depend on any axioms",
+                f"M24-M31 theorem must be literal zero-axiom: {m.group(1)} ({m.group(2)})",
+            )
+        lit_zero_all = [m for m in m19_matches if m.group(2) == "does not depend on any axioms"]
         self.assertEqual(len(lit_zero_all), 108, f"Expected 108 overall literal zero-axiom theorems, found {len(lit_zero_all)}")
-        for ln in m19_lines:
-            if "depends on axioms:" in ln:
-                bracket = ln.split("[", 1)[1].split("]", 1)[0]
-                used = {a.strip() for a in bracket.split(",") if a.strip()}
-                self.assertTrue(used.issubset(allowed), f"Unexpected axiom in line: {ln}")
+        for m in m19_matches:
+            if m.group(3) is not None:
+                used = {a.strip() for a in m.group(3).split(",") if a.strip()}
+                self.assertTrue(used.issubset(allowed), f"Unexpected axiom in {m.group(1)}: {used}")
         lean_files = sorted((ROOT / "lean").glob("*.lean"))
         self.assertEqual(len(lean_files), 27, f"Expected 27 Lean modules, found {len(lean_files)}")
+        forbidden_lean = (
+            ("sorry", r"\bsorry\b"),
+            ("admit", r"\badmit\b"),
+            ("native_decide", r"\bnative_decide\b"),
+            ("unsafe", r"\bunsafe\b"),
+            ("partial", r"\bpartial\b"),
+            ("implemented_by", r"\bimplemented_by\b"),
+            ("extern", r"\bextern\b"),
+            ("ofReduceBool", r"\bofReduceBool\b"),
+            ("ofReduceNat", r"\bofReduceNat\b"),
+            ("trustCompiler", r"\btrustCompiler\b"),
+            ("opaque", r"\bopaque\b"),
+            ("axiom", r"(?m)^\s*(?:(?:private|protected|noncomputable)\s+)*axiom\b"),
+        )
         for lf in lean_files:
             code = self._strip_lean_comments(lf.read_text(encoding="utf-8"))
-            self.assertNotRegex(code, r"\bsorry\b", f"Forbidden sorry in {lf.name}")
-            self.assertNotRegex(code, r"\bnative_decide\b", f"Forbidden native_decide in {lf.name}")
-            self.assertNotRegex(code, r"^\s*axiom\b", f"Forbidden custom axiom in {lf.name}")
+            for label, pat in forbidden_lean:
+                self.assertNotRegex(code, pat, f"Forbidden {label} in {lf.name}")
 
     def test_secret_and_user_path_hygiene(self) -> None:
         secret_patterns = [
@@ -372,9 +391,25 @@ class TestFullSpectrumOrchestrationLeanAndHygiene(unittest.TestCase):
             re.compile(r"sk-[A-Za-z0-9]{20,}"),
             re.compile(r"AIza[0-9A-Za-z\-_]{30,}"),
             re.compile(r"-----BEGIN (RSA |EC |OPENSSH )?PRIVATE KEY-----"),
+            re.compile(r"[A-Za-z]:\\Users\\"),
+            re.compile(r"[A-Za-z]:/Users/"),
+            re.compile(r"/home/[A-Za-z0-9._-]+/"),
+            re.compile(r"/Users/[A-Za-z0-9._-]+/"),
         ]
-        scan_dirs = [ROOT / "das_math_toolkit", ROOT / "experiments", ROOT / "tests", ROOT / "lean", ROOT / "results", ROOT / "docs"]
-        scan_files = [ROOT / "README.md", ROOT / "pyproject.toml"]
+        scan_dirs = [
+            ROOT / "das_math_toolkit",
+            ROOT / "experiments",
+            ROOT / "tests",
+            ROOT / "lean",
+            ROOT / "results",
+            ROOT / "docs",
+        ]
+        scan_files = [
+            ROOT / "README.md",
+            ROOT / "pyproject.toml",
+            ROOT / "lean" / "lakefile.toml",
+        ]
+        targets = [p for p in scan_files if p.is_file()]
         for d in scan_dirs:
             if not d.exists():
                 continue
@@ -382,14 +417,11 @@ class TestFullSpectrumOrchestrationLeanAndHygiene(unittest.TestCase):
                 if p.is_file() and p.suffix in {".py", ".lean", ".toml", ".md", ".tex", ".json", ".txt"}:
                     if ".lake" in p.parts or "discipline_inputs" in p.parts or "discipline_analyses" in p.parts:
                         continue
-                    content = p.read_text(encoding="utf-8", errors="ignore")
-                    for pat in secret_patterns:
-                        self.assertIsNone(pat.search(content), f"Potential secret match in {p}")
-        for p in scan_files:
-            if p.exists():
-                content = p.read_text(encoding="utf-8", errors="ignore")
-                for pat in secret_patterns:
-                    self.assertIsNone(pat.search(content), f"Potential secret match in {p}")
+                    targets.append(p)
+        for p in targets:
+            content = p.read_text(encoding="utf-8", errors="ignore")
+            for pat in secret_patterns:
+                self.assertIsNone(pat.search(content), f"Potential secret/path match ({pat.pattern}) in {p}")
 
 
 if __name__ == "__main__":

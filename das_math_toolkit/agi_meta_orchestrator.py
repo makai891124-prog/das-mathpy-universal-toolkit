@@ -101,6 +101,20 @@ def run_all_toolkit_verifications() -> Dict[str, Any]:
     )
 
     all_passed = all(v["passed"] for v in results.values())
+    core_29_keys = [k for k in results.keys() if k != "M31_noncomm_delta_moufang_bloch_budget"]
+    core_28_keys = [k for k in core_29_keys if k != "M30_general_oddcycle_abel_octonion"]
+    core_27_keys = [
+        k for k in core_28_keys
+        if k != "M29_multidim_nonabelian_envelope"
+    ]
+    core_26_keys = [
+        k for k in core_27_keys
+        if k != "M28_dual_envelope_potential_connection"
+    ]
+    core_25_keys = [
+        k for k in core_26_keys
+        if k != "M27_cognitive_structural_morphism_mapper"
+    ]
     core_17_keys = [
         k for k in results.keys()
         if not k.startswith(("M20_", "M21_", "M22_", "M23_", "M24_", "M25_", "M26_", "M27_", "M28_", "M29_", "M30_", "M31_"))
@@ -115,11 +129,11 @@ def run_all_toolkit_verifications() -> Dict[str, Any]:
         "generated_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
         "total_engines": len(results),
         "all_30_engines_passed": all_passed,
-        "all_29_engines_passed": all_passed,
-        "all_28_engines_passed": all_passed,
-        "all_27_engines_passed": all_passed,
-        "all_26_engines_passed": all_passed,
-        "all_25_engines_passed": all_passed,
+        "all_29_engines_passed": all(results[k]["passed"] for k in core_29_keys),
+        "all_28_engines_passed": all(results[k]["passed"] for k in core_28_keys),
+        "all_27_engines_passed": all(results[k]["passed"] for k in core_27_keys),
+        "all_26_engines_passed": all(results[k]["passed"] for k in core_26_keys),
+        "all_25_engines_passed": all(results[k]["passed"] for k in core_25_keys),
         "all_21_engines_passed": all(results[k]["passed"] for k in core_21_keys),
         "all_17_engines_passed": all(results[k]["passed"] for k in core_17_keys),
         "all_7_modules_passed": all(

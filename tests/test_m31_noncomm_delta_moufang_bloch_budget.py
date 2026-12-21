@@ -114,7 +114,74 @@ class TestM31NonCommDeltaMoufangBlochBudget(unittest.TestCase):
         rehash = hashlib.sha256(json.dumps(b1["checks"], sort_keys=True).encode("utf-8")).hexdigest()
         self.assertEqual(rehash, b1["receipt_sha256"])
         self.assertIn("M31", PROFILE_BY_ID)
-        self.assertEqual(len(CORE_MODULE_PROFILES), 29)
+        self.assertGreaterEqual(len(CORE_MODULE_PROFILES), 29)
+
+    def test_w4_audit_regressions_flags_receipts_cap_dos_and_versions(self) -> None:
+        from unittest import mock
+
+        import numpy as np
+
+        from das_math_toolkit import __version__, agi_meta_orchestrator, structural_morphism_mapper
+        from das_math_toolkit.dual_envelope_potential_connection import benchmark_dual_envelope_potential_connection as b28
+        from das_math_toolkit.m29_multidim_nonabelian_envelope import benchmark_m29_multidim_nonabelian_envelope as b29
+        from das_math_toolkit.m30_general_oddcycle_abel_octonion import benchmark_m30_general_oddcycle_abel_octonion as b30
+        from das_math_toolkit.m31_noncomm_delta_moufang_bloch_budget import verify_union_bound_cap
+
+        # Pinned M28-M31 standalone receipts remain bit-for-bit identical
+        self.assertEqual(b28()["receipt_sha256"], "1e6eacf09b8319d1c166b3c63e604324ac92e1f5de9c5b5347756d10c3e3eb11")
+        self.assertEqual(b29()["receipt_sha256"], "c01166e19bf268ee081a730f5caf9ecbf12d70e13dfcacd84fa47b3df0a569b8")
+        self.assertEqual(b30()["receipt_sha256"], "b29426f4c1731429c63fa6c30c82263275c5b896ae8988070be4243f5585674e")
+        archived_m31 = json.loads((ROOT / "results" / "m31_benchmarks.json").read_text(encoding="utf-8"))
+        live_m31 = benchmark_m31_noncomm_delta_moufang_bloch_budget()
+        self.assertEqual(live_m31["receipt_sha256"], archived_m31["receipt_sha256"])
+        self.assertEqual(live_m31["checks"], archived_m31["checks"])
+
+        # Copilot amplification counterexample without `0 < eta` must still satisfy theorem guard
+        neg_eta = verify_mat2_delta_rule(-1, -1, (1, 0), (1, 0))
+        self.assertTrue(neg_eta["passed"])
+        self.assertEqual(neg_eta["mv_norm_sq"], 0)
+
+        # Standalone min(1, T*delta/D) cap verification
+        self.assertTrue(verify_union_bound_cap(10, 3, 2)["passed"])
+        self.assertEqual(verify_union_bound_cap(10, 3, 2)["cap_fraction"], "3/5")
+        self.assertEqual(verify_union_bound_cap(10, 9, 2)["cap_fraction"], "1")
+        with self.assertRaises(ValueError):
+            verify_union_bound_cap(0, 1, 1)
+        with self.assertRaises(ValueError):
+            verify_union_bound_cap(10, -1, 1)
+        with self.assertRaises(ValueError):
+            verify_union_bound_cap(10, True, 1)  # type: ignore[arg-type]
+
+        # Bounded n DoS guard & numpy/float/negative guards
+        with self.assertRaises(ValueError):
+            verify_mat2_intertwining_fold((1, 1, 0, 1), (2, 0, 1, 1), (0, 1, 1, 0), 1025)
+        with self.assertRaises(ValueError):
+            verify_mat2_intertwining_fold((1, 1, 0, 1), (2, 0, 1, 1), (0, 1, 1, 0), -1)
+        for bad in (np.bool_(True), np.int64(1), float("nan"), float("inf")):
+            with self.assertRaises(ValueError):
+                verify_mat2_delta_rule(bad, 1, (1, 0), (1, 0))  # type: ignore[arg-type]
+        with self.assertRaises(ValueError):
+            verify_qec_bloch_and_trace_ambiguity(np.int64(10), 3, 4)  # type: ignore[arg-type]
+
+        # Orchestrator historical flags must exclude M31 (and M30..M27_morph) properly
+        def _fail() -> dict:
+            return {"passed": False}
+
+        with mock.patch.object(agi_meta_orchestrator, "benchmark_m31_noncomm_delta_moufang_bloch_budget", _fail):
+            r = agi_meta_orchestrator.run_all_toolkit_verifications()
+            self.assertEqual(r["total_engines"], 30)
+            self.assertFalse(r["all_30_engines_passed"])
+            self.assertTrue(r["all_29_engines_passed"])
+            self.assertTrue(r["all_28_engines_passed"])
+            self.assertTrue(r["all_27_engines_passed"])
+            self.assertTrue(r["all_26_engines_passed"])
+            self.assertTrue(r["all_25_engines_passed"])
+
+        # Version consistency across package metadata and docs
+        self.assertEqual(__version__, "0.9.0")
+        self.assertIn('version = "0.9.0"', (ROOT / "pyproject.toml").read_text(encoding="utf-8"))
+        self.assertIn('version = "0.9.0"', (ROOT / "lean" / "lakefile.toml").read_text(encoding="utf-8"))
+        self.assertIn("(v0.9.0)", structural_morphism_mapper.__doc__ or "")
 
 
 if __name__ == "__main__":

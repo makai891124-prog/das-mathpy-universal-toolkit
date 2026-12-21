@@ -12,11 +12,11 @@ Covers:
   5. Degen's 8-square identity `N(x*y) = N(x)*N(y)` on Cayley-Dickson `CD3` octonions (`das-hypercomplex-matrix-agi`).
   6. `CD4` sedenion left-Moufang & left-alternativity failures vs `CD3` octonion witnesses (`das-hypercomplex-matrix-agi`).
   7. `quat-qec-sim` denominator-free Bloch multiplier norm identity.
-  8. `quat-qec-sim` `d=3` binomial failure cross-term `-2p^3`, contraction at `p=1/3`, and `min(1, T*delta)` cap.
+  8. `quat-qec-sim` `d=3` binomial failure cross-term `-2p^3` and contraction at `p=1/3` (lattice bound `min(D, T*delta) <= D ∧ <= T*delta` in Lean Thm 8 and standalone helper `verify_union_bound_cap`).
   9. `quat-qec-sim` `p_eq` trace ambiguity with explicit Fujiwara-Algoet CPTP checks.
  10. `H2Q-Evo` constant-0 non-group refutation & `Bool.xor` abelian `Z_2` group laws.
  11. `H2Q-Evo` finite-group `Z_2` metric averaging invariance & off-diagonal cancellation.
- 12. `H2Q-Transformer` Kronecker sum `sum_{r=1}^8 I_2 (x) I_2 = 8 I_4` rank collapse (`det = 4096`).
+ 12. `H2Q-Transformer` Kronecker sum `sum_{r=1}^8 I_2 (x) I_2 = (8 I_2) (x) I_2` (Kronecker rank-1 factorization; ordinary matrix rank remains 4 with `det = 4096 != 0`).
  13. `QRLM-CUDA` AMP untracked-gradient norm inflation (`g^2 + h^2 <= g^2 + (S h)^2`).
  14. `hyperssm-massive-qsim` 10-qubit projector `L_1 = 1` vs `L_2^2 = 1/1024` truncation separation.
  15. `das-unified-ql-agi` direction-dependent Pauli `X` vs `Z` bias separation.
@@ -146,13 +146,16 @@ def verify_mat2_delta_rule(d: int, eta: int, k: Sequence[int], v: Sequence[int])
 
 
 def verify_mat2_intertwining_fold(
-    A: Sequence[int], B: Sequence[int], V: Sequence[int], n: int
+    A: Sequence[int], B: Sequence[int], V: Sequence[int], n: int, *, max_n: int = 1024
 ) -> Dict[str, Any]:
     """Exact counterpart of M31 Thm 2 (`mat2_intertwining_fold_telescoping`)."""
     a = _require_mat2(A, "A")
     b = _require_mat2(B, "B")
     v = _require_mat2(V, "V")
     n = _require_nonneg_int(n, "n")
+    max_n = _require_nonneg_int(max_n, "max_n")
+    if n > max_n:
+        raise ValueError(f"n must be <= max_n ({max_n}), got {n}")
     lhs = _m2_sub(_m2_mul(_m2_pow(a, n), v), _m2_mul(v, _m2_pow(b, n)))
     def_err = _m2_sub(_m2_mul(a, v), _m2_mul(v, b))
     acc: Mat2 = (0, 0, 0, 0)
@@ -396,14 +399,40 @@ def verify_qec_bloch_and_trace_ambiguity(D: int = 10, p: int = 3, b: int = 4) ->
     }
 
 
+def verify_union_bound_cap(D: int, T: int, delta: int) -> Dict[str, Any]:
+    """Executable check for the normalized `min(1, T*delta/D)` cap corresponding to M31 Thm 8 `intMin`."""
+    D = _require_int(D, "D")
+    T = _require_nonneg_int(T, "T")
+    delta = _require_nonneg_int(delta, "delta")
+    if D <= 0:
+        raise ValueError(f"D must be strictly positive, got {D!r}")
+    cap_int = min(D, T * delta)
+    cap_frac = Fraction(cap_int, D)
+    expected = min(Fraction(1, 1), Fraction(T * delta, D))
+    return {
+        "D": D,
+        "T": T,
+        "delta": delta,
+        "cap_int": cap_int,
+        "cap_fraction": str(cap_frac),
+        "le_D": cap_int <= D,
+        "le_T_delta": cap_int <= T * delta,
+        "passed": cap_int <= D and cap_int <= T * delta and cap_frac == expected,
+    }
+
+
 def verify_h2q_and_frontier_invariants() -> Dict[str, Any]:
     """Exact counterparts of M31 Thms 10-18 (`H2Q-Evo`, `H2Q-Transformer`, `QRLM-CUDA`, `hyperssm`, `das-unified-ql-agi`, `DAS-AGI`, `mobius`, `qwen4`)."""
     # Thm 10: badOp vs Bool.xor
     bad_has_left_id = any(all((lambda _a, _b: False)(e, x) == x for x in (False, True)) for e in (False, True))
-    xor_ok = all(
-        ((a ^ b) ^ c) == (a ^ (b ^ c))
-        for a in (False, True) for b in (False, True) for c in (False, True)
-    ) and all((False ^ a) == a and (a ^ False) == a and (a ^ a) == False for a in (False, True))
+    xor_ok = (
+        all(
+            ((a ^ b) ^ c) == (a ^ (b ^ c))
+            for a in (False, True) for b in (False, True) for c in (False, True)
+        )
+        and all((a ^ b) == (b ^ a) for a in (False, True) for b in (False, True))
+        and all((False ^ a) == a and (a ^ False) == a and (a ^ a) == False for a in (False, True))
+    )
 
     # Thm 11: Z2 metric averaging
     R: Mat2 = (1, 0, 0, -1)

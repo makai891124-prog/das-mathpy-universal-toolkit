@@ -1,0 +1,74 @@
+{
+  "schema": "m33_5agent_adversarial_audit.v1",
+  "cycle": 6,
+  "toolkit_version": "0.11.0",
+  "review_type": "automated_same_model_5agent_adversarial_review_not_external_human_peer_review",
+  "round1_summary": "4/5 PASS (1 FAIL: #4 had 2 Moderate findings, both fixed before Round 2)",
+  "overall_verdict": "PASS",
+  "m33_receipt_sha256": "e20843333af52a902257949e4e0cba2a9e6c5ed72a090cdc57899062d52df04b",
+  "agents": [
+    {
+      "agent_id": "#1",
+      "role": "Lean 4.36.0 Kernel & Axiom Purity",
+      "conversation_id": "145d008a10703d9a1b3c38ac6606fa31",
+      "round1_verdict": "PASS (0 Critical, 0 Moderate, 5 Minor)",
+      "round2_critical": 0,
+      "round2_moderate": 0,
+      "key_checks": "29 Lean files, 0 imports, 202 M19 axiom lines, 124 M24-M33 literal [], 135 overall literal [], 13/13 M33 literal [], 61 jobs, leanchecker --fresh M08/M19 exit 0, 0 sorryAx/forbidden tokens; 3 docstring minors cleaned up post-R1 and verified via rebuild + leanchecker",
+      "final_verdict": "PASS (R1; 0 Critical, 0 Moderate; minors fixed post-R1 where noted)"
+    },
+    {
+      "agent_id": "#2",
+      "role": "Pure Math & Theorem Strength Breaker",
+      "conversation_id": "2c4694553e3f9678cf8bfc4a627b0137",
+      "round1_verdict": "PASS (0 Critical, 0 Moderate, 8 Minor)",
+      "round2_critical": 0,
+      "round2_moderate": 0,
+      "key_checks": "All 13 M33 theorems verified mathematically valid & non-vacuous (CD3 Teichmuller Moufang universal, Vec_n/Mat_n arbitrary n, mathpy 140/238/227/376 finite cores, all-m half-int FSG Abel, inhomogeneous Markov envelope, all-n>=2 Mahler); docstring precision minors cleaned up",
+      "final_verdict": "PASS (R1; 0 Critical, 0 Moderate; minors fixed post-R1 where noted)"
+    },
+    {
+      "agent_id": "#3",
+      "role": "Python Engines, Streaming & Input Guards",
+      "conversation_id": "0c2ed43b7f269c3c3865a0abb20f4be9",
+      "round1_verdict": "PASS (0 Critical, 0 Moderate, 5 Minor)",
+      "round2_critical": 0,
+      "round2_moderate": 0,
+      "key_checks": "Exact int/bool/tuple/list guards in M33 engine (plus pre-copy length & magnitude caps, f_map<=256, weights<=256, swaps<=1024), strict validation & sorted deps in relabel_dag_shuffled_names, 67/67 toolkit tests & 41/41 orchestrator (Phases 10-15) tests OK post-Wave-6",
+      "final_verdict": "PASS (R1; 0 Critical, 0 Moderate; minors fixed post-R1 where noted)"
+    },
+    {
+      "agent_id": "#4",
+      "role": "mathpy Queue #6-#15, 29-Repo Drift & Epistemic Honesty",
+      "conversation_id": "d1465c2959e9ec921976c34b4d99e7b8",
+      "round1_verdict": "FAIL (0 Critical, 2 Moderate, 5 Minor: CAT(0) regex regressed contents_pdf_count 747 vs 748; missing automated same-model AI review disclosure)",
+      "round2_critical": 0,
+      "round2_moderate": 0,
+      "key_checks": "Balanced-paren CAT(0) regex restored yaml_pdf_count=199 & contents_pdf_count=748, 28 PDFs (13 YC / 15 -C / 0 Y- / 0 --), formalized_in=[], 281.md mapping ['M06','M17'], word-boundary trimmed excerpts, 16/16 rows x 9 numeric cols exact vs JSON, points_weight==0.0, automated same-model AI review disclosed across reports & READMEs, ledger 43 entries untouched",
+      "final_verdict": "PASS (R2 re-check; 0 Critical, 0 Moderate, 1 non-blocking Minor)"
+    },
+    {
+      "agent_id": "#5",
+      "role": "Hygiene, Secrets, Branches & PR Readiness",
+      "conversation_id": "355e2a31873e3713725d0aedc044e418",
+      "round1_verdict": "PASS (0 Critical, 0 Moderate, 4 Minor: flagged merged toolkit PR #6 & orchestrator PR #5 requiring rebase onto origin/main before PR #7/#6)",
+      "round2_critical": 0,
+      "round2_moderate": 0,
+      "key_checks": "PYC_COUNT=0, scan_repo_hygiene clean=true, 0 secret/path hits, protected repos (goldbach-proofs, finite-simple-group-obstruction-forcing) and ledger untouched; flagged already-merged toolkit PR #6 & orchestrator PR #5",
+      "final_verdict": "PASS (R1; 0 Critical, 0 Moderate; minors fixed post-R1 where noted)"
+    }
+  ],
+  "final_summary": "5/5 PASS (0 Critical, 0 Moderate; R1 4/5 PASS, #4 R2 PASS)",
+  "v0110_pre_rebase_receipt_sha256": "f45129e23e223a8acfb4ba367ee850a52ef4f674c23a20e7b90a3e2677d2b6a7",
+  "v0110_receipt_sha256": "746083c020956b14574e3d834665ea4b0824011da4ff821b8f4e53a99867bea5",
+  "m32_origin_main_receipt_sha256": "d7d903e8b2daa35a951ffc9b546c8e5dccce4cb5858a66b87dc249096a694c27",
+  "post_rebase_note": "Rebased onto merged origin/main (3a61d21, PR #6 / a5328a9) preserving M32 receipt d7d903e8 and regenerating v0110 receipt to 746083c0.",
+  "wave6_cross_review_fixes": [
+    "m33 Python: added pre-copy min_len/max_len checks in _req_seq/_req_int_vec (fixing k/v/weights/masses/swaps/A), added f_map<=256 cap, added max_abs caps preventing int_max_str_digits DoS, added entry_ok/and_collision/final-t=10/mn=1/exact-abel-expr checks, removed dead Sequence/_q_neg",
+    "M33 Lean: fixed helper docstrings (L1012/L1377/L1440), moved revSwaps above Thm 10 docstring, linked Thm 8 bound to allPairs4.length^2 < 4*3*2*1, removed unused hsplit/hsplit_r scratch lines (3,384 lines, 13/13 [] preserved)",
+    "structural_morphism_mapper.py: updated synthesize_expansion_blueprint docstring M33+ -> M34+",
+    "test_m32 & test_m33: added live parity vs m33_benchmarks.json/v0110, M33 fail-mock (all_32=False, all_31..17=True), M32 all_32=False check, pre-copy 200k DoS & max_abs & adversarial type guards (67/67 OK)",
+    "results/lean4_universal_toolkit_audit.txt: captured real lake build 61-job summary line + 202 exact M19-prefixed axiom lines + leanchecker --fresh M08/M19 exit 0"
+  ],
+  "receipt_sha256": "80b99191c4b7240c476d69f52ddaa49413648749116916f3ccc85f1689f72acb"
+}

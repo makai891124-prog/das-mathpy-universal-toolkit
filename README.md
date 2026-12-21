@@ -1,20 +1,21 @@
-# DAS–MathPy Universal Mathematical Structure Toolkit (`v0.6.0` — Cognitive Core)
+# DAS–MathPy Universal Mathematical Structure Toolkit (`v0.7.0` — Cognitive Core)
 
-[![Coverage](https://img.shields.io/badge/Disciplines-17%2F17%20%2B%20M20--M28%20Cognitive%20Core-0F766E)](#full-spectrum-17-discipline-unconditional-lean-4360-formalization-m01m19)
-[![Lean 4.36.0](https://img.shields.io/badge/Lean-4.36.0%20Zero--Import%20(121%20Thms%20%7C%2024%20Files)-0284C7)](#full-spectrum-17-discipline-unconditional-lean-4360-formalization-m01m19)
-[![Engines](https://img.shields.io/badge/Python%2FCUDA%20Engines-27%2F27%20PASS-15803D)](das_math_toolkit/agi_meta_orchestrator.py)
+[![Coverage](https://img.shields.io/badge/Disciplines-17%2F17%20%2B%20M20--M29%20Cognitive%20Core-0F766E)](#full-spectrum-17-discipline-unconditional-lean-4360-formalization-m01m19)
+[![Lean 4.36.0](https://img.shields.io/badge/Lean-4.36.0%20Zero--Import%20(137%20Thms%20%7C%2025%20Files)-0284C7)](#full-spectrum-17-discipline-unconditional-lean-4360-formalization-m01m19)
+[![Engines](https://img.shields.io/badge/Python%20Engines-28%2F28%20PASS%20(v0.2.0%20CUDA%20archived)-15803D)](das_math_toolkit/agi_meta_orchestrator.py)
 [![License: MIT](https://img.shields.io/badge/License-MIT-slate)](LICENSE)
 
-> **What's New in `v0.6.0` (Cycle 1 / Phase 10 — `M28` Dual-Envelope Peak-Skyline & Potential-Connection Field)**:
-> - **`M28_DualEnvelopePotentialConnection`** (Lean 4.36.0 + Python, report: [`docs/M28_DUAL_ENVELOPE_POTENTIAL_CONNECTION_REPORT.md`](docs/M28_DUAL_ENVELOPE_POTENTIAL_CONNECTION_REPORT.md)): **15 literal zero-axiom `[]` theorems** separating naive sign-flip equivalence (`TIER-0`) from visibility/upper-concave-envelope asymmetry, periodic heat-kernel smoothing, metadynamics escape, weighted gravitational barycenters, 3-peak gauge-connection holonomy invariance, and truncated 1-Lipschitz horizons (`Xinghan-Project` transfer).
+> **What's New in `v0.7.0` (Cycle 2 / Phase 11 — `M29` Multi-Dimensional Dual Envelope, Non-Abelian `Q₈` Holonomy, Schur Defect & Single-Crossing Lemmas)**:
+> - **`M29_MultiDimDualEnvelopeAndNonAbelianHolonomy`** (Lean 4.36.0 + Python, report: [`docs/M29_MULTIDIM_NONABELIAN_ENVELOPE_REPORT.md`](docs/M29_MULTIDIM_NONABELIAN_ENVELOPE_REPORT.md)): **16 literal zero-axiom `[]` theorems** covering finite-domain `Int` (negative slopes), denominator-free exact `ℚ` slope (`b : Int`), and 2D triangle supporting-plane exclusion; non-abelian Hamilton `Q₈` path holonomy separation, Euler 4-square multiplicativity, pure-gauge conjugation invariants, and `L(q)ᵀL(q)=N(q)I₄` (`DAS-AGI`, `das-hypercomplex-matrix-agi`); non-commutative affine pair scan (`HyperSSM`); fixed-sign odd-triangle vertex-potential weak duality (`Xinghan-Project/arithmetic/lean/Hpq18mSignPrice.lean`) & `n=2` weighted Cauchy–Schwarz defect identity + standalone `65*144=16*585` check (Python computes exact 80-cell `r27cube` `144/65` from `r27shape.md`; `AxisSwap = 0` is an external reference from `r27swap.json`); raw `wPow 2/3` formulas, abstract single-crossing positivity lemma, and factor-2 cancellation under assumed `habel` (full `WPow k 0 = 2` kernel and list-level Abel identity live in untouched `finite-simple-group-obstruction-forcing/lean/SpectralSieveAndSingleCrossing.lean`); binary redistribution bias identity (`qwen4-hyperstream`); and canonical vs mechanical gauge shift (`gr-qc`).
+> - **`M28_DualEnvelopePotentialConnection`** (`v0.6.0`, Cycle 1 / Phase 10, report: [`docs/M28_DUAL_ENVELOPE_POTENTIAL_CONNECTION_REPORT.md`](docs/M28_DUAL_ENVELOPE_POTENTIAL_CONNECTION_REPORT.md)): **15 literal zero-axiom `[]` theorems** + Cycle 1/2 hardening (`NaN`/`Inf`/`bool`/panel/clamping guards and `sin(θ/2)²` in `spherical_cap_area_fraction`; overflow-safe rescaling, median, weight checks, and relative peak tol in `run_dual_envelope_skyline_ascent` preserving exact `M28` SHA-256 receipt).
 > - **`M27_ArithmeticInvariantJumpAndLTECertifier`** (`v0.5.0`): **7 literal zero-axiom `[]` theorems** covering constructive LTE tower lifting, order-3 super-Wieferich criterion, telescoping jumps, and Bézout/CRT recombination.
 > - **`M24_HolographicCutProjectMonotile`**, **`M25_ATG_AdelicTensorCore`**, **`M26_COTG_ObstructionForcingBridge`** (`v0.4.0`): **21 literal zero-axiom `[]` headline theorems** audited in `M19`.
-> - **`StructuralMorphismMapper` (`das_math_toolkit/structural_morphism_mapper.py`)**: 7D canonical signature extractor, **26** registered module profiles (`M01`–`M18`, `M20`–`M28`).
-> - **Total Verified Lean 4.36.0 Audit**: **24 zero-import `.lean` files, 121 headline theorems** (`lake clean && lake build` + `lake env leanchecker --fresh M08_UnifiedMetaAudit` + `M19_UnifiedFullMetaAudit` exit code `0`; **43 literal `[]` across `M24`–`M28`**, **54 literal `[]` overall**); **27/27 Python engines** passing (`results/universal_toolkit_v060_benchmarks.json`; note `results/universal_toolkit_benchmarks.json` is the archived `v0.2.0` RTX 4070 Ti SUPER GPU sweep).
+> - **`StructuralMorphismMapper` (`das_math_toolkit/structural_morphism_mapper.py`)**: 7D canonical signature extractor, **27** registered module profiles (`M01`–`M07`, `M09`–`M18`, `M20`–`M29`; `M08` legacy audit excluded).
+> - **Total Verified Lean 4.36.0 Audit**: **25 zero-import `.lean` files, 137 headline theorems** (`lake clean && lake build` + `lake env leanchecker --fresh M08_UnifiedMetaAudit` + `M19_UnifiedFullMetaAudit` exit code `0`; **59 literal `[]` across `M24`–`M29`**, **70 literal `[]` overall**); **28/28 Python engines** passing on CPU (`results/universal_toolkit_v070_benchmarks.json`; note `results/universal_toolkit_benchmarks.json` is the archived `v0.2.0` RTX 4070 Ti SUPER GPU sweep).
 
 Without discriminating against **any** credible branch of mathematics, `v0.2.0` unifies **all 17 mathematical disciplines** represented across our complete local mirror of [`makai891124-prog/mathpy`](https://github.com/makai891124-prog/mathpy) (forked from `openai/math`: **379** result families, **748** active manuscripts + **3** withdrawn Family 032 manuscripts logged in `history.md`, **211,642** `.lean` files totaling **38,069,145** LOC and **2,800,455** theorems/lemmas, **456** Comparator challenges, and **91** standalone Python verification entrypoints) with our DAS/TCOP local quantum-like AGI framework ([`das-unified-ql-agi`](https://github.com/makai891124-prog/das-unified-ql-agi)).
 
-At the top architectural tier, [`M18_UnifiedMetaUnification.lean`](lean/M18_UnifiedMetaUnification.lean) formalizes a **higher-abstraction categorical & dynamical meta-framework** resting on four universal structural pillars — *Functorial Invariant Transport*, *Hom-Set Adjunction Duality ($F \dashv G$)*, *Abstract Cochain-Map Obstruction Transport ($d_1 \circ d_0 = 0$)*, and the *Contractive–Lyapunov–Safety Dynamical Envelope* — specializing down cleanly to **17 active core modules** (`M01`–`M07`, `M09`–`M18`), **78 unconditionally verified zero-import Lean 4.36.0 headline theorems** across **19 Lean files**, and **17 executable Python/CUDA engines**.
+At the top architectural tier, [`M18_UnifiedMetaUnification.lean`](lean/M18_UnifiedMetaUnification.lean) formalizes a **higher-abstraction categorical & dynamical meta-framework** resting on four universal structural pillars — *Functorial Invariant Transport*, *Hom-Set Adjunction Duality ($F \dashv G$)*, *Abstract Cochain-Map Obstruction Transport ($d_1 \circ d_0 = 0$)*, and the *Contractive–Lyapunov–Safety Dynamical Envelope* — specializing down cleanly in `v0.2.0` to **17 active core modules** (`M01`–`M07`, `M09`–`M18`), **78 unconditionally verified zero-import Lean 4.36.0 headline theorems** across **19 Lean files**, and **17 executable Python/CUDA engines** (expanded in `v0.7.0` to **25 Lean files**, **137 theorems**, and **28 Python engines**).
 
 ## Full-Spectrum Publication Monograph (`v0.2.0`)
 
@@ -29,7 +30,7 @@ At the top architectural tier, [`M18_UnifiedMetaUnification.lean`](lean/M18_Unif
 
 ## Full-Spectrum 17-Discipline Unconditional Lean 4.36.0 Formalization (`M01`–`M19`)
 
-All **19** modules in [`lean/`](lean/) compile cleanly under `leanprover/lean4:v4.36.0` with **zero external imports** (`Mathlib`-free), **zero `sorry`**, **zero `native_decide`**, **zero custom axioms**, and pass independent kernel re-checking via BOTH `lake env leanchecker --fresh M08_UnifiedMetaAudit` and `lake env leanchecker --fresh M19_UnifiedFullMetaAudit` (exit code `0`; archived receipt: [`results/lean4_universal_toolkit_audit.txt`](results/lean4_universal_toolkit_audit.txt)):
+All **19** `v0.2.0` baseline modules in [`lean/`](lean/) (now expanded to **25** modules / **137** theorems in `v0.7.0`) compile cleanly under `leanprover/lean4:v4.36.0` with **zero external imports** (`Mathlib`-free), **zero `sorry`**, **zero `native_decide`**, **zero custom axioms**, and pass independent kernel re-checking via BOTH `lake env leanchecker --fresh M08_UnifiedMetaAudit` and `lake env leanchecker --fresh M19_UnifiedFullMetaAudit` (exit code `0`; current `v0.7.0` 137-theorem receipt: [`results/lean4_universal_toolkit_audit.txt`](results/lean4_universal_toolkit_audit.txt)):
 
 | Module | Theorems | Covered `mathpy` Discipline(s) & Formalized Structure |
 |---|---:|---|
@@ -71,16 +72,16 @@ Full multi-round trail archived in [`results/multi_agent_adversarial_audit.json`
 ## Quick Start
 
 ```bash
-# Run all 27 mathematical structure engines (M01-M07, M09-M18, M20-M28) and emit a deterministic SHA-256 receipt
+# Run all 28 mathematical structure engines (M01-M07, M09-M18, M20-M29) and emit a deterministic SHA-256 receipt
 python -B -m das_math_toolkit bench-all
 
-# Run the complete 26-test unit, adversarial regression, 121-theorem Lean-receipt & secret-hygiene suite
+# Run the complete unit, adversarial regression, 137-theorem Lean-receipt & secret-hygiene suite
 python -B -m unittest discover -s tests -v
 
 # Re-run archived v0.2.0 CPU + CUDA RTX 4070 Ti SUPER scaling sweeps (M01-M18) and sibling crosslink checks
 python -B experiments/run_toolkit_benchmarks.py
 
-# Independently rebuild and kernel-verify all 24 Lean 4.36.0 files (121 headline theorems; 43 literal [] in M24-M28)
+# Independently rebuild and kernel-verify all 25 Lean 4.36.0 files (137 headline theorems; 59 literal [] in M24-M29)
 python -B -m das_math_toolkit audit-lean
 
 # Regenerate all 5 vector figures and the 10-page LaTeX + PDF monograph from live results/

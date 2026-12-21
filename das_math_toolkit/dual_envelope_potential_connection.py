@@ -27,16 +27,91 @@ from __future__ import annotations
 import hashlib
 import json
 import math
+import numbers
+from fractions import Fraction
 from typing import Any, Dict, List, Mapping, Sequence, Tuple
 
 import numpy as np
 
 
+def _is_real_nonbool(v: Any) -> bool:
+    return isinstance(v, numbers.Real) and not isinstance(v, (bool, np.bool_))
+
+
+def _is_int_nonbool(v: Any) -> bool:
+    return isinstance(v, numbers.Integral) and not isinstance(v, (bool, np.bool_))
+
+
 def _require_finite_seq(values: Sequence[float], name: str = "values") -> List[float]:
-    out = [float(v) for v in values]
-    if any(not math.isfinite(v) for v in out):
-        raise ValueError(f"{name} must contain only finite real numbers")
+    out: List[float] = []
+    for v in values:
+        if not _is_real_nonbool(v):
+            raise ValueError(f"{name} must contain only non-bool real numbers")
+        fv = float(v)
+        if not math.isfinite(fv):
+            raise ValueError(f"{name} must contain only finite real numbers")
+        out.append(fv)
     return out
+
+
+def _validate_step_mode(step_mode: str) -> None:
+    if step_mode not in ("right_only", "both"):
+        raise ValueError(f"step_mode must be 'right_only' or 'both', got {step_mode!r}")
+
+
+def _regularized_beta_cf(a: float, b: float, x: float) -> float:
+    """Evaluate regularized incomplete beta I_x(a, b) via Lentz's continued fraction."""
+    if x <= 0.0:
+        return 0.0
+    if x >= 1.0:
+        return 1.0
+    # Use symmetry transform when x > (a + 1) / (a + b + 2) for rapid convergence
+    if x > (a + 1.0) / (a + b + 2.0):
+        return 1.0 - _regularized_beta_cf(b, a, 1.0 - x)
+    ln_bt = (
+        math.lgamma(a + b)
+        - math.lgamma(a)
+        - math.lgamma(b)
+        + a * math.log(x)
+        + b * math.log1p(-x)
+    )
+    front = math.exp(ln_bt) / a if ln_bt > -745.0 else 0.0
+    if front == 0.0:
+        return 0.0
+    fpmin = 1e-300
+    qab = a + b
+    qap = a + 1.0
+    qam = a - 1.0
+    c = 1.0
+    d = 1.0 - qab * x / qap
+    if abs(d) < fpmin:
+        d = fpmin
+    d = 1.0 / d
+    h = d
+    for m in range(1, 2001):
+        m2 = 2 * m
+        aa = m * (b - m) * x / ((qam + m2) * (a + m2))
+        d = 1.0 + aa * d
+        if abs(d) < fpmin:
+            d = fpmin
+        c = 1.0 + aa / c
+        if abs(c) < fpmin:
+            c = fpmin
+        d = 1.0 / d
+        h *= d * c
+        aa = -(a + m) * (qab + m) * x / ((a + m2) * (qap + m2))
+        d = 1.0 + aa * d
+        if abs(d) < fpmin:
+            d = fpmin
+        c = 1.0 + aa / c
+        if abs(c) < fpmin:
+            c = fpmin
+        d = 1.0 / d
+        delta = d * c
+        h *= delta
+        if abs(delta - 1.0) <= 1e-14:
+            break
+    return min(1.0, max(0.0, front * h))
 
 
 # ---------------------------------------------------------------------------
@@ -51,6 +126,7 @@ def local_descent_trajectory(
     step_mode: str = "right_only",
 ) -> List[int]:
     """Run local greedy descent on `values` starting at `start_idx` (strict `<`, ties stay)."""
+    _validate_step_mode(step_mode)
     vals = _require_finite_seq(values, "values")
     n = len(vals)
     if n == 0:
@@ -78,6 +154,7 @@ def local_ascent_trajectory(
     step_mode: str = "right_only",
 ) -> List[int]:
     """Run local greedy ascent on `values` starting at `start_idx` (matched index tie-break)."""
+    _validate_step_mode(step_mode)
     vals = _require_finite_seq(values, "values")
     n = len(vals)
     if n == 0:
@@ -104,48 +181,147 @@ def local_ascent_trajectory(
 
 
 def is_unoccluded_int(heights: Sequence[int], x: int, y: int) -> bool:
-    """Exact symmetric denominator-free line-of-sight test with strict bounds validation."""
+    """Exact symmetric denominator-free line-of-sight test with strict bounds and int validation."""
     n = len(heights)
-    if not (0 <= x < n and 0 <= y < n):
-        raise IndexError(f"Indices ({x}, {y}) out of range for terrain of length {n}")
-    if x == y:
+    if not _is_int_nonbool(x) or not _is_int_nonbool(y):
+        raise ValueError("Indices x and y must be non-bool integers")
+    xi, yi = int(x), int(y)
+    if not (0 <= xi < n and 0 <= yi < n):
+        raise IndexError(f"Indices ({xi}, {yi}) out of range for terrain of length {n}")
+    if xi == yi:
         return True
-    lo, hi = (x, y) if x < y else (y, x)
-    h_lo, h_hi = int(heights[lo]), int(heights[hi])
+    lo, hi = (xi, yi) if xi < yi else (yi, xi)
+    h_lo_raw, h_hi_raw = heights[lo], heights[hi]
+    if not _is_int_nonbool(h_lo_raw) or not _is_int_nonbool(h_hi_raw):
+        raise ValueError("heights must contain only non-bool integers")
+    h_lo, h_hi = int(h_lo_raw), int(h_hi_raw)
     span = hi - lo
     for k in range(lo + 1, hi):
-        if span * int(heights[k]) > (hi - k) * h_lo + (k - lo) * h_hi:
+        hk_raw = heights[k]
+        if not _is_int_nonbool(hk_raw):
+            raise ValueError("heights must contain only non-bool integers")
+        if span * int(hk_raw) > (hi - k) * h_lo + (k - lo) * h_hi:
             return False
     return True
 
 
+def _visible_from_int_sweep(heights_int: Sequence[int], src: int) -> List[bool]:
+    """O(n) exact integer visibility sweep from `src` in both directions."""
+    n = len(heights_int)
+    vis = [False] * n
+    vis[src] = True
+    hs = heights_int[src]
+    # Right sweep: maintain strictly largest slope dy/dx (dx > 0) among intermediate points
+    has_slope = False
+    max_dy = 0
+    max_dx = 1
+    for j in range(src + 1, n):
+        dy = heights_int[j] - hs
+        dx = j - src
+        if (not has_slope) or dy * max_dx >= max_dy * dx:
+            vis[j] = True
+        if (not has_slope) or dy * max_dx > max_dy * dx:
+            max_dy = dy
+            max_dx = dx
+            has_slope = True
+    # Left sweep: symmetric distance dx = src - j > 0
+    has_slope = False
+    max_dy = 0
+    max_dx = 1
+    for j in range(src - 1, -1, -1):
+        dy = heights_int[j] - hs
+        dx = src - j
+        if (not has_slope) or dy * max_dx >= max_dy * dx:
+            vis[j] = True
+        if (not has_slope) or dy * max_dx > max_dy * dx:
+            max_dy = dy
+            max_dx = dx
+            has_slope = True
+    return vis
+
+
+def _visible_from_float_sweep(heights: Sequence[float], src: int) -> List[bool]:
+    """O(n) shift-invariant line-of-sight sweep on finite float64 terrain."""
+    n = len(heights)
+    vis = [False] * n
+    vis[src] = True
+    hs = float(heights[src])
+    for step in (1, -1):
+        has_slope = False
+        max_slope = float("-inf")
+        j = src + step
+        while 0 <= j < n:
+            dy = float(heights[j]) - hs
+            dx = float(abs(j - src))
+            slope = dy / dx
+            # Use relative comparison only if dy overflowed? float64 difference of shifted finite
+            # values can overflow only for opposite signs near 1e308; fall back to exact Fraction.
+            if not math.isfinite(slope):
+                f_hs = Fraction(hs)
+                # Switch to exact Fraction for this direction to guarantee zero overflow/flattening
+                f_has = False
+                f_max = Fraction(0)
+                k = src + step
+                while 0 <= k < n:
+                    f_sl = (Fraction(float(heights[k])) - f_hs) / abs(k - src)
+                    if (not f_has) or f_sl >= f_max:
+                        vis[k] = True
+                    if (not f_has) or f_sl > f_max:
+                        f_max = f_sl
+                        f_has = True
+                    k += step
+                break
+            if (not has_slope) or slope >= max_slope:
+                vis[j] = True
+            if (not has_slope) or slope > max_slope:
+                max_slope = slope
+                has_slope = True
+            j += step
+    return vis
+
+
 def visibility_matrix(heights: Sequence[int]) -> List[List[bool]]:
     """Compute exact symmetric pairwise visibility matrix over a discrete 1D integer terrain."""
-    n = len(heights)
-    return [[is_unoccluded_int(heights, i, j) for j in range(n)] for i in range(n)]
+    heights_int: List[int] = []
+    for hv in heights:
+        if not _is_int_nonbool(hv):
+            raise ValueError("heights must contain only non-bool integers")
+        heights_int.append(int(hv))
+    n = len(heights_int)
+    return [_visible_from_int_sweep(heights_int, i) for i in range(n)]
+
+
+def _to_exact_scalar(v: Any, name: str) -> int | Fraction:
+    if isinstance(v, Fraction):
+        return v
+    if _is_int_nonbool(v):
+        return int(v)
+    if _is_real_nonbool(v):
+        fv = float(v)
+        if not math.isfinite(fv):
+            raise ValueError(f"{name} must be finite")
+        return Fraction(fv)
+    raise ValueError(f"{name} must contain only finite non-bool real numbers")
 
 
 def upper_concave_envelope_indices(xs: Sequence[int], ys: Sequence[int]) -> List[int]:
-    """Return indices of the upper concave hull (skyline) using exact integer cross products.
+    """Return indices of the upper concave hull (skyline) using exact cross products.
 
     Deduplicates identical `x` coordinates by keeping the maximum `y` per `x` (breaking ties by
     earliest index), then removes every interior point on or strictly below any chord.
     """
     if len(xs) != len(ys):
         raise ValueError("xs and ys must have identical length")
-    if not xs:
+    if len(xs) == 0:
         return []
-    for xv, yv in zip(xs, ys):
-        if isinstance(xv, float) and not math.isfinite(xv):
-            raise ValueError("xs must be finite")
-        if isinstance(yv, float) and not math.isfinite(yv):
-            raise ValueError("ys must be finite")
+    ex_x = [_to_exact_scalar(xv, "xs") for xv in xs]
+    ex_y = [_to_exact_scalar(yv, "ys") for yv in ys]
 
     # Keep only the highest point at each unique x coordinate
-    best_at_x: Dict[int, int] = {}
-    for i, (xv, yv) in enumerate(zip(xs, ys)):
+    best_at_x: Dict[int | Fraction, int] = {}
+    for i, (xv, yv) in enumerate(zip(ex_x, ex_y)):
         prev = best_at_x.get(xv)
-        if prev is None or yv > ys[prev]:
+        if prev is None or yv > ex_y[prev]:
             best_at_x[xv] = i
     order = [best_at_x[xv] for xv in sorted(best_at_x.keys())]
     if len(order) <= 2:
@@ -155,7 +331,7 @@ def upper_concave_envelope_indices(xs: Sequence[int], ys: Sequence[int]) -> List
     for idx in order:
         while len(hull) >= 2:
             i1, i2 = hull[-2], hull[-1]
-            cross = (xs[i2] - xs[i1]) * (ys[idx] - ys[i1]) - (ys[i2] - ys[i1]) * (xs[idx] - xs[i1])
+            cross = (ex_x[i2] - ex_x[i1]) * (ex_y[idx] - ex_y[i1]) - (ex_y[i2] - ex_y[i1]) * (ex_x[idx] - ex_x[i1])
             if cross >= 0:
                 hull.pop()
             else:
@@ -169,11 +345,34 @@ def upper_concave_envelope_eval(xs: Sequence[int], ys: Sequence[int]) -> Tuple[L
     hull = upper_concave_envelope_indices(xs, ys)
     if not hull:
         return [], []
+    ex_x = [_to_exact_scalar(xv, "xs") for xv in xs]
+    ex_y = [_to_exact_scalar(yv, "ys") for yv in ys]
     if len(hull) == 1:
-        return hull, [float(ys[hull[0]]) for _ in xs]
-    hx = [float(xs[i]) for i in hull]
-    hy = [float(ys[i]) for i in hull]
-    env_vals = [float(np.interp(float(x), hx, hy)) for x in xs]
+        val = float(ex_y[hull[0]])
+        return hull, [val for _ in ex_x]
+    # Exact piecewise-linear interpolation via Fraction (avoids float overflow on huge integers like 10**400)
+    hx = [ex_x[i] for i in hull]
+    hy = [ex_y[i] for i in hull]
+    env_vals: List[float] = []
+    for xv in ex_x:
+        if xv <= hx[0]:
+            env_vals.append(float(hy[0]))
+        elif xv >= hx[-1]:
+            env_vals.append(float(hy[-1]))
+        else:
+            lo, hi = 0, len(hx) - 1
+            while hi - lo > 1:
+                mid = (lo + hi) // 2
+                if hx[mid] <= xv:
+                    lo = mid
+                else:
+                    hi = mid
+            x0, x1 = hx[lo], hx[hi]
+            y0, y1 = hy[lo], hy[hi]
+            num = y0 * (x1 - xv) + y1 * (xv - x0)
+            den = x1 - x0
+            frac_val = num / den if isinstance(num, Fraction) or isinstance(den, Fraction) else Fraction(num, den)
+            env_vals.append(float(frac_val))
     return hull, env_vals
 
 
@@ -218,35 +417,64 @@ def weighted_barycenter(masses: Sequence[float], coords: Sequence[Sequence[float
     """Compute overflow/subnormal-safe mass-weighted gravitational barycenter of peaks."""
     if len(masses) != len(coords):
         raise ValueError("masses and coords must have identical length")
-    if not masses:
+    if len(masses) == 0:
         return {"total_mass": 0.0, "barycenter": None, "confined": True}
-    m = np.asarray(masses, dtype=np.float64)
-    if np.any(m < 0.0) or not np.all(np.isfinite(m)):
+    m_list = _require_finite_seq(masses, "masses")
+    m = np.asarray(m_list, dtype=np.float64)
+    if np.any(m < 0.0):
         raise ValueError("masses must be finite and non-negative")
-    X = np.asarray(coords, dtype=np.float64)
-    if X.ndim == 1:
-        X = X.reshape(-1, 1)
+    X_arr = np.asarray(coords)
+    if X_arr.dtype == bool or X_arr.dtype.kind == "b":
+        raise ValueError("coords must contain only non-bool real numbers")
+    if X_arr.ndim == 1:
+        X_arr = X_arr.reshape(-1, 1)
+    if X_arr.ndim != 2:
+        raise ValueError("coords must be a 1D or 2D sequence of real numbers")
+    if X_arr.shape[0] != len(m_list):
+        raise ValueError("masses and coords must have identical length")
+    for row in X_arr:
+        for val in row:
+            if not _is_real_nonbool(val):
+                raise ValueError("coords must contain only non-bool real numbers")
+    X = X_arr.astype(np.float64)
     if not np.all(np.isfinite(X)):
         raise ValueError("coords must be finite")
     m_max = float(np.max(m))
     if m_max == 0.0:
         return {"total_mass": 0.0, "barycenter": None, "confined": True}
 
-    # Rescale masses by max to prevent both float64 overflow (1e308) and subnormal underflow (1e-320)
+    # Rescale masses by max and normalize first so neither mass (1e308 / 1e-320) nor coords (1e308) overflow
     w = m / m_max
     w_sum = float(np.sum(w))
-    center = (w @ X) / w_sum
+    p = w / w_sum
     lo = np.min(X, axis=0)
     hi = np.max(X, axis=0)
-    confined = bool(np.all(center >= lo - 1e-12) and np.all(center <= hi + 1e-12))
+    center = np.zeros(X.shape[1], dtype=np.float64)
+    for d in range(X.shape[1]):
+        with np.errstate(over="ignore", invalid="ignore"):
+            span = float(hi[d] - lo[d])
+        if math.isfinite(span):
+            center[d] = lo[d] + float(np.sum(p * (X[:, d] - lo[d])))
+        else:
+            cscale = float(np.max(np.abs(X[:, d])))
+            center[d] = float(np.sum(p * (X[:, d] / cscale))) * cscale if cscale > 0.0 else 0.0
+    tols = np.array([1e-12 * max(1.0, abs(float(lo[d])), abs(float(hi[d]))) for d in range(X.shape[1])], dtype=np.float64)
+    confined = bool(np.all(np.isfinite(center)) and np.all(center >= lo - tols) and np.all(center <= hi + tols))
     with np.errstate(over="ignore"):
         raw_total = float(np.sum(m))
-    total_mass_out: float | str = round(raw_total, 10) if math.isfinite(raw_total) else "overflow_gt_float64_max"
+    if not math.isfinite(raw_total):
+        total_mass_out: float | str = "overflow_gt_float64_max"
+    else:
+        total_mass_out = round(raw_total, 10) if raw_total == 0.0 or abs(raw_total) >= 1e-9 else raw_total
+
+    def _fmt(v: float) -> float:
+        return round(v, 10) if v == 0.0 or abs(v) >= 1e-9 else v
+
     return {
         "total_mass": total_mass_out,
-        "barycenter": [round(float(v), 10) for v in center],
-        "convex_hull_lo": [round(float(v), 10) for v in lo],
-        "convex_hull_hi": [round(float(v), 10) for v in hi],
+        "barycenter": [_fmt(float(v)) for v in center],
+        "convex_hull_lo": [_fmt(float(v)) for v in lo],
+        "convex_hull_hi": [_fmt(float(v)) for v in hi],
         "confined": confined,
     }
 
@@ -266,14 +494,20 @@ def gauge_transform_conn_int(
 
 def cap_min_lipschitz(dist_vals: Sequence[int], horizon: int) -> Dict[str, Any]:
     """Horizon-truncated non-negative field (`Xinghan-Project/arithmetic/lean/Truncate.lean`)."""
-    if int(horizon) < 0:
-        raise ValueError("horizon must be non-negative")
-    capped = [min(int(v), int(horizon)) for v in dist_vals]
-    orig_lip = max((abs(int(dist_vals[i]) - int(dist_vals[i + 1])) for i in range(max(0, len(dist_vals) - 1))), default=0)
+    if not _is_int_nonbool(horizon) or int(horizon) < 0:
+        raise ValueError("horizon must be a non-bool non-negative integer")
+    h_int = int(horizon)
+    vals_int: List[int] = []
+    for v in dist_vals:
+        if not _is_int_nonbool(v) or int(v) < 0:
+            raise ValueError("dist_vals must contain only non-bool non-negative integers")
+        vals_int.append(int(v))
+    capped = [min(v, h_int) for v in vals_int]
+    orig_lip = max((abs(vals_int[i] - vals_int[i + 1]) for i in range(max(0, len(vals_int) - 1))), default=0)
     cap_lip = max((abs(capped[i] - capped[i + 1]) for i in range(max(0, len(capped) - 1))), default=0)
-    exact_inside = all(capped[i] == int(dist_vals[i]) for i in range(len(dist_vals)) if int(dist_vals[i]) <= horizon)
+    exact_inside = all(capped[i] == vals_int[i] for i in range(len(vals_int)) if vals_int[i] <= h_int)
     return {
-        "horizon": int(horizon),
+        "horizon": h_int,
         "capped": capped,
         "orig_max_edge_lip": orig_lip,
         "capped_max_edge_lip": cap_lip,
@@ -285,40 +519,38 @@ def cap_min_lipschitz(dist_vals: Sequence[int], horizon: int) -> Dict[str, Any]:
 def spherical_cap_area_fraction(dim: int, half_angle_deg: float, panels: int = 2000) -> float:
     """Exact fraction of surface area on `S^{dim-1}` inside a cap of half-angle `half_angle_deg`.
 
-    Computes `∫_0^θ sin^{d-2}(t) dt / (√π * Γ((d-1)/2) / Γ(d/2))` in log-space using composite
-    Simpson's rule so high dimensions (`d = 100+`) remain free of overflow/underflow.
+    Uses the exact regularized incomplete beta relation
+    `F(d, θ) = 0.5 * I_{sin²θ}((d - 1)/2, 1/2)` (for `θ ≤ π/2`, extended by symmetry to `π`),
+    avoiding high-dimensional quadrature peak under-resolution and cancellation near `θ = 0`.
+    The `panels` parameter is kept and validated for API compatibility.
     """
-    if dim < 2:
-        raise ValueError("dim must be >= 2")
-    theta = math.radians(half_angle_deg)
-    if theta <= 0.0:
+    if isinstance(dim, bool) or not isinstance(dim, int) or dim < 2:
+        raise ValueError("dim must be an integer >= 2")
+    if isinstance(panels, bool) or not isinstance(panels, int) or panels < 2:
+        raise ValueError("panels must be an integer >= 2")
+    if isinstance(half_angle_deg, bool) or not isinstance(half_angle_deg, (int, float)):
+        raise ValueError("half_angle_deg must be a real number")
+    deg = float(half_angle_deg)
+    if not math.isfinite(deg):
+        raise ValueError("half_angle_deg must be finite")
+    if deg <= 0.0:
         return 0.0
-    if theta >= math.pi:
+    if deg >= 180.0:
         return 1.0
+    theta = math.radians(deg)
     if dim == 3:
-        return 0.5 * (1.0 - math.cos(theta))
-    if panels % 2 == 1:
-        panels += 1
-    p = dim - 2
-    log_denom = 0.5 * math.log(math.pi) + math.lgamma(0.5 * (dim - 1)) - math.lgamma(0.5 * dim)
-    h = theta / panels
-    # Shift integrand by its max log value `p * log(sin(theta))` (for theta <= pi/2) for stability
-    max_sin = 1.0 if theta >= 0.5 * math.pi else math.sin(theta)
-    log_peak = p * math.log(max(max_sin, 1e-300))
-
-    def _scaled(t: float) -> float:
-        s = math.sin(t)
-        if s <= 0.0:
-            return 0.0 if p > 0 else math.exp(-log_peak)
-        return math.exp(p * math.log(s) - log_peak)
-
-    acc = _scaled(0.0) + _scaled(theta)
-    for k in range(1, panels):
-        acc += (4.0 if k % 2 == 1 else 2.0) * _scaled(k * h)
-    integral_scaled = acc * h / 3.0
-    if integral_scaled <= 0.0:
-        return 0.0
-    return math.exp(math.log(integral_scaled) + log_peak - log_denom)
+        s_half = math.sin(0.5 * theta)
+        return min(1.0, max(0.0, s_half * s_half))
+    if dim == 2:
+        return min(1.0, max(0.0, theta / math.pi))
+    a = 0.5 * (dim - 1)
+    if theta == 0.5 * math.pi:
+        return 0.5
+    if theta < 0.5 * math.pi:
+        s = math.sin(theta)
+        return min(1.0, max(0.0, 0.5 * _regularized_beta_cf(a, 0.5, s * s)))
+    s = math.sin(math.pi - theta)
+    return min(1.0, max(0.0, 1.0 - 0.5 * _regularized_beta_cf(a, 0.5, s * s)))
 
 
 # ---------------------------------------------------------------------------
@@ -372,6 +604,10 @@ def run_dual_envelope_skyline_ascent(
         raise ValueError("barrier_sigma must be finite and strictly positive")
     if sat_sigma <= 0.0 or not math.isfinite(sat_sigma):
         raise ValueError("sat_sigma must be finite and strictly positive")
+    if barrier_weight < 0.0 or not math.isfinite(barrier_weight):
+        raise ValueError("barrier_weight must be finite and non-negative")
+    if sat_weight < 0.0 or not math.isfinite(sat_weight):
+        raise ValueError("sat_weight must be finite and non-negative")
 
     n = len(vals)
     if n == 0 or budget <= 0:
@@ -389,7 +625,11 @@ def run_dual_envelope_skyline_ascent(
     xs = np.arange(n, dtype=np.float64)
     base_field = heat_smooth_float(h, smooth_steps) if use_smoothing else h.copy()
     global_max = float(np.max(h))
-    median_h = float(np.median(h))
+    sorted_h = np.sort(h)
+    if n % 2 == 1:
+        median_h = float(sorted_h[n // 2])
+    else:
+        median_h = 0.5 * float(sorted_h[n // 2 - 1]) + 0.5 * float(sorted_h[n // 2])
 
     visited: List[int] = []
     rep_field = np.zeros(n, dtype=np.float64)
@@ -412,7 +652,7 @@ def run_dual_envelope_skyline_ascent(
         if h[cur] > best_h:
             best_h = float(h[cur])
             best_idx = cur
-        if steps_to_global is None and abs(best_h - global_max) <= 1e-9:
+        if steps_to_global is None and best_h == global_max:
             steps_to_global = t + 1
 
         if use_saturation and h[cur] >= median_h:
@@ -425,24 +665,17 @@ def run_dual_envelope_skyline_ascent(
 
         if use_skyline_launch:
             eff = base_field - rep_field
-            # Normalize base_field cleanly before integer chord test to prevent int overflow on huge magnitudes
-            span_val = float(np.max(base_field) - np.min(base_field))
-            scale = 10000.0 / span_val if span_val > 1e-12 else 1.0
-            offset = float(np.min(base_field))
-            scaled_base = [int(round((v - offset) * scale)) for v in base_field]
-            vis_bonus = np.zeros(n, dtype=np.float64)
-            for j in range(n):
-                if j != cur and is_unoccluded_int(scaled_base, cur, j):
-                    vis_bonus[j] = 0.5
+            vis_flags = _visible_from_float_sweep(base_field, cur)
+            vis_bonus = np.array([0.5 if (j != cur and vis_flags[j]) else 0.0 for j in range(n)], dtype=np.float64)
             cur = int(np.argmax(eff + vis_bonus))
         else:
             cur = best_idx
 
     return {
         "best_idx": best_idx,
-        "best_height": round(best_h, 6),
-        "global_max": round(global_max, 6),
-        "hit_global_peak": bool(abs(best_h - global_max) <= 1e-9),
+        "best_height": round(best_h, 6) if (best_h == 0.0 or abs(best_h) >= 1e-5) else best_h,
+        "global_max": round(global_max, 6) if (global_max == 0.0 or abs(global_max) >= 1e-5) else global_max,
+        "hit_global_peak": bool(best_h == global_max),
         "steps_to_global_peak": steps_to_global,
         "distinct_peaks_visited": len(set(visited)),
         "visited_sequence": visited,

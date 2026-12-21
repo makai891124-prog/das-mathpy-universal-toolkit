@@ -1,0 +1,132 @@
+{
+  "module": "M29_multidim_nonabelian_envelope",
+  "lean_theorems_literal_zero_axiom": 16,
+  "int_negative_slope_exclusion": {
+    "slope": "-2",
+    "intercept": "10",
+    "chord_val_at_p": "6",
+    "line_val_at_p": "6",
+    "strictly_below_chord": true,
+    "endpoints_majorize": true,
+    "excluded_from_supporting_line": true
+  },
+  "rat_half_slope_exclusion": {
+    "slope": "1/2",
+    "intercept": "0",
+    "chord_val_at_p": "1",
+    "line_val_at_p": "1",
+    "strictly_below_chord": true,
+    "endpoints_majorize": true,
+    "excluded_from_supporting_line": true
+  },
+  "two_dim_triangle_exclusion": {
+    "barycentric": [
+      "1/3",
+      "1/3",
+      "1/3"
+    ],
+    "in_simplex": true,
+    "chord_height_at_p": "3",
+    "plane_height_at_p": "3",
+    "strictly_below_triangle": true,
+    "plane_majorizes_vertices": true,
+    "excluded_by_plane": true
+  },
+  "q8_and_left_envelope": {
+    "q8_fwd_loop": [
+      1,
+      0,
+      0,
+      0
+    ],
+    "q8_rev_loop": [
+      -1,
+      0,
+      0,
+      0
+    ],
+    "q8_order_separated": true,
+    "euler_4sq_norm_mult_ok": true,
+    "pure_gauge_conj_invariant_ok": true,
+    "quat_left_gram_eq_norm_I4": true,
+    "quat_left_ring_hom_ok": true,
+    "octonion_left8_gram_eq_norm_I8": true,
+    "raw_octonion_assoc_holds": false
+  },
+  "affine_pair_noncomm": {
+    "ab": [
+      6,
+      11
+    ],
+    "ba": [
+      6,
+      8
+    ],
+    "order_separated": true,
+    "multiplicative_channel_commutes": true
+  },
+  "schur_min_energy": {
+    "exact_energy": "7/4",
+    "cauchy_schwarz_lb": "9/7",
+    "lb_holds": true,
+    "r27cube_sum_y": "9",
+    "r27cube_sum_y2": "585/16",
+    "r27cube_exact_144_over_65": "144/65",
+    "r27cube_matches_144_65": true,
+    "axis_swap_collapse_energy": "0",
+    "axis_swap_collapse_energy_provenance": "external_reference_value_from_Xinghan_Project_r27swap_not_computed_by_this_function",
+    "sample_layer_coeffs": [
+      "1/2",
+      "-1/4",
+      "1/8",
+      "-1/16"
+    ]
+  },
+  "signed_triangle_tight_witness": {
+    "feasible": true,
+    "p0": 3,
+    "odd_cycle_weight_bound": 3,
+    "bound_holds": true,
+    "tight": true
+  },
+  "discrete_abel_moment_dominance": {
+    "horizon": 5,
+    "mu_weights": [
+      -2,
+      -2,
+      0,
+      2,
+      2,
+      0
+    ],
+    "mu_sum": 0,
+    "single_crossing_pos": true,
+    "tau": 2,
+    "abel_identities_all_exact": true,
+    "moment_diffs_T_minus_U": {
+      "k=2": 0,
+      "k=3": 34,
+      "k=4": 288,
+      "k=5": 1858,
+      "k=6": 10800,
+      "k=7": 59554,
+      "k=8": 318528
+    },
+    "all_higher_moments_strictly_pos": true
+  },
+  "speculative_drop_bias": {
+    "p": "3/10",
+    "shifted_draft_prob": "51/100",
+    "tv_bias": "21/100",
+    "exact_identity_holds": true,
+    "strictly_positive": true
+  },
+  "gauge_covariance": {
+    "mechanical_before": 4,
+    "mechanical_after": 4,
+    "mechanical_invariant": true,
+    "canonical_shifted": true
+  },
+  "passed": true,
+  "receipt_sha256": "c01166e19bf268ee081a730f5caf9ecbf12d70e13dfcacd84fa47b3df0a569b8"
+}

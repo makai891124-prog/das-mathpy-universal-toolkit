@@ -1,0 +1,79 @@
+{
+  "schema_version": "m29_5agent_adversarial_audit_v1",
+  "toolkit_version": "0.7.0",
+  "branch": "feat/m29-multidim-nonabelian-envelope",
+  "audited_utc": "2026-12-20T23:46:40Z",
+  "review_disclaimer": "Performed by 5 independent read-only subagent contexts running the same model family; NOT equivalent to external human peer review.",
+  "final_status": "5/5 PASS (0 Critical, 0 Moderate)",
+  "lean_receipt": {
+    "lean_version": "4.36.0",
+    "lean_files": 25,
+    "m08_theorems": 35,
+    "m19_theorems": 137,
+    "m24_to_m29_literal_zero_axiom": 59,
+    "overall_literal_zero_axiom": 70,
+    "m28_literal_zero_axiom": 15,
+    "m29_literal_zero_axiom": 16,
+    "leanchecker_fresh_m08_exit": 0,
+    "leanchecker_fresh_m19_exit": 0
+  },
+  "python_receipts": {
+    "m29_benchmarks_sha256": "c01166e19bf268ee081a730f5caf9ecbf12d70e13dfcacd84fa47b3df0a569b8",
+    "v070_28_engines_sha256": "84b0372baf445a28b5ad9c46afafd28c4155634fd61268c33ddd10916a79b57b",
+    "m28_benchmarks_sha256": "1e6eacf09b8319d1c166b3c63e604324ac92e1f5de9c5b5347756d10c3e3eb11",
+    "unittest_passed": "35/35 OK"
+  },
+  "auditors": [
+    {
+      "id": 1,
+      "role": "Cycle2 Lean Kernel & OMA Guard Auditor",
+      "subagent_id": "a3acedcbe43c2a2a019b100a8d991c1c",
+      "rounds": [
+        {"round": 1, "verdict": "FAIL", "critical": 3, "moderate": 1, "note": "M28/M29/M19 Lean verified; OMA Guard bypasses + M29 Thm 10 docstring"},
+        {"round": 2, "verdict": "FAIL", "critical": 2, "moderate": 1, "note": "M29 Thms 9-13 fixed; OMA Guard import Lean/Lake + addDeclCore + s! interpolation"},
+        {"round": 3, "verdict": "FAIL", "critical": 0, "moderate": 2, "note": "Separate Cand.olean driver & stack lexer rock-solid; newline/guillemet import/namespace regexes"},
+        {"round": 4, "verdict": "PASS", "critical": 0, "moderate": 0, "note": "All findings closed; 2 non-blocking minor notes"}
+      ],
+      "final_verdict": "PASS"
+    },
+    {
+      "id": 2,
+      "role": "Cycle2 Pure Math & Duality Breaker",
+      "subagent_id": "39b4e7954855b545059e32f0e7ba8d7a",
+      "rounds": [
+        {"round": 1, "verdict": "FAIL", "critical": 0, "moderate": 2, "note": "All 16 Lean thms sound; Thms 10 & 11-13 docstring/report scope overstatement + AxisSwap 0 provenance"},
+        {"round": 2, "verdict": "PASS", "critical": 0, "moderate": 0, "note": "All Moderate + Minor fixes verified live; 35/35 OK"}
+      ],
+      "final_verdict": "PASS"
+    },
+    {
+      "id": 3,
+      "role": "Cycle2 Python & Alignment Auditor",
+      "subagent_id": "b2361bbdc15e7b8c7e255e562c793129",
+      "rounds": [
+        {"round": 1, "verdict": "FAIL", "critical": 2, "moderate": 2, "note": "M28 spherical_cap panels/clamping; orchestrator signature_alignment_v2 C1/C2/M1"},
+        {"round": 2, "verdict": "PASS", "critical": 0, "moderate": 0, "note": "All C1/C2/M1/M2/m1-m5 closed; 35/35 toolkit & 11/11 orchestrator OK"}
+      ],
+      "final_verdict": "PASS"
+    },
+    {
+      "id": 4,
+      "role": "Cycle2 29-Repo & Epistemic Auditor",
+      "subagent_id": "597a638303831a38049d353518be3055",
+      "rounds": [
+        {"round": 1, "verdict": "FAIL", "critical": 0, "moderate": 3, "note": "29/29 live SHAs exact; ablation table ref label, pending PR wording, EvolutionGovernanceNoGo attribution"},
+        {"round": 2, "verdict": "PASS", "critical": 0, "moderate": 0, "note": "All Moderate + 6 Minor closed; all SHAs match verbatim"}
+      ],
+      "final_verdict": "PASS"
+    },
+    {
+      "id": 5,
+      "role": "Cycle2 Hygiene & Release Auditor",
+      "subagent_id": "f052a6a5f24a6376e4dc23bc88a51860",
+      "rounds": [
+        {"round": 1, "verdict": "PASS", "critical": 0, "moderate": 0, "note": "PR #2 clean:true; 0 hits in M29 files; protected repos/files untouched; 63/63 links valid"}
+      ],
+      "final_verdict": "PASS"
+    }
+  ]
+}

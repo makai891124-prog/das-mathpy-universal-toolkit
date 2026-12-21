@@ -1,10 +1,11 @@
-"""Unified AGI Mathematical Meta-Orchestrator & CLI Entrypoint (v0.9.0 — Cognitive Core).
+"""Unified AGI Mathematical Meta-Orchestrator & CLI Entrypoint (v0.10.0 — Cognitive Core).
 
-Orchestrates ALL 30 unconditionally Lean 4.36.0 / first-principles mathematical, holographic,
+Orchestrates ALL 31 unconditionally Lean 4.36.0 / first-principles mathematical, holographic,
 adelic, obstruction-forcing, arithmetic-LTE, dual-envelope skyline, multi-dim non-abelian Q8
 holonomy, general odd-cycle strong duality, all-order Abel dichotomy, octonion Degen 8-square,
-sedenion Moufang failure, non-commutative Mat2Z delta/fold, Bloch/QEC, 9 newly harvested repo
-invariants, and cognitive-core structural mapping engines (`M01`–`M07`, `M09`–`M18`, `M20`–`M31` +
+universal CD3 alternativity, sedenion Moufang failure, non-commutative Mat2Z/Mat3Z delta/fold,
+T-step speculative Markov drift, Bloch/QEC, 29/29 GitHub account synergy invariants, and
+cognitive-core structural mapping engines (`M01`–`M07`, `M09`–`M18`, `M20`–`M32` +
 `StructuralMorphismMapper`) with deterministic round-trip SHA-256 receipts.
 """
 
@@ -37,6 +38,7 @@ from .logic_memory_barriers import benchmark_logic_memory_barriers
 from .m29_multidim_nonabelian_envelope import benchmark_m29_multidim_nonabelian_envelope
 from .m30_general_oddcycle_abel_octonion import benchmark_m30_general_oddcycle_abel_octonion
 from .m31_noncomm_delta_moufang_bloch_budget import benchmark_m31_noncomm_delta_moufang_bloch_budget
+from .m32_oct_left_alt_mat3_markov_spec_29repo import benchmark_m32_oct_left_alt_mat3_markov_spec_29repo
 from .meta_unification import benchmark_meta_unification_engine
 from .number_theory import benchmark_number_theory_engine
 from .operator_algebras import benchmark_operator_algebras_engine
@@ -55,7 +57,7 @@ from .wavefront_ci_dag import benchmark_wavefront_ci_engine
 
 
 def run_all_toolkit_verifications() -> Dict[str, Any]:
-    """Execute all 30 cognitive-core mathematical structure engines and emit a deterministic SHA-256 receipt."""
+    """Execute all 31 cognitive-core mathematical structure engines and emit a deterministic SHA-256 receipt."""
     t0 = time.perf_counter()
     results: Dict[str, Any] = {
         "M01_tensor_bilinear_rank": benchmark_tensor_rank_engine(),
@@ -93,6 +95,7 @@ def run_all_toolkit_verifications() -> Dict[str, Any]:
         "M29_multidim_nonabelian_envelope": benchmark_m29_multidim_nonabelian_envelope(),
         "M30_general_oddcycle_abel_octonion": benchmark_m30_general_oddcycle_abel_octonion(),
         "M31_noncomm_delta_moufang_bloch_budget": benchmark_m31_noncomm_delta_moufang_bloch_budget(),
+        "M32_oct_left_alt_mat3_markov_spec_29repo": benchmark_m32_oct_left_alt_mat3_markov_spec_29repo(),
     }
     m2 = results["M02_coboundary_and_ramanujan"]
     m2["passed"] = all(
@@ -101,7 +104,8 @@ def run_all_toolkit_verifications() -> Dict[str, Any]:
     )
 
     all_passed = all(v["passed"] for v in results.values())
-    core_29_keys = [k for k in results.keys() if k != "M31_noncomm_delta_moufang_bloch_budget"]
+    core_30_keys = [k for k in results.keys() if k != "M32_oct_left_alt_mat3_markov_spec_29repo"]
+    core_29_keys = [k for k in core_30_keys if k != "M31_noncomm_delta_moufang_bloch_budget"]
     core_28_keys = [k for k in core_29_keys if k != "M30_general_oddcycle_abel_octonion"]
     core_27_keys = [
         k for k in core_28_keys
@@ -117,18 +121,19 @@ def run_all_toolkit_verifications() -> Dict[str, Any]:
     ]
     core_17_keys = [
         k for k in results.keys()
-        if not k.startswith(("M20_", "M21_", "M22_", "M23_", "M24_", "M25_", "M26_", "M27_", "M28_", "M29_", "M30_", "M31_"))
+        if not k.startswith(("M20_", "M21_", "M22_", "M23_", "M24_", "M25_", "M26_", "M27_", "M28_", "M29_", "M30_", "M31_", "M32_"))
     ]
     core_21_keys = [
         k for k in results.keys()
-        if not k.startswith(("M24_", "M25_", "M26_", "M27_", "M28_", "M29_", "M30_", "M31_"))
+        if not k.startswith(("M24_", "M25_", "M26_", "M27_", "M28_", "M29_", "M30_", "M31_", "M32_"))
     ]
     payload = json.dumps(results, sort_keys=True).encode("utf-8")
     return {
-        "toolkit_version": "0.9.0",
+        "toolkit_version": "0.10.0",
         "generated_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
         "total_engines": len(results),
-        "all_30_engines_passed": all_passed,
+        "all_31_engines_passed": all_passed,
+        "all_30_engines_passed": all(results[k]["passed"] for k in core_30_keys),
         "all_29_engines_passed": all(results[k]["passed"] for k in core_29_keys),
         "all_28_engines_passed": all(results[k]["passed"] for k in core_28_keys),
         "all_27_engines_passed": all(results[k]["passed"] for k in core_27_keys),
@@ -157,11 +162,11 @@ def run_all_toolkit_verifications() -> Dict[str, Any]:
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(
         prog="das_math_toolkit",
-        description="DAS-MathPy Full-Spectrum Cognitive-Core Mathematical Structure Toolkit v0.9.0",
+        description="DAS-MathPy Full-Spectrum Cognitive-Core Mathematical Structure Toolkit v0.10.0",
     )
     sub = parser.add_subparsers(dest="cmd", required=True)
-    sub.add_parser("bench-all", help="Run all 30 verified mathematical structure engines and print JSON receipt")
-    sub.add_parser("audit-lean", help="Build and leanchecker --fresh verify all 27 Lean 4.36.0 toolkit modules (175 theorems)")
+    sub.add_parser("bench-all", help="Run all 31 verified mathematical structure engines and print JSON receipt")
+    sub.add_parser("audit-lean", help="Build and leanchecker --fresh verify all 28 Lean 4.36.0 toolkit modules (189 theorems)")
     map_p = sub.add_parser("map-problem", help="Map a math or physics problem statement onto cognitive-core modules")
     map_p.add_argument("--id", default="adhoc_query")
     map_p.add_argument("--text", required=True)
@@ -170,7 +175,7 @@ def main(argv=None) -> int:
     if args.cmd == "bench-all":
         res = run_all_toolkit_verifications()
         print(json.dumps(res, indent=2, ensure_ascii=False))
-        return 0 if res["all_30_engines_passed"] else 1
+        return 0 if res["all_31_engines_passed"] else 1
     if args.cmd == "map-problem":
         mapped = map_problem_to_core_modules(problem_id=args.id, description=args.text)
         print(json.dumps(mapped, indent=2, ensure_ascii=False))

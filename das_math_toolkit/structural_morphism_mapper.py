@@ -1,15 +1,15 @@
-"""M27-Meta / Cognitive-Core Structural Morphism Mapper & Cross-Domain Transfer Engine (v0.9.0).
+"""M27-Meta / Cognitive-Core Structural Morphism Mapper & Cross-Domain Transfer Engine (v0.10.0).
 
 Turns `das-mathpy-universal-toolkit` from a static library into an active mathematical
 cognitive core capable of:
   1. Extracting a deterministic 7-dimensional Canonical Structural Signature from any
      formal Lean statement, mathematical conjecture, or theoretical physics theorem;
-  2. Mapping problems to optimal core modules (`M01`–`M18`, `M20`–`M31`) via functorial
+  2. Mapping problems to optimal core modules (`M01`–`M18`, `M20`–`M32`) via functorial
      resonance and computing explicit per-axis Structural Gap Vectors;
   3. Discovering cross-domain transfer hypotheses (Math <-> Theoretical Physics,
      Number Theory <-> Gauge/QFT, Hat Quasicrystal Holography <-> HQEC/Spin Glass)
      from BOTH successful proofs AND diagnosed obstruction/failure contours;
-  4. Synthesizing next-generation tool expansion blueprints (`M32+`) directly from
+  4. Synthesizing next-generation tool expansion blueprints (`M33+`) directly from
      empirical failure/gap contours.
 
 Zero external dependencies (Python standard library only); deterministic SHA-256 receipts.
@@ -51,7 +51,7 @@ class CoreModuleProfile:
     lean_module: str
 
 
-# All 29 module profiles covering 30 verified engines (`M01`–`M07`, `M09`–`M18`, `M20`–`M31`; `M27` maps to 2 engines, `M08` legacy excluded).
+# All 30 module profiles covering 31 verified engines (`M01`–`M07`, `M09`–`M18`, `M20`–`M32`; `M27` maps to 2 engines, `M08` legacy excluded).
 CORE_MODULE_PROFILES: Tuple[CoreModuleProfile, ...] = (
     CoreModuleProfile(
         module_id="M01",
@@ -372,6 +372,17 @@ CORE_MODULE_PROFILES: Tuple[CoreModuleProfile, ...] = (
         transfer_domains=("noncommutative_operator_folding", "quantum_error_correction", "group_equivariant_metric_averaging", "pauli_propagation_truncation", "speculative_decoding_bias"),
         lean_module="M31_NonCommDeltaMoufangBlochAndBudgetCore",
     ),
+    CoreModuleProfile(
+        module_id="M32",
+        name="UniversalOctAltMat3MarkovSpecAnd29RepoCore",
+        discipline="Universal_Alternativity_Mat3_Markov_29Repo_Synergy",
+        signature=(0.91, 0.89, 0.78, 0.82, 0.96, 0.95, 1.00),
+        input_premises=("octonion_cd3_universal", "mat3_noncomm_delta_operator", "speculative_markov_tstep_chain", "dirac_ratio_and_taylor_radius", "zsqrt5_icosahedral_frame", "mahler_polar_volume_r27"),
+        output_invariants=("cd3_left_right_alternativity_universal", "mat3_intertwining_fold_telescoping", "speculative_tstep_drift_and_monotone", "dirac_sup_one_and_taylor_x4", "icosahedral_spherical_5design_43_300", "mahler_8_vs_27_4", "r27_axis_swap_energy_collapse"),
+        obstruction_boundaries=("dirac_no_uniform_contraction_lt_1", "taylor_diverges_at_p_2mc", "euler_char_insufficient_for_collapse", "rank1_quat_proj_z2_sign_collision"),
+        transfer_domains=("hypercomplex_alternativity", "3d_noncomm_operator_folding", "markov_speculative_convergence", "spherical_design_bloch_frames", "convex_mahler_polar_duality"),
+        lean_module="M32_UniversalOctAltMat3MarkovSpecAnd29RepoCore",
+    ),
 )
 
 PROFILE_BY_ID: Dict[str, CoreModuleProfile] = {p.module_id: p for p in CORE_MODULE_PROFILES}
@@ -494,7 +505,7 @@ def map_problem_to_core_modules(
     lean_statement: str = "",
     top_k: int = 5,
 ) -> Dict[str, Any]:
-    """Map a mathematical or physical problem to the cognitive core (`M01`–`M31`) and compute Gap Vector."""
+    """Map a mathematical or physical problem to the cognitive core (`M01`–`M32`) and compute Gap Vector."""
     sig = extract_structural_signature(description, tags=tags, lean_statement=lean_statement)
     q_vec = sig["vector"]
     combined_lower = f"{description} {' '.join(tags or ())} {lean_statement}".lower()
@@ -661,7 +672,7 @@ def detect_cross_domain_transfers(
 
 
 def synthesize_expansion_blueprint(gap_records: Sequence[Mapping[str, Any]]) -> Dict[str, Any]:
-    """Aggregate empirical gap vectors (successes + failures) to propose next core module M29+."""
+    """Aggregate empirical gap vectors (successes + failures) to propose next core module M33+."""
     axis_pressure = {axis: 0.0 for axis in STRUCTURAL_AXES}
     outcome_counts: Dict[str, int] = {}
     contributing_ids: List[str] = []

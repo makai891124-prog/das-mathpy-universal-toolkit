@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "das-mathpy-universal-toolkit"
-version = "0.8.0"
-description = "Full-spectrum 17-discipline + M20-M30 Cognitive-Core (incl. General Odd-Cycle Strong Duality, All-Order Abel Dichotomy, Octonion L8/Sedenion CD4 & 9 Cross-Repo Invariants from 8 Repos): 26 zero-import Lean 4.36.0 files (157 headline theorems, 79 literal [] in M24-M30, 90 overall) + 29 Python/CUDA engines"
+version = "0.9.0"
+description = "Full-spectrum 17-discipline + M20-M31 Cognitive-Core (incl. Non-Commutative Mat2Z Delta/Fold, Budget Trace, Degen 8-Square, Sedenion Moufang, Bloch/QEC & 9 Newly Harvested Repo Invariants): 27 zero-import Lean 4.36.0 files (175 headline theorems, 97 literal [] in M24-M31, 108 overall) + 30 Python/CUDA engines"
 readme = "README.md"
 license = {text = "MIT"}
 requires-python = ">=3.10"

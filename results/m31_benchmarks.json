@@ -1,0 +1,137 @@
+{
+  "module": "M31_NonCommDeltaMoufangBlochAndBudgetCore",
+  "version": "0.9.0",
+  "lean_theorems": 18,
+  "literal_zero_axiom": true,
+  "passed": true,
+  "receipt_sha256": "4af612934043fc079f390e664f04fbf0787414f00b71b1edfb63afa1400df09f",
+  "checks": {
+    "thm01_mat2_delta_contract": {
+      "mv": [
+        14,
+        -7
+      ],
+      "mv_norm_sq": 245,
+      "rhs_norm_sq": 245,
+      "kv_dot": 1,
+      "identity_holds": true,
+      "passed": true
+    },
+    "thm01_mat2_delta_amp": {
+      "mv": [
+        -4,
+        -1
+      ],
+      "mv_norm_sq": 17,
+      "rhs_norm_sq": 17,
+      "kv_dot": 3,
+      "identity_holds": true,
+      "passed": true
+    },
+    "thm01_mat2_delta_ortho": {
+      "mv": [
+        -6,
+        3
+      ],
+      "mv_norm_sq": 45,
+      "rhs_norm_sq": 45,
+      "kv_dot": 0,
+      "identity_holds": true,
+      "passed": true
+    },
+    "thm02_mat2_intertwining_fold": {
+      "n": 4,
+      "lhs": [
+        -17,
+        26,
+        -19,
+        11
+      ],
+      "fold_err": [
+        -17,
+        26,
+        -19,
+        11
+      ],
+      "defect": [
+        -3,
+        4,
+        -1,
+        -1
+      ],
+      "passed": true
+    },
+    "thm03_mat2_noncomm_fold_sep": {
+      "defect": [
+        0,
+        0,
+        -1,
+        0
+      ],
+      "lhs2": [
+        -1,
+        0,
+        -3,
+        0
+      ],
+      "naive2": [
+        2,
+        -3,
+        0,
+        -3
+      ],
+      "fold_matches": true,
+      "passed": true
+    },
+    "thm04_budget_trace_invariant": {
+      "cap": 100,
+      "spent": 30,
+      "reserved": 40,
+      "total_committed": 70,
+      "accepted": 4,
+      "rejected": 3,
+      "monotone_spent": true,
+      "passed": true
+    },
+    "thm05_octonion_degen_8square": {
+      "lhs_norm": 864,
+      "rhs_norm": 864,
+      "passed": true
+    },
+    "thm06_sedenion_cd4_moufang_failure": {
+      "moufang_L_hi_hi_y": 1,
+      "moufang_R_hi_hi_y": -1,
+      "left_alt_L_hi_hi_z": 0,
+      "left_alt_R_hi_hi_z": -2,
+      "cd3_moufang_witness": true,
+      "cd3_left_alt_witness": true,
+      "passed": true
+    },
+    "thm07_09_qec_bloch_d3_peq": {
+      "bloch_identity_holds": true,
+      "bloch_iff_holds": true,
+      "d3_crossterm_at_1": -2,
+      "d3_at_one_third": "7/27",
+      "trace_X": -1,
+      "trace_Z": -1,
+      "p_eq_num": 4,
+      "cptp_both": true,
+      "passed": true
+    },
+    "thm10_18_h2q_and_frontier": {
+      "z2_constant_not_group": true,
+      "z2_metric_avg_invariance": true,
+      "kronecker_sum8_det": 4096,
+      "amp_inflation_ok": true,
+      "pauli_l1_vs_l2_sq": [
+        "1",
+        "1/1024"
+      ],
+      "pauli_dir_sep_ok": true,
+      "quotient_collision_cap_ok": true,
+      "mobius_global_sections": 0,
+      "speculative_drift_ok": true,
+      "passed": true
+    }
+  }
+}

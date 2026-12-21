@@ -27,13 +27,14 @@ import M32_UniversalOctAltMat3MarkovSpecAnd29RepoCore
 import M33_OctMoufangMatNMathpyTop4AndRealAbelCore
 import M34_Thorp8MahlerDualAndMathpyQ6To15Core
 import M35_FalseSharingAdaptiveMathpyQ16To25Core
+import M36_LifetimePinningMathpyQ26To30Core
 
 /-!
 # M19_UnifiedFullMetaAudit.lean
 
 Full-spectrum zero-axiom kernel meta-auditor importing ALL **16 domain modules** (`M01`–`M07`,
 `M09`–`M17`, covering all 17 mathematical disciplines of `mathpy` without discrimination), the
-**Higher-Abstraction Unifying Meta-Layer (`M18`)**, PLUS the **Phase 8–17 Cognitive-Core Expansion
+**Higher-Abstraction Unifying Meta-Layer (`M18`)**, PLUS the **Phase 8–18 Cognitive-Core Expansion
 Modules (`M24` Hat Monotile Holography, `M25` ATG Adelic Tensor Core, `M26` COTG Obstruction-Forcing
 Bridge, `M27` Arithmetic Invariant Jump & LTE Certifier, `M28` Dual-Envelope Peak-Skyline &
 Potential-Connection Field, `M29` Multi-Dimensional Dual Envelope, Non-Abelian `Q₈` Holonomy,
@@ -51,10 +52,14 @@ Polar-Dual Pair & Submultiplicativity, `mathpy` `#6–#15` Finite Cores `134/113
 Quarter-Int `FSG` Abel, `T`-Step `Vec_n` Contraction & No-Flush Dominance,
 `M35` False-Sharing Chunk Lifetime Coupling & Adaptive Flush Threshold `θ`, Grothendieck-`ZInt`
 `mathpy` `#16–#25` Finite Cores `126/229/017/218/260`, Two-Sided `2^R` Thorp Bijection,
-Strict Mahler Submultiplicativity, All-`m ≥ 1` Eighth-Int `FSG` Abel Separation,
-Inhomogeneous `T`-Step `Vec_n` Contraction & List Cauchy–Schwarz / Welch Bound)** (= 29 active
-core modules; 31 Lean files total including `M08` and `M19`) — **226 unconditional headline theorems total**
-(including **148 literal zero-axiom `[]`** theorems in `M24`–`M35`, and **159 literal `[]`** overall) —
+Strict Mahler Submultiplicativity & Simplex Ratio, All-`m ≥ 1` Eighth-Int `FSG` Abel Separation,
+Inhomogeneous `T`-Step `Vec_n` Contraction & List Cauchy–Schwarz / Welch Bound,
+`M36` Lifetime-Aware Chunk Pinning Gap Bound & Fine Rational `θ` Chain, `mathpy` `#26–#30`
+Finite Cores `261/280/287/295/317`, All-`m ≥ 1` Sixteenth-Int `FSG` Abel Separation (`m=32` exact 0),
+Universal Mahler Central-Binomial Sandwich & Recurrence, Deck-Level `2^{r+1}` Thorp Involution,
+Arbitrary-Dim `VecN` Lyapunov + `BudgetOp` Trace & Tetrahedral Welch Tight Frame)** (= 30 active
+core modules; 32 Lean files total including `M08` and `M19`) — **238 unconditional headline theorems total**
+(including **160 literal zero-axiom `[]`** theorems in `M24`–`M36`, and **171 literal `[]`** overall) —
 and printing `#print axioms` on EVERY SINGLE ONE so `lake clean && lake build` +
 `lake env leanchecker --fresh M19_UnifiedFullMetaAudit` cryptographically certifies:
 - ZERO external dependencies (`Mathlib`-free);
@@ -345,3 +350,17 @@ and printing `#print axioms` on EVERY SINGLE ONE so `lake clean && lake build` +
 #print axioms DAS.MathToolkit.M35.fsg_abel_eighth_int_exponent_sep
 #print axioms DAS.MathToolkit.M35.vec_n_inhom_contraction_t_step
 #print axioms DAS.MathToolkit.M35.welch_bound_gram_cauchy_schwarz_and_sic
+
+-- M36: Lifetime-Aware Chunk Pinning, Fine Rational θ Chain, mathpy #26-#30 Cores (261/280/287/295/317), Sixteenth-Int FSG Abel, Mahler Central Binom, Thorp 2^{r+1} Deck, VecN Lyapunov+Budget & Tetrahedral Welch ETF (12 theorems, literal [])
+#print axioms DAS.MathToolkit.M36.lifetime_pinning_gap_bound
+#print axioms DAS.MathToolkit.M36.fine_theta_monotone_interpolation
+#print axioms DAS.MathToolkit.M36.mathpy_261_anderson_finite_disorder_gershgorin
+#print axioms DAS.MathToolkit.M36.mathpy_280_voa_conformal_mobius_sl2z_core
+#print axioms DAS.MathToolkit.M36.mathpy_287_free_group_reduced_word_trace_core
+#print axioms DAS.MathToolkit.M36.mathpy_295_kadison_ringrose_hochschild_m2_core
+#print axioms DAS.MathToolkit.M36.mathpy_317_thomason_globular_nerve_core
+#print axioms DAS.MathToolkit.M36.fsg_abel_sixteenth_int_exponent_sep
+#print axioms DAS.MathToolkit.M36.mahler_central_binom_and_product_bounds
+#print axioms DAS.MathToolkit.M36.thorp_2powr_deck_bit_involution_and_conservation
+#print axioms DAS.MathToolkit.M36.vec_n_lyapunov_amortized_budget_envelope
+#print axioms DAS.MathToolkit.M36.welch_tetrahedral_exact_tight_frame

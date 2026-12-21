@@ -1,7 +1,7 @@
-# Lean 4.36.0 Full Zero-Import Audit Receipt (31 files, 226 headline theorems, 148 literal [] in M24-M35, 159 literal [] overall)
+# Lean 4.36.0 Full Zero-Import Audit Receipt (32 files, 238 headline theorems, 160 literal [] in M24-M36, 171 literal [] overall)
 Lean toolchain: Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
 Build command: lake build && lake env leanchecker --fresh M08_UnifiedMetaAudit && lake env leanchecker --fresh M19_UnifiedFullMetaAudit
-Build summary: Build completed successfully (65 jobs). (exit code: 0)
+Build summary: Build completed successfully (67 jobs). (exit code: 0)
 
 ## M08_UnifiedMetaAudit (35 theorems)
 info: M08_UnifiedMetaAudit.lean:22:0: 'DAS.MathToolkit.M01.karatsuba_complex_3mul' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -42,232 +42,248 @@ info: M08_UnifiedMetaAudit.lean:68:0: 'DAS.MathToolkit.M07.prime_valuation_mul_a
 
 leanchecker --fresh M08_UnifiedMetaAudit exit code: 0
 
-## M19_UnifiedFullMetaAudit (226 theorems; 148 literal [] in M24-M35; 159 literal [] overall)
-info: M19_UnifiedFullMetaAudit.lean:66:0: 'DAS.MathToolkit.M01.karatsuba_complex_3mul' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: M19_UnifiedFullMetaAudit.lean:67:0: 'DAS.MathToolkit.M01.strassen_2x2_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: M19_UnifiedFullMetaAudit.lean:68:0: 'DAS.MathToolkit.M01.quat_8mul_doubled_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: M19_UnifiedFullMetaAudit.lean:69:0: 'DAS.MathToolkit.M01.bilinear_rank_retraction' depends on axioms: [propext, Quot.sound]
-info: M19_UnifiedFullMetaAudit.lean:70:0: 'DAS.MathToolkit.M01.bilinear_rank_kronecker' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: M19_UnifiedFullMetaAudit.lean:71:0: 'DAS.MathToolkit.M01.strassen_pow_lt_naive' depends on axioms: [propext, Quot.sound]
-info: M19_UnifiedFullMetaAudit.lean:74:0: 'DAS.MathToolkit.M02.d1_comp_d0_eq_zero' does not depend on any axioms
-info: M19_UnifiedFullMetaAudit.lean:75:0: 'DAS.MathToolkit.M02.k4_exact_h1_zero' depends on axioms: [propext]
-info: M19_UnifiedFullMetaAudit.lean:76:0: 'DAS.MathToolkit.M02.k4_exact_sharp_coboundary_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: M19_UnifiedFullMetaAudit.lean:77:0: 'DAS.MathToolkit.M02.inconsistent_evidence_triggers_at_least_two_triangles' depends on axioms: [propext]
-info: M19_UnifiedFullMetaAudit.lean:78:0: 'DAS.MathToolkit.M02.two_lift_regular_nonisomorphic' does not depend on any axioms
-info: M19_UnifiedFullMetaAudit.lean:81:0: 'DAS.MathToolkit.M03.walsh3_orthogonality' does not depend on any axioms
-info: M19_UnifiedFullMetaAudit.lean:82:0: 'DAS.MathToolkit.M03.walsh3_inversion' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: M19_UnifiedFullMetaAudit.lean:83:0: 'DAS.MathToolkit.M03.walsh3_parseval' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: M19_UnifiedFullMetaAudit.lean:84:0: 'DAS.MathToolkit.M03.dictator_vs_parity_spectral_separation' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: M19_UnifiedFullMetaAudit.lean:85:0: 'DAS.MathToolkit.M03.degree1_energy_le_64' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: M19_UnifiedFullMetaAudit.lean:88:0: 'DAS.MathToolkit.M04.dot_matVec_eq_dot_matTVec' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: M19_UnifiedFullMetaAudit.lean:89:0: 'DAS.MathToolkit.M04.lp_weak_duality' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: M19_UnifiedFullMetaAudit.lean:90:0: 'DAS.MathToolkit.M04.farkas_certificate_refutes_feasibility' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: M19_UnifiedFullMetaAudit.lean:91:0: 'DAS.MathToolkit.M04.primal_dual_zero_gap_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: M19_UnifiedFullMetaAudit.lean:94:0: 'DAS.MathToolkit.M05.isometric_trajectory_linear_drift' depends on axioms: [propext, Quot.sound]
-info: M19_UnifiedFullMetaAudit.lean:95:0: 'DAS.MathToolkit.M05.rot90_xy_isometric' depends on axioms: [propext, Quot.sound]
-info: M19_UnifiedFullMetaAudit.lean:96:0: 'DAS.MathToolkit.M05.jordan2_op_norm_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: M19_UnifiedFullMetaAudit.lean:97:0: 'DAS.MathToolkit.M05.jordan2_complex_numerical_radius_half' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: M19_UnifiedFullMetaAudit.lean:98:0: 'DAS.MathToolkit.M05.matrix_commutator_nonzero' does not depend on any axioms
-info: M19_UnifiedFullMetaAudit.lean:99:0: 'DAS.MathToolkit.M05.wagner_2x2_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: M19_UnifiedFullMetaAudit.lean:102:0: 'DAS.MathToolkit.M06.frustrated_triangle_all_signs_bound' depends on axioms: [propext]
-info: M19_UnifiedFullMetaAudit.lean:103:0: 'DAS.MathToolkit.M06.unfrustrated_triangle_all_signs_ground' depends on axioms: [propext]
-info: M19_UnifiedFullMetaAudit.lean:104:0: 'DAS.MathToolkit.M06.bell_state_not_separable_complex_scaled' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: M19_UnifiedFullMetaAudit.lean:105:0: 'DAS.MathToolkit.M06.l2_truncation_error_exact' depends on axioms: [propext, Quot.sound]
-info: M19_UnifiedFullMetaAudit.lean:108:0: 'DAS.MathToolkit.M07.memory_compression_forces_collision' depends on axioms: [propext, Quot.sound]
-info: M19_UnifiedFullMetaAudit.lean:109:0: 'DAS.MathToolkit.M07.unit_propagation_cnf_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: M19_UnifiedFullMetaAudit.lean:110:0: 'DAS.MathToolkit.M07.pareto_gate_all_generations' depends on axioms: [propext, Quot.sound]
-info: M19_UnifiedFullMetaAudit.lean:111:0: 'DAS.MathToolkit.M07.adelic_product_formula_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: M19_UnifiedFullMetaAudit.lean:112:0: 'DAS.MathToolkit.M07.prime_valuation_mul_additive' depends on axioms: [propext, Quot.sound]
-info: M19_UnifiedFullMetaAudit.lean:115:0: 'DAS.MathToolkit.M09.lie_jacobi_mat2' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: M19_UnifiedFullMetaAudit.lean:116:0: 'DAS.MathToolkit.M09.cayley_hamilton_mat2' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: M19_UnifiedFullMetaAudit.lean:117:0: 'DAS.MathToolkit.M09.det_mul_mat2' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: M19_UnifiedFullMetaAudit.lean:118:0: 'DAS.MathToolkit.M09.linear_kernel_submodule' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: M19_UnifiedFullMetaAudit.lean:121:0: 'DAS.MathToolkit.M10.plucker_gr24_quadric_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: M19_UnifiedFullMetaAudit.lean:122:0: 'DAS.MathToolkit.M10.homogeneous_quad_projective_invariance' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: M19_UnifiedFullMetaAudit.lean:123:0: 'DAS.MathToolkit.M10.negative_discriminant_forbids_rational_root' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: M19_UnifiedFullMetaAudit.lean:124:0: 'DAS.MathToolkit.M10.zariski_closed_union_intersection' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: M19_UnifiedFullMetaAudit.lean:127:0: 'DAS.MathToolkit.M11.sl2_preserves_symplectic_form' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: M19_UnifiedFullMetaAudit.lean:128:0: 'DAS.MathToolkit.M11.cat0_parallelogram_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: M19_UnifiedFullMetaAudit.lean:129:0: 'DAS.MathToolkit.M11.cauchy_schwarz_fin' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: M19_UnifiedFullMetaAudit.lean:130:0: 'DAS.MathToolkit.M11.descartes_discrete_gauss_bonnet_universal' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: M19_UnifiedFullMetaAudit.lean:133:0: 'DAS.MathToolkit.M12.birkhoff_coboundary_telescoping' depends on axioms: [propext, Quot.sound]
-info: M19_UnifiedFullMetaAudit.lean:134:0: 'DAS.MathToolkit.M12.poincare_recurrence_finite_bijection' depends on axioms: [propext, Quot.sound]
-info: M19_UnifiedFullMetaAudit.lean:135:0: 'DAS.MathToolkit.M12.arnold_cat_map_invertible_and_periodic' depends on axioms: [propext, Quot.sound]
-info: M19_UnifiedFullMetaAudit.lean:136:0: 'DAS.MathToolkit.M12.lyapunov_descent_reaches_plateau' depends on axioms: [propext, Quot.sound]
-info: M19_UnifiedFullMetaAudit.lean:139:0: 'DAS.MathToolkit.M13.group_inv_mul_reverse' does not depend on any axioms
-info: M19_UnifiedFullMetaAudit.lean:140:0: 'DAS.MathToolkit.M13.group_hom_kernel_normal' does not depend on any axioms
-info: M19_UnifiedFullMetaAudit.lean:141:0: 'DAS.MathToolkit.M13.s3_group_and_sign_homomorphism' depends on axioms: [propext]
-info: M19_UnifiedFullMetaAudit.lean:142:0: 'DAS.MathToolkit.M13.s3_haar_left_invariant_average' depends on axioms: [propext, Quot.sound]
-info: M19_UnifiedFullMetaAudit.lean:145:0: 'DAS.MathToolkit.M14.bezout_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: M19_UnifiedFullMetaAudit.lean:146:0: 'DAS.MathToolkit.M14.euclid_prime_div_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: M19_UnifiedFullMetaAudit.lean:147:0: 'DAS.MathToolkit.M14.euclid_infinitude_of_primes' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: M19_UnifiedFullMetaAudit.lean:148:0: 'DAS.MathToolkit.M14.pell_brahmagupta_generator' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: M19_UnifiedFullMetaAudit.lean:149:0: 'DAS.MathToolkit.M14.lagrange_four_square_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: M19_UnifiedFullMetaAudit.lean:152:0: 'DAS.MathToolkit.M15.mat2c_star_algebra_laws' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: M19_UnifiedFullMetaAudit.lean:153:0: 'DAS.MathToolkit.M15.tracial_state_faithful_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: M19_UnifiedFullMetaAudit.lean:154:0: 'DAS.MathToolkit.M15.commutator_trace_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: M19_UnifiedFullMetaAudit.lean:155:0: 'DAS.MathToolkit.M15.orthogonal_projection_pythagorean' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: M19_UnifiedFullMetaAudit.lean:158:0: 'DAS.MathToolkit.M16.graph_laplacian_greens_first_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: M19_UnifiedFullMetaAudit.lean:159:0: 'DAS.MathToolkit.M16.graph_laplacian_mass_conservation' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: M19_UnifiedFullMetaAudit.lean:160:0: 'DAS.MathToolkit.M16.discrete_harmonic_maximum_principle' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: M19_UnifiedFullMetaAudit.lean:161:0: 'DAS.MathToolkit.M16.discrete_cauchy_riemann_implies_harmonic' depends on axioms: [propext, Quot.sound]
-info: M19_UnifiedFullMetaAudit.lean:164:0: 'DAS.MathToolkit.M17.markov_inequality_fin' depends on axioms: [propext, Quot.sound]
-info: M19_UnifiedFullMetaAudit.lean:165:0: 'DAS.MathToolkit.M17.discrete_jensen_variance_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: M19_UnifiedFullMetaAudit.lean:166:0: 'DAS.MathToolkit.M17.markov_chain_mass_and_l1_contraction' depends on axioms: [propext, Classical.choice, Quot.sound]
-info: M19_UnifiedFullMetaAudit.lean:167:0: 'DAS.MathToolkit.M17.simplicial_boundary_sq_zero_s2' depends on axioms: [propext, Quot.sound]
-info: M19_UnifiedFullMetaAudit.lean:168:0: 'DAS.MathToolkit.M17.simplicial_triangulations_euler_distinct' does not depend on any axioms
-info: M19_UnifiedFullMetaAudit.lean:171:0: 'DAS.MathToolkit.M18.functor_preserves_isomorphism' does not depend on any axioms
-info: M19_UnifiedFullMetaAudit.lean:172:0: 'DAS.MathToolkit.M18.nat_trans_vertical_composition' does not depend on any axioms
-info: M19_UnifiedFullMetaAudit.lean:173:0: 'DAS.MathToolkit.M18.adjunction_triangle_identities' does not depend on any axioms
-info: M19_UnifiedFullMetaAudit.lean:174:0: 'DAS.MathToolkit.M18.abstract_chain_map_preserves_cohomology' does not depend on any axioms
-info: M19_UnifiedFullMetaAudit.lean:175:0: 'DAS.MathToolkit.M18.unified_contractive_lyapunov_envelope' depends on axioms: [propext, Quot.sound]
-info: M19_UnifiedFullMetaAudit.lean:178:0: 'DAS.MathToolkit.M24.five_not_square_int' does not depend on any axioms
-info: M19_UnifiedFullMetaAudit.lean:179:0: 'DAS.MathToolkit.M24.zphi_ring_laws' does not depend on any axioms
-info: M19_UnifiedFullMetaAudit.lean:180:0: 'DAS.MathToolkit.M24.holographic_4d_to_2d_bijection' does not depend on any axioms
-info: M19_UnifiedFullMetaAudit.lean:181:0: 'DAS.MathToolkit.M24.hat_htpf_charpoly_and_perron' does not depend on any axioms
-info: M19_UnifiedFullMetaAudit.lean:182:0: 'DAS.MathToolkit.M24.chirality_flip_holonomy_obstruction' does not depend on any axioms
-info: M19_UnifiedFullMetaAudit.lean:183:0: 'DAS.MathToolkit.M24.holographic_window_erasure_unique_recovery' does not depend on any axioms
-info: M19_UnifiedFullMetaAudit.lean:186:0: 'DAS.MathToolkit.M25.dual0Inf_involution' does not depend on any axioms
-info: M19_UnifiedFullMetaAudit.lean:187:0: 'DAS.MathToolkit.M25.adelic_product_balance_preserved' does not depend on any axioms
-info: M19_UnifiedFullMetaAudit.lean:188:0: 'DAS.MathToolkit.M25.adelic_tensor_rank_submultiplicative' does not depend on any axioms
-info: M19_UnifiedFullMetaAudit.lean:189:0: 'DAS.MathToolkit.M25.atg_char2_frobenius_additive' does not depend on any axioms
-info: M19_UnifiedFullMetaAudit.lean:190:0: 'DAS.MathToolkit.M25.atg_char2_square_norm_cancel' does not depend on any axioms
-info: M19_UnifiedFullMetaAudit.lean:191:0: 'DAS.MathToolkit.M25.atg_char3_frobenius_additive' does not depend on any axioms
-info: M19_UnifiedFullMetaAudit.lean:192:0: 'DAS.MathToolkit.M25.bareiss_det2_mul_exact' does not depend on any axioms
-info: M19_UnifiedFullMetaAudit.lean:193:0: 'DAS.MathToolkit.M25.bareiss_companion_norm_invariant' does not depend on any axioms
-info: M19_UnifiedFullMetaAudit.lean:196:0: 'DAS.MathToolkit.M26.cotg_local_overlap_obstruction_forbids_lift' does not depend on any axioms
-info: M19_UnifiedFullMetaAudit.lean:197:0: 'DAS.MathToolkit.M26.cotg_z2_holonomy_gauge_invariant' does not depend on any axioms
-info: M19_UnifiedFullMetaAudit.lean:198:0: 'DAS.MathToolkit.M26.cotg_twisted_holonomy_no_section' does not depend on any axioms
-info: M19_UnifiedFullMetaAudit.lean:199:0: 'DAS.MathToolkit.M26.cotg_schur_commutator_flux_gauge_invariant' does not depend on any axioms
-info: M19_UnifiedFullMetaAudit.lean:200:0: 'DAS.MathToolkit.M26.cotg_forcing_chisel_sandwich' does not depend on any axioms
-info: M19_UnifiedFullMetaAudit.lean:201:0: 'DAS.MathToolkit.M26.cotg_mk_lorentzian_inertia_obstruction' does not depend on any axioms
-info: M19_UnifiedFullMetaAudit.lean:202:0: 'DAS.MathToolkit.M26.cotg_farkas_two_domination_lower_bound' does not depend on any axioms
-info: M19_UnifiedFullMetaAudit.lean:205:0: 'DAS.MathToolkit.M27.lte_geom_factor_eq' does not depend on any axioms
-info: M19_UnifiedFullMetaAudit.lean:206:0: 'DAS.MathToolkit.M27.lte_geom_sum_mod_shift' does not depend on any axioms
-info: M19_UnifiedFullMetaAudit.lean:207:0: 'DAS.MathToolkit.M27.lte_power_lifting_step' does not depend on any axioms
-info: M19_UnifiedFullMetaAudit.lean:208:0: 'DAS.MathToolkit.M27.lte_iterated_tower_lifting' does not depend on any axioms
-info: M19_UnifiedFullMetaAudit.lean:209:0: 'DAS.MathToolkit.M27.wieferich_order3_super_lift_criterion' does not depend on any axioms
-info: M19_UnifiedFullMetaAudit.lean:210:0: 'DAS.MathToolkit.M27.arithmetic_invariant_jump_certificate' does not depend on any axioms
-info: M19_UnifiedFullMetaAudit.lean:211:0: 'DAS.MathToolkit.M27.crt_coprime_jump_recombination' does not depend on any axioms
-info: M19_UnifiedFullMetaAudit.lean:214:0: 'DAS.MathToolkit.M28.dual_flip_trajectory_iso' does not depend on any axioms
-info: M19_UnifiedFullMetaAudit.lean:215:0: 'DAS.MathToolkit.M28.naive_local_trap_witness' does not depend on any axioms
-info: M19_UnifiedFullMetaAudit.lean:216:0: 'DAS.MathToolkit.M28.ridge_occludes_valley_universal' does not depend on any axioms
-info: M19_UnifiedFullMetaAudit.lean:217:0: 'DAS.MathToolkit.M28.peak_sees_taller_peak_unoccluded' does not depend on any axioms
-info: M19_UnifiedFullMetaAudit.lean:218:0: 'DAS.MathToolkit.M28.upper_envelope_dominates_terrain' does not depend on any axioms
-info: M19_UnifiedFullMetaAudit.lean:219:0: 'DAS.MathToolkit.M28.interior_trapped_point_excluded_from_envelope' does not depend on any axioms
-info: M19_UnifiedFullMetaAudit.lean:220:0: 'DAS.MathToolkit.M28.supporting_dual_certifies_global_peak' does not depend on any axioms
-info: M19_UnifiedFullMetaAudit.lean:221:0: 'DAS.MathToolkit.M28.heat_step_preserves_mass' does not depend on any axioms
-info: M19_UnifiedFullMetaAudit.lean:222:0: 'DAS.MathToolkit.M28.heat_step_damps_alternating_forest_noise' does not depend on any axioms
-info: M19_UnifiedFullMetaAudit.lean:223:0: 'DAS.MathToolkit.M28.heat_step_tv_bounded_ring' does not depend on any axioms
-info: M19_UnifiedFullMetaAudit.lean:224:0: 'DAS.MathToolkit.M28.heat_step_max_principle_ring' does not depend on any axioms
-info: M19_UnifiedFullMetaAudit.lean:225:0: 'DAS.MathToolkit.M28.metadynamics_deflation_forces_escape' does not depend on any axioms
-info: M19_UnifiedFullMetaAudit.lean:226:0: 'DAS.MathToolkit.M28.weighted_barycenter_equivariant_and_confined' does not depend on any axioms
-info: M19_UnifiedFullMetaAudit.lean:227:0: 'DAS.MathToolkit.M28.connection_holonomy_gauge_invariant' does not depend on any axioms
-info: M19_UnifiedFullMetaAudit.lean:228:0: 'DAS.MathToolkit.M28.truncated_horizon_lipschitz_pinch' does not depend on any axioms
-info: M19_UnifiedFullMetaAudit.lean:231:0: 'DAS.MathToolkit.M29.int_affine_majorant_finite_domain_exclusion' does not depend on any axioms
-info: M19_UnifiedFullMetaAudit.lean:232:0: 'DAS.MathToolkit.M29.rat_exact_chord_exclusion' does not depend on any axioms
-info: M19_UnifiedFullMetaAudit.lean:233:0: 'DAS.MathToolkit.M29.two_dim_support_plane_exclusion' does not depend on any axioms
-info: M19_UnifiedFullMetaAudit.lean:234:0: 'DAS.MathToolkit.M29.two_dim_support_plane_dominates' does not depend on any axioms
-info: M19_UnifiedFullMetaAudit.lean:235:0: 'DAS.MathToolkit.M29.q8_holonomy_nonabelian_order_sep' does not depend on any axioms
-info: M19_UnifiedFullMetaAudit.lean:236:0: 'DAS.MathToolkit.M29.q8_norm_multiplicative' does not depend on any axioms
-info: M19_UnifiedFullMetaAudit.lean:237:0: 'DAS.MathToolkit.M29.q8_pure_gauge_conjugation_invariants' does not depend on any axioms
-info: M19_UnifiedFullMetaAudit.lean:238:0: 'DAS.MathToolkit.M29.affine_pair_noncomm_order_sep' does not depend on any axioms
-info: M19_UnifiedFullMetaAudit.lean:239:0: 'DAS.MathToolkit.M29.signed_edge_vertex_potential_weak_duality' does not depend on any axioms
-info: M19_UnifiedFullMetaAudit.lean:240:0: 'DAS.MathToolkit.M29.schur_cauchy_schwarz_min_energy_lb' does not depend on any axioms
-info: M19_UnifiedFullMetaAudit.lean:241:0: 'DAS.MathToolkit.M29.discrete_abel_second_diff_pos' does not depend on any axioms
-info: M19_UnifiedFullMetaAudit.lean:242:0: 'DAS.MathToolkit.M29.discrete_abel_single_crossing_moment3_dom' does not depend on any axioms
-info: M19_UnifiedFullMetaAudit.lean:243:0: 'DAS.MathToolkit.M29.discrete_abel_plancherel_mu_sum_zero' does not depend on any axioms
-info: M19_UnifiedFullMetaAudit.lean:244:0: 'DAS.MathToolkit.M29.left_envelope_norm_preserve_quat' does not depend on any axioms
-info: M19_UnifiedFullMetaAudit.lean:245:0: 'DAS.MathToolkit.M29.speculative_drop_bias_identity' does not depend on any axioms
-info: M19_UnifiedFullMetaAudit.lean:246:0: 'DAS.MathToolkit.M29.canonical_vs_mechanical_gauge_shift' does not depend on any axioms
-info: M19_UnifiedFullMetaAudit.lean:249:0: 'DAS.MathToolkit.M30.odd_cycle_list_weak_duality' does not depend on any axioms
-info: M19_UnifiedFullMetaAudit.lean:250:0: 'DAS.MathToolkit.M30.odd_cycle_strong_duality_witness' does not depend on any axioms
-info: M19_UnifiedFullMetaAudit.lean:251:0: 'DAS.MathToolkit.M30.n_cell_weighted_cauchy_schwarz' does not depend on any axioms
-info: M19_UnifiedFullMetaAudit.lean:252:0: 'DAS.MathToolkit.M30.r27cube_80cell_schur_exact_lean' does not depend on any axioms
-info: M19_UnifiedFullMetaAudit.lean:253:0: 'DAS.MathToolkit.M30.d_dim_barycentric_hyperplane_exclusion' does not depend on any axioms
-info: M19_UnifiedFullMetaAudit.lean:254:0: 'DAS.MathToolkit.M30.WPow_strict_mono_all_k_ge_3' does not depend on any axioms
-info: M19_UnifiedFullMetaAudit.lean:255:0: 'DAS.MathToolkit.M30.two_mul_diff_eq_abel_all_k' does not depend on any axioms
-info: M19_UnifiedFullMetaAudit.lean:256:0: 'DAS.MathToolkit.M30.plancherel_mu_sum_zero_and_all_k_ge_3_dichotomy' does not depend on any axioms
-info: M19_UnifiedFullMetaAudit.lean:257:0: 'DAS.MathToolkit.M30.octonion_cd3_conjugate_and_norm_form' does not depend on any axioms
-info: M19_UnifiedFullMetaAudit.lean:258:0: 'DAS.MathToolkit.M30.octonion_left8_gram_eq_norm_I8' does not depend on any axioms
-info: M19_UnifiedFullMetaAudit.lean:259:0: 'DAS.MathToolkit.M30.sedenion_cd4_zero_divisor_and_oct_cocycle' does not depend on any axioms
-info: M19_UnifiedFullMetaAudit.lean:260:0: 'DAS.MathToolkit.M30.inv_stereo_unit_sphere_identity' does not depend on any axioms
-info: M19_UnifiedFullMetaAudit.lean:261:0: 'DAS.MathToolkit.M30.rank1_delta_contraction_and_divergence' does not depend on any axioms
-info: M19_UnifiedFullMetaAudit.lean:262:0: 'DAS.MathToolkit.M30.intertwining_fold_telescoping_error' does not depend on any axioms
-info: M19_UnifiedFullMetaAudit.lean:263:0: 'DAS.MathToolkit.M30.su2_overrelax_preserves_staple_trace' does not depend on any axioms
-info: M19_UnifiedFullMetaAudit.lean:264:0: 'DAS.MathToolkit.M30.two_shear_det_one_not_symplectic' does not depend on any axioms
-info: M19_UnifiedFullMetaAudit.lean:265:0: 'DAS.MathToolkit.M30.mean_masking_vs_positive_part_regression' does not depend on any axioms
-info: M19_UnifiedFullMetaAudit.lean:266:0: 'DAS.MathToolkit.M30.atomic_budget_reservation_invariant' does not depend on any axioms
-info: M19_UnifiedFullMetaAudit.lean:267:0: 'DAS.MathToolkit.M30.hdc_cyclic_wraparound_collision' does not depend on any axioms
-info: M19_UnifiedFullMetaAudit.lean:268:0: 'DAS.MathToolkit.M30.greedy_vs_opt_hitting_set_9q' does not depend on any axioms
-info: M19_UnifiedFullMetaAudit.lean:271:0: 'DAS.MathToolkit.M31.mat2_delta_contraction_and_amplification' does not depend on any axioms
-info: M19_UnifiedFullMetaAudit.lean:272:0: 'DAS.MathToolkit.M31.mat2_intertwining_fold_telescoping' does not depend on any axioms
-info: M19_UnifiedFullMetaAudit.lean:273:0: 'DAS.MathToolkit.M31.mat2_noncomm_fold_order_sep' does not depend on any axioms
-info: M19_UnifiedFullMetaAudit.lean:274:0: 'DAS.MathToolkit.M31.budget_trace_preserves_invariant' does not depend on any axioms
-info: M19_UnifiedFullMetaAudit.lean:275:0: 'DAS.MathToolkit.M31.octonion_cd3_norm_multiplicative' does not depend on any axioms
-info: M19_UnifiedFullMetaAudit.lean:276:0: 'DAS.MathToolkit.M31.sedenion_cd4_moufang_failure' does not depend on any axioms
-info: M19_UnifiedFullMetaAudit.lean:277:0: 'DAS.MathToolkit.M31.qec_bloch_lambda_norm_identity' does not depend on any axioms
-info: M19_UnifiedFullMetaAudit.lean:278:0: 'DAS.MathToolkit.M31.qec_d3_binomial_crossterm_and_contraction' does not depend on any axioms
-info: M19_UnifiedFullMetaAudit.lean:279:0: 'DAS.MathToolkit.M31.qec_p_eq_trace_ambiguity' does not depend on any axioms
-info: M19_UnifiedFullMetaAudit.lean:280:0: 'DAS.MathToolkit.M31.z2_constant_op_not_group' does not depend on any axioms
-info: M19_UnifiedFullMetaAudit.lean:281:0: 'DAS.MathToolkit.M31.finite_group_metric_averaging_invariance' does not depend on any axioms
-info: M19_UnifiedFullMetaAudit.lean:282:0: 'DAS.MathToolkit.M31.kronecker_sum8_rank_collapse' does not depend on any axioms
-info: M19_UnifiedFullMetaAudit.lean:283:0: 'DAS.MathToolkit.M31.amp_untracked_grad_norm_inflation' does not depend on any axioms
-info: M19_UnifiedFullMetaAudit.lean:284:0: 'DAS.MathToolkit.M31.pauli_truncation_l1_vs_l2_separation' does not depend on any axioms
-info: M19_UnifiedFullMetaAudit.lean:285:0: 'DAS.MathToolkit.M31.pauli_direction_dependent_bias_sep' does not depend on any axioms
-info: M19_UnifiedFullMetaAudit.lean:286:0: 'DAS.MathToolkit.M31.quotient_group_word_collision_cap' does not depend on any axioms
-info: M19_UnifiedFullMetaAudit.lean:287:0: 'DAS.MathToolkit.M31.mobius_double_cover_no_global_section' does not depend on any axioms
-info: M19_UnifiedFullMetaAudit.lean:288:0: 'DAS.MathToolkit.M31.speculative_rejection_drift_bias' does not depend on any axioms
-info: M19_UnifiedFullMetaAudit.lean:291:0: 'DAS.MathToolkit.M32.octonion_cd3_left_alternativity_universal' does not depend on any axioms
-info: M19_UnifiedFullMetaAudit.lean:292:0: 'DAS.MathToolkit.M32.octonion_cd3_right_alternativity_universal' does not depend on any axioms
-info: M19_UnifiedFullMetaAudit.lean:293:0: 'DAS.MathToolkit.M32.mat3_delta_contraction_and_amplification' does not depend on any axioms
-info: M19_UnifiedFullMetaAudit.lean:294:0: 'DAS.MathToolkit.M32.mat3_intertwining_fold_telescoping' does not depend on any axioms
-info: M19_UnifiedFullMetaAudit.lean:295:0: 'DAS.MathToolkit.M32.speculative_markov_tstep_drift_closed_form' does not depend on any axioms
-info: M19_UnifiedFullMetaAudit.lean:296:0: 'DAS.MathToolkit.M32.hyperssm_rank1_proj_sign_collision' does not depend on any axioms
-info: M19_UnifiedFullMetaAudit.lean:297:0: 'DAS.MathToolkit.M32.hyperssm_affine_real_sign_order_sep' does not depend on any axioms
-info: M19_UnifiedFullMetaAudit.lean:298:0: 'DAS.MathToolkit.M32.grqc_dirac_ratio_pointwise_lt_one_sup_one' does not depend on any axioms
-info: M19_UnifiedFullMetaAudit.lean:299:0: 'DAS.MathToolkit.M32.grqc_taylor_ratio_high_momentum_diverge' does not depend on any axioms
-info: M19_UnifiedFullMetaAudit.lean:300:0: 'DAS.MathToolkit.M32.fsg_icosahedral_frame_potential_t1_to_t6' does not depend on any axioms
-info: M19_UnifiedFullMetaAudit.lean:301:0: 'DAS.MathToolkit.M32.fsg_euler_char_match_not_collapse' does not depend on any axioms
-info: M19_UnifiedFullMetaAudit.lean:302:0: 'DAS.MathToolkit.M32.fsg_list_abel_witness_p2_to_p6' does not depend on any axioms
-info: M19_UnifiedFullMetaAudit.lean:303:0: 'DAS.MathToolkit.M32.mahler_polar_volume_simplex_vs_cube' does not depend on any axioms
-info: M19_UnifiedFullMetaAudit.lean:304:0: 'DAS.MathToolkit.M32.xinghan_r27_axis_swap_energy_collapse' does not depend on any axioms
-info: M19_UnifiedFullMetaAudit.lean:307:0: 'DAS.MathToolkit.M33.octonion_cd3_flexible_universal' does not depend on any axioms
-info: M19_UnifiedFullMetaAudit.lean:308:0: 'DAS.MathToolkit.M33.octonion_cd3_left_moufang_universal' does not depend on any axioms
-info: M19_UnifiedFullMetaAudit.lean:309:0: 'DAS.MathToolkit.M33.octonion_cd3_right_moufang_universal' does not depend on any axioms
-info: M19_UnifiedFullMetaAudit.lean:310:0: 'DAS.MathToolkit.M33.octonion_cd3_middle_moufang_universal' does not depend on any axioms
-info: M19_UnifiedFullMetaAudit.lean:311:0: 'DAS.MathToolkit.M33.general_vec_n_delta_contraction_and_amplification' does not depend on any axioms
-info: M19_UnifiedFullMetaAudit.lean:312:0: 'DAS.MathToolkit.M33.general_mat_n_intertwining_fold_telescoping' does not depend on any axioms
-info: M19_UnifiedFullMetaAudit.lean:313:0: 'DAS.MathToolkit.M33.mathpy_140_gaussian_memory_sample_barrier' does not depend on any axioms
-info: M19_UnifiedFullMetaAudit.lean:314:0: 'DAS.MathToolkit.M33.mathpy_238_thorp_shuffle_bijection_and_mixing' does not depend on any axioms
-info: M19_UnifiedFullMetaAudit.lean:315:0: 'DAS.MathToolkit.M33.mathpy_227_sk_critical_triangle_frustration_gap' does not depend on any axioms
-info: M19_UnifiedFullMetaAudit.lean:316:0: 'DAS.MathToolkit.M33.mathpy_376_box_transport_bijection_and_fredkin' does not depend on any axioms
-info: M19_UnifiedFullMetaAudit.lean:317:0: 'DAS.MathToolkit.M33.fsg_abel_half_int_exponent_separation' does not depend on any axioms
-info: M19_UnifiedFullMetaAudit.lean:318:0: 'DAS.MathToolkit.M33.speculative_markov_inhomogeneous_upper_envelope' does not depend on any axioms
-info: M19_UnifiedFullMetaAudit.lean:319:0: 'DAS.MathToolkit.M33.mahler_simplex_vs_cube_n_dim_ratio_step' does not depend on any axioms
-info: M19_UnifiedFullMetaAudit.lean:322:0: 'DAS.MathToolkit.M34.thorp_2powr_de_bruijn_exact_uniformity' does not depend on any axioms
-info: M19_UnifiedFullMetaAudit.lean:323:0: 'DAS.MathToolkit.M34.thorp_8card_step_bijection' does not depend on any axioms
-info: M19_UnifiedFullMetaAudit.lean:324:0: 'DAS.MathToolkit.M34.mahler_cross_polytope_exact_and_duality' does not depend on any axioms
-info: M19_UnifiedFullMetaAudit.lean:325:0: 'DAS.MathToolkit.M34.mahler_product_scaling_and_supermult' does not depend on any axioms
-info: M19_UnifiedFullMetaAudit.lean:326:0: 'DAS.MathToolkit.M34.mathpy_134_finite_monoid_star_height' does not depend on any axioms
-info: M19_UnifiedFullMetaAudit.lean:327:0: 'DAS.MathToolkit.M34.mathpy_113_birkhoff_matching_vdw_gap' does not depend on any axioms
-info: M19_UnifiedFullMetaAudit.lean:328:0: 'DAS.MathToolkit.M34.mathpy_157_hadwiger_alpha2_bound' does not depend on any axioms
-info: M19_UnifiedFullMetaAudit.lean:329:0: 'DAS.MathToolkit.M34.mathpy_266_mub_dim6_fourier_welch_bound' does not depend on any axioms
-info: M19_UnifiedFullMetaAudit.lean:330:0: 'DAS.MathToolkit.M34.mathpy_281_sk_qaoa_k4_variational_bound' does not depend on any axioms
-info: M19_UnifiedFullMetaAudit.lean:331:0: 'DAS.MathToolkit.M34.fsg_abel_quarter_int_exponent_sep' does not depend on any axioms
-info: M19_UnifiedFullMetaAudit.lean:332:0: 'DAS.MathToolkit.M34.vec_n_delta_iterated_contraction_t_step' does not depend on any axioms
-info: M19_UnifiedFullMetaAudit.lean:333:0: 'DAS.MathToolkit.M34.noflush_lazy_root_live_bytes_dominance' does not depend on any axioms
-info: M19_UnifiedFullMetaAudit.lean:336:0: 'DAS.MathToolkit.M35.false_sharing_chunk_lifetime_coupling' does not depend on any axioms
-info: M19_UnifiedFullMetaAudit.lean:337:0: 'DAS.MathToolkit.M35.adaptive_flush_threshold_monotone_and_bounds' does not depend on any axioms
-info: M19_UnifiedFullMetaAudit.lean:338:0: 'DAS.MathToolkit.M35.mathpy_126_psd_shift_matching_rank_core' does not depend on any axioms
-info: M19_UnifiedFullMetaAudit.lean:339:0: 'DAS.MathToolkit.M35.mathpy_229_kesten_stigum_3state_4state_tree' does not depend on any axioms
-info: M19_UnifiedFullMetaAudit.lean:340:0: 'DAS.MathToolkit.M35.mathpy_017_diophantine_irrationality_bracket' does not depend on any axioms
-info: M19_UnifiedFullMetaAudit.lean:341:0: 'DAS.MathToolkit.M35.mathpy_218_ising_pinned_boundary_transfer' does not depend on any axioms
-info: M19_UnifiedFullMetaAudit.lean:342:0: 'DAS.MathToolkit.M35.mathpy_260_penrose_horizon_rigidity_grqc' does not depend on any axioms
-info: M19_UnifiedFullMetaAudit.lean:343:0: 'DAS.MathToolkit.M35.thorp_2powr_both_inverses_and_injectivity' does not depend on any axioms
-info: M19_UnifiedFullMetaAudit.lean:344:0: 'DAS.MathToolkit.M35.mahler_submult_strict_and_simplex_ratio' does not depend on any axioms
-info: M19_UnifiedFullMetaAudit.lean:345:0: 'DAS.MathToolkit.M35.fsg_abel_eighth_int_exponent_sep' does not depend on any axioms
-info: M19_UnifiedFullMetaAudit.lean:346:0: 'DAS.MathToolkit.M35.vec_n_inhom_contraction_t_step' does not depend on any axioms
-info: M19_UnifiedFullMetaAudit.lean:347:0: 'DAS.MathToolkit.M35.welch_bound_gram_cauchy_schwarz_and_sic' does not depend on any axioms
+## M19_UnifiedFullMetaAudit (238 theorems)
+info: M19_UnifiedFullMetaAudit.lean:71:0: 'DAS.MathToolkit.M01.karatsuba_complex_3mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: M19_UnifiedFullMetaAudit.lean:72:0: 'DAS.MathToolkit.M01.strassen_2x2_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: M19_UnifiedFullMetaAudit.lean:73:0: 'DAS.MathToolkit.M01.quat_8mul_doubled_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: M19_UnifiedFullMetaAudit.lean:74:0: 'DAS.MathToolkit.M01.bilinear_rank_retraction' depends on axioms: [propext, Quot.sound]
+info: M19_UnifiedFullMetaAudit.lean:75:0: 'DAS.MathToolkit.M01.bilinear_rank_kronecker' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: M19_UnifiedFullMetaAudit.lean:76:0: 'DAS.MathToolkit.M01.strassen_pow_lt_naive' depends on axioms: [propext, Quot.sound]
+info: M19_UnifiedFullMetaAudit.lean:79:0: 'DAS.MathToolkit.M02.d1_comp_d0_eq_zero' does not depend on any axioms
+info: M19_UnifiedFullMetaAudit.lean:80:0: 'DAS.MathToolkit.M02.k4_exact_h1_zero' depends on axioms: [propext]
+info: M19_UnifiedFullMetaAudit.lean:81:0: 'DAS.MathToolkit.M02.k4_exact_sharp_coboundary_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: M19_UnifiedFullMetaAudit.lean:82:0: 'DAS.MathToolkit.M02.inconsistent_evidence_triggers_at_least_two_triangles' depends on axioms: [propext]
+info: M19_UnifiedFullMetaAudit.lean:83:0: 'DAS.MathToolkit.M02.two_lift_regular_nonisomorphic' does not depend on any axioms
+info: M19_UnifiedFullMetaAudit.lean:86:0: 'DAS.MathToolkit.M03.walsh3_orthogonality' does not depend on any axioms
+info: M19_UnifiedFullMetaAudit.lean:87:0: 'DAS.MathToolkit.M03.walsh3_inversion' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: M19_UnifiedFullMetaAudit.lean:88:0: 'DAS.MathToolkit.M03.walsh3_parseval' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: M19_UnifiedFullMetaAudit.lean:89:0: 'DAS.MathToolkit.M03.dictator_vs_parity_spectral_separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: M19_UnifiedFullMetaAudit.lean:90:0: 'DAS.MathToolkit.M03.degree1_energy_le_64' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: M19_UnifiedFullMetaAudit.lean:93:0: 'DAS.MathToolkit.M04.dot_matVec_eq_dot_matTVec' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: M19_UnifiedFullMetaAudit.lean:94:0: 'DAS.MathToolkit.M04.lp_weak_duality' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: M19_UnifiedFullMetaAudit.lean:95:0: 'DAS.MathToolkit.M04.farkas_certificate_refutes_feasibility' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: M19_UnifiedFullMetaAudit.lean:96:0: 'DAS.MathToolkit.M04.primal_dual_zero_gap_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: M19_UnifiedFullMetaAudit.lean:99:0: 'DAS.MathToolkit.M05.isometric_trajectory_linear_drift' depends on axioms: [propext, Quot.sound]
+info: M19_UnifiedFullMetaAudit.lean:100:0: 'DAS.MathToolkit.M05.rot90_xy_isometric' depends on axioms: [propext, Quot.sound]
+info: M19_UnifiedFullMetaAudit.lean:101:0: 'DAS.MathToolkit.M05.jordan2_op_norm_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: M19_UnifiedFullMetaAudit.lean:102:0: 'DAS.MathToolkit.M05.jordan2_complex_numerical_radius_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: M19_UnifiedFullMetaAudit.lean:103:0: 'DAS.MathToolkit.M05.matrix_commutator_nonzero' does not depend on any axioms
+info: M19_UnifiedFullMetaAudit.lean:104:0: 'DAS.MathToolkit.M05.wagner_2x2_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: M19_UnifiedFullMetaAudit.lean:107:0: 'DAS.MathToolkit.M06.frustrated_triangle_all_signs_bound' depends on axioms: [propext]
+info: M19_UnifiedFullMetaAudit.lean:108:0: 'DAS.MathToolkit.M06.unfrustrated_triangle_all_signs_ground' depends on axioms: [propext]
+info: M19_UnifiedFullMetaAudit.lean:109:0: 'DAS.MathToolkit.M06.bell_state_not_separable_complex_scaled' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: M19_UnifiedFullMetaAudit.lean:110:0: 'DAS.MathToolkit.M06.l2_truncation_error_exact' depends on axioms: [propext, Quot.sound]
+info: M19_UnifiedFullMetaAudit.lean:113:0: 'DAS.MathToolkit.M07.memory_compression_forces_collision' depends on axioms: [propext, Quot.sound]
+info: M19_UnifiedFullMetaAudit.lean:114:0: 'DAS.MathToolkit.M07.unit_propagation_cnf_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: M19_UnifiedFullMetaAudit.lean:115:0: 'DAS.MathToolkit.M07.pareto_gate_all_generations' depends on axioms: [propext, Quot.sound]
+info: M19_UnifiedFullMetaAudit.lean:116:0: 'DAS.MathToolkit.M07.adelic_product_formula_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: M19_UnifiedFullMetaAudit.lean:117:0: 'DAS.MathToolkit.M07.prime_valuation_mul_additive' depends on axioms: [propext, Quot.sound]
+info: M19_UnifiedFullMetaAudit.lean:120:0: 'DAS.MathToolkit.M09.lie_jacobi_mat2' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: M19_UnifiedFullMetaAudit.lean:121:0: 'DAS.MathToolkit.M09.cayley_hamilton_mat2' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: M19_UnifiedFullMetaAudit.lean:122:0: 'DAS.MathToolkit.M09.det_mul_mat2' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: M19_UnifiedFullMetaAudit.lean:123:0: 'DAS.MathToolkit.M09.linear_kernel_submodule' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: M19_UnifiedFullMetaAudit.lean:126:0: 'DAS.MathToolkit.M10.plucker_gr24_quadric_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: M19_UnifiedFullMetaAudit.lean:127:0: 'DAS.MathToolkit.M10.homogeneous_quad_projective_invariance' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: M19_UnifiedFullMetaAudit.lean:128:0: 'DAS.MathToolkit.M10.negative_discriminant_forbids_rational_root' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: M19_UnifiedFullMetaAudit.lean:129:0: 'DAS.MathToolkit.M10.zariski_closed_union_intersection' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: M19_UnifiedFullMetaAudit.lean:132:0: 'DAS.MathToolkit.M11.sl2_preserves_symplectic_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: M19_UnifiedFullMetaAudit.lean:133:0: 'DAS.MathToolkit.M11.cat0_parallelogram_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: M19_UnifiedFullMetaAudit.lean:134:0: 'DAS.MathToolkit.M11.cauchy_schwarz_fin' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: M19_UnifiedFullMetaAudit.lean:135:0: 'DAS.MathToolkit.M11.descartes_discrete_gauss_bonnet_universal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: M19_UnifiedFullMetaAudit.lean:138:0: 'DAS.MathToolkit.M12.birkhoff_coboundary_telescoping' depends on axioms: [propext, Quot.sound]
+info: M19_UnifiedFullMetaAudit.lean:139:0: 'DAS.MathToolkit.M12.poincare_recurrence_finite_bijection' depends on axioms: [propext, Quot.sound]
+info: M19_UnifiedFullMetaAudit.lean:140:0: 'DAS.MathToolkit.M12.arnold_cat_map_invertible_and_periodic' depends on axioms: [propext, Quot.sound]
+info: M19_UnifiedFullMetaAudit.lean:141:0: 'DAS.MathToolkit.M12.lyapunov_descent_reaches_plateau' depends on axioms: [propext, Quot.sound]
+info: M19_UnifiedFullMetaAudit.lean:144:0: 'DAS.MathToolkit.M13.group_inv_mul_reverse' does not depend on any axioms
+info: M19_UnifiedFullMetaAudit.lean:145:0: 'DAS.MathToolkit.M13.group_hom_kernel_normal' does not depend on any axioms
+info: M19_UnifiedFullMetaAudit.lean:146:0: 'DAS.MathToolkit.M13.s3_group_and_sign_homomorphism' depends on axioms: [propext]
+info: M19_UnifiedFullMetaAudit.lean:147:0: 'DAS.MathToolkit.M13.s3_haar_left_invariant_average' depends on axioms: [propext, Quot.sound]
+info: M19_UnifiedFullMetaAudit.lean:150:0: 'DAS.MathToolkit.M14.bezout_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: M19_UnifiedFullMetaAudit.lean:151:0: 'DAS.MathToolkit.M14.euclid_prime_div_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: M19_UnifiedFullMetaAudit.lean:152:0: 'DAS.MathToolkit.M14.euclid_infinitude_of_primes' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: M19_UnifiedFullMetaAudit.lean:153:0: 'DAS.MathToolkit.M14.pell_brahmagupta_generator' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: M19_UnifiedFullMetaAudit.lean:154:0: 'DAS.MathToolkit.M14.lagrange_four_square_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: M19_UnifiedFullMetaAudit.lean:157:0: 'DAS.MathToolkit.M15.mat2c_star_algebra_laws' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: M19_UnifiedFullMetaAudit.lean:158:0: 'DAS.MathToolkit.M15.tracial_state_faithful_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: M19_UnifiedFullMetaAudit.lean:159:0: 'DAS.MathToolkit.M15.commutator_trace_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: M19_UnifiedFullMetaAudit.lean:160:0: 'DAS.MathToolkit.M15.orthogonal_projection_pythagorean' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: M19_UnifiedFullMetaAudit.lean:163:0: 'DAS.MathToolkit.M16.graph_laplacian_greens_first_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: M19_UnifiedFullMetaAudit.lean:164:0: 'DAS.MathToolkit.M16.graph_laplacian_mass_conservation' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: M19_UnifiedFullMetaAudit.lean:165:0: 'DAS.MathToolkit.M16.discrete_harmonic_maximum_principle' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: M19_UnifiedFullMetaAudit.lean:166:0: 'DAS.MathToolkit.M16.discrete_cauchy_riemann_implies_harmonic' depends on axioms: [propext, Quot.sound]
+info: M19_UnifiedFullMetaAudit.lean:169:0: 'DAS.MathToolkit.M17.markov_inequality_fin' depends on axioms: [propext, Quot.sound]
+info: M19_UnifiedFullMetaAudit.lean:170:0: 'DAS.MathToolkit.M17.discrete_jensen_variance_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: M19_UnifiedFullMetaAudit.lean:171:0: 'DAS.MathToolkit.M17.markov_chain_mass_and_l1_contraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: M19_UnifiedFullMetaAudit.lean:172:0: 'DAS.MathToolkit.M17.simplicial_boundary_sq_zero_s2' depends on axioms: [propext, Quot.sound]
+info: M19_UnifiedFullMetaAudit.lean:173:0: 'DAS.MathToolkit.M17.simplicial_triangulations_euler_distinct' does not depend on any axioms
+info: M19_UnifiedFullMetaAudit.lean:176:0: 'DAS.MathToolkit.M18.functor_preserves_isomorphism' does not depend on any axioms
+info: M19_UnifiedFullMetaAudit.lean:177:0: 'DAS.MathToolkit.M18.nat_trans_vertical_composition' does not depend on any axioms
+info: M19_UnifiedFullMetaAudit.lean:178:0: 'DAS.MathToolkit.M18.adjunction_triangle_identities' does not depend on any axioms
+info: M19_UnifiedFullMetaAudit.lean:179:0: 'DAS.MathToolkit.M18.abstract_chain_map_preserves_cohomology' does not depend on any axioms
+info: M19_UnifiedFullMetaAudit.lean:180:0: 'DAS.MathToolkit.M18.unified_contractive_lyapunov_envelope' depends on axioms: [propext, Quot.sound]
+info: M19_UnifiedFullMetaAudit.lean:183:0: 'DAS.MathToolkit.M24.five_not_square_int' does not depend on any axioms
+info: M19_UnifiedFullMetaAudit.lean:184:0: 'DAS.MathToolkit.M24.zphi_ring_laws' does not depend on any axioms
+info: M19_UnifiedFullMetaAudit.lean:185:0: 'DAS.MathToolkit.M24.holographic_4d_to_2d_bijection' does not depend on any axioms
+info: M19_UnifiedFullMetaAudit.lean:186:0: 'DAS.MathToolkit.M24.hat_htpf_charpoly_and_perron' does not depend on any axioms
+info: M19_UnifiedFullMetaAudit.lean:187:0: 'DAS.MathToolkit.M24.chirality_flip_holonomy_obstruction' does not depend on any axioms
+info: M19_UnifiedFullMetaAudit.lean:188:0: 'DAS.MathToolkit.M24.holographic_window_erasure_unique_recovery' does not depend on any axioms
+info: M19_UnifiedFullMetaAudit.lean:191:0: 'DAS.MathToolkit.M25.dual0Inf_involution' does not depend on any axioms
+info: M19_UnifiedFullMetaAudit.lean:192:0: 'DAS.MathToolkit.M25.adelic_product_balance_preserved' does not depend on any axioms
+info: M19_UnifiedFullMetaAudit.lean:193:0: 'DAS.MathToolkit.M25.adelic_tensor_rank_submultiplicative' does not depend on any axioms
+info: M19_UnifiedFullMetaAudit.lean:194:0: 'DAS.MathToolkit.M25.atg_char2_frobenius_additive' does not depend on any axioms
+info: M19_UnifiedFullMetaAudit.lean:195:0: 'DAS.MathToolkit.M25.atg_char2_square_norm_cancel' does not depend on any axioms
+info: M19_UnifiedFullMetaAudit.lean:196:0: 'DAS.MathToolkit.M25.atg_char3_frobenius_additive' does not depend on any axioms
+info: M19_UnifiedFullMetaAudit.lean:197:0: 'DAS.MathToolkit.M25.bareiss_det2_mul_exact' does not depend on any axioms
+info: M19_UnifiedFullMetaAudit.lean:198:0: 'DAS.MathToolkit.M25.bareiss_companion_norm_invariant' does not depend on any axioms
+info: M19_UnifiedFullMetaAudit.lean:201:0: 'DAS.MathToolkit.M26.cotg_local_overlap_obstruction_forbids_lift' does not depend on any axioms
+info: M19_UnifiedFullMetaAudit.lean:202:0: 'DAS.MathToolkit.M26.cotg_z2_holonomy_gauge_invariant' does not depend on any axioms
+info: M19_UnifiedFullMetaAudit.lean:203:0: 'DAS.MathToolkit.M26.cotg_twisted_holonomy_no_section' does not depend on any axioms
+info: M19_UnifiedFullMetaAudit.lean:204:0: 'DAS.MathToolkit.M26.cotg_schur_commutator_flux_gauge_invariant' does not depend on any axioms
+info: M19_UnifiedFullMetaAudit.lean:205:0: 'DAS.MathToolkit.M26.cotg_forcing_chisel_sandwich' does not depend on any axioms
+info: M19_UnifiedFullMetaAudit.lean:206:0: 'DAS.MathToolkit.M26.cotg_mk_lorentzian_inertia_obstruction' does not depend on any axioms
+info: M19_UnifiedFullMetaAudit.lean:207:0: 'DAS.MathToolkit.M26.cotg_farkas_two_domination_lower_bound' does not depend on any axioms
+info: M19_UnifiedFullMetaAudit.lean:210:0: 'DAS.MathToolkit.M27.lte_geom_factor_eq' does not depend on any axioms
+info: M19_UnifiedFullMetaAudit.lean:211:0: 'DAS.MathToolkit.M27.lte_geom_sum_mod_shift' does not depend on any axioms
+info: M19_UnifiedFullMetaAudit.lean:212:0: 'DAS.MathToolkit.M27.lte_power_lifting_step' does not depend on any axioms
+info: M19_UnifiedFullMetaAudit.lean:213:0: 'DAS.MathToolkit.M27.lte_iterated_tower_lifting' does not depend on any axioms
+info: M19_UnifiedFullMetaAudit.lean:214:0: 'DAS.MathToolkit.M27.wieferich_order3_super_lift_criterion' does not depend on any axioms
+info: M19_UnifiedFullMetaAudit.lean:215:0: 'DAS.MathToolkit.M27.arithmetic_invariant_jump_certificate' does not depend on any axioms
+info: M19_UnifiedFullMetaAudit.lean:216:0: 'DAS.MathToolkit.M27.crt_coprime_jump_recombination' does not depend on any axioms
+info: M19_UnifiedFullMetaAudit.lean:219:0: 'DAS.MathToolkit.M28.dual_flip_trajectory_iso' does not depend on any axioms
+info: M19_UnifiedFullMetaAudit.lean:220:0: 'DAS.MathToolkit.M28.naive_local_trap_witness' does not depend on any axioms
+info: M19_UnifiedFullMetaAudit.lean:221:0: 'DAS.MathToolkit.M28.ridge_occludes_valley_universal' does not depend on any axioms
+info: M19_UnifiedFullMetaAudit.lean:222:0: 'DAS.MathToolkit.M28.peak_sees_taller_peak_unoccluded' does not depend on any axioms
+info: M19_UnifiedFullMetaAudit.lean:223:0: 'DAS.MathToolkit.M28.upper_envelope_dominates_terrain' does not depend on any axioms
+info: M19_UnifiedFullMetaAudit.lean:224:0: 'DAS.MathToolkit.M28.interior_trapped_point_excluded_from_envelope' does not depend on any axioms
+info: M19_UnifiedFullMetaAudit.lean:225:0: 'DAS.MathToolkit.M28.supporting_dual_certifies_global_peak' does not depend on any axioms
+info: M19_UnifiedFullMetaAudit.lean:226:0: 'DAS.MathToolkit.M28.heat_step_preserves_mass' does not depend on any axioms
+info: M19_UnifiedFullMetaAudit.lean:227:0: 'DAS.MathToolkit.M28.heat_step_damps_alternating_forest_noise' does not depend on any axioms
+info: M19_UnifiedFullMetaAudit.lean:228:0: 'DAS.MathToolkit.M28.heat_step_tv_bounded_ring' does not depend on any axioms
+info: M19_UnifiedFullMetaAudit.lean:229:0: 'DAS.MathToolkit.M28.heat_step_max_principle_ring' does not depend on any axioms
+info: M19_UnifiedFullMetaAudit.lean:230:0: 'DAS.MathToolkit.M28.metadynamics_deflation_forces_escape' does not depend on any axioms
+info: M19_UnifiedFullMetaAudit.lean:231:0: 'DAS.MathToolkit.M28.weighted_barycenter_equivariant_and_confined' does not depend on any axioms
+info: M19_UnifiedFullMetaAudit.lean:232:0: 'DAS.MathToolkit.M28.connection_holonomy_gauge_invariant' does not depend on any axioms
+info: M19_UnifiedFullMetaAudit.lean:233:0: 'DAS.MathToolkit.M28.truncated_horizon_lipschitz_pinch' does not depend on any axioms
+info: M19_UnifiedFullMetaAudit.lean:236:0: 'DAS.MathToolkit.M29.int_affine_majorant_finite_domain_exclusion' does not depend on any axioms
+info: M19_UnifiedFullMetaAudit.lean:237:0: 'DAS.MathToolkit.M29.rat_exact_chord_exclusion' does not depend on any axioms
+info: M19_UnifiedFullMetaAudit.lean:238:0: 'DAS.MathToolkit.M29.two_dim_support_plane_exclusion' does not depend on any axioms
+info: M19_UnifiedFullMetaAudit.lean:239:0: 'DAS.MathToolkit.M29.two_dim_support_plane_dominates' does not depend on any axioms
+info: M19_UnifiedFullMetaAudit.lean:240:0: 'DAS.MathToolkit.M29.q8_holonomy_nonabelian_order_sep' does not depend on any axioms
+info: M19_UnifiedFullMetaAudit.lean:241:0: 'DAS.MathToolkit.M29.q8_norm_multiplicative' does not depend on any axioms
+info: M19_UnifiedFullMetaAudit.lean:242:0: 'DAS.MathToolkit.M29.q8_pure_gauge_conjugation_invariants' does not depend on any axioms
+info: M19_UnifiedFullMetaAudit.lean:243:0: 'DAS.MathToolkit.M29.affine_pair_noncomm_order_sep' does not depend on any axioms
+info: M19_UnifiedFullMetaAudit.lean:244:0: 'DAS.MathToolkit.M29.signed_edge_vertex_potential_weak_duality' does not depend on any axioms
+info: M19_UnifiedFullMetaAudit.lean:245:0: 'DAS.MathToolkit.M29.schur_cauchy_schwarz_min_energy_lb' does not depend on any axioms
+info: M19_UnifiedFullMetaAudit.lean:246:0: 'DAS.MathToolkit.M29.discrete_abel_second_diff_pos' does not depend on any axioms
+info: M19_UnifiedFullMetaAudit.lean:247:0: 'DAS.MathToolkit.M29.discrete_abel_single_crossing_moment3_dom' does not depend on any axioms
+info: M19_UnifiedFullMetaAudit.lean:248:0: 'DAS.MathToolkit.M29.discrete_abel_plancherel_mu_sum_zero' does not depend on any axioms
+info: M19_UnifiedFullMetaAudit.lean:249:0: 'DAS.MathToolkit.M29.left_envelope_norm_preserve_quat' does not depend on any axioms
+info: M19_UnifiedFullMetaAudit.lean:250:0: 'DAS.MathToolkit.M29.speculative_drop_bias_identity' does not depend on any axioms
+info: M19_UnifiedFullMetaAudit.lean:251:0: 'DAS.MathToolkit.M29.canonical_vs_mechanical_gauge_shift' does not depend on any axioms
+info: M19_UnifiedFullMetaAudit.lean:254:0: 'DAS.MathToolkit.M30.odd_cycle_list_weak_duality' does not depend on any axioms
+info: M19_UnifiedFullMetaAudit.lean:255:0: 'DAS.MathToolkit.M30.odd_cycle_strong_duality_witness' does not depend on any axioms
+info: M19_UnifiedFullMetaAudit.lean:256:0: 'DAS.MathToolkit.M30.n_cell_weighted_cauchy_schwarz' does not depend on any axioms
+info: M19_UnifiedFullMetaAudit.lean:257:0: 'DAS.MathToolkit.M30.r27cube_80cell_schur_exact_lean' does not depend on any axioms
+info: M19_UnifiedFullMetaAudit.lean:258:0: 'DAS.MathToolkit.M30.d_dim_barycentric_hyperplane_exclusion' does not depend on any axioms
+info: M19_UnifiedFullMetaAudit.lean:259:0: 'DAS.MathToolkit.M30.WPow_strict_mono_all_k_ge_3' does not depend on any axioms
+info: M19_UnifiedFullMetaAudit.lean:260:0: 'DAS.MathToolkit.M30.two_mul_diff_eq_abel_all_k' does not depend on any axioms
+info: M19_UnifiedFullMetaAudit.lean:261:0: 'DAS.MathToolkit.M30.plancherel_mu_sum_zero_and_all_k_ge_3_dichotomy' does not depend on any axioms
+info: M19_UnifiedFullMetaAudit.lean:262:0: 'DAS.MathToolkit.M30.octonion_cd3_conjugate_and_norm_form' does not depend on any axioms
+info: M19_UnifiedFullMetaAudit.lean:263:0: 'DAS.MathToolkit.M30.octonion_left8_gram_eq_norm_I8' does not depend on any axioms
+info: M19_UnifiedFullMetaAudit.lean:264:0: 'DAS.MathToolkit.M30.sedenion_cd4_zero_divisor_and_oct_cocycle' does not depend on any axioms
+info: M19_UnifiedFullMetaAudit.lean:265:0: 'DAS.MathToolkit.M30.inv_stereo_unit_sphere_identity' does not depend on any axioms
+info: M19_UnifiedFullMetaAudit.lean:266:0: 'DAS.MathToolkit.M30.rank1_delta_contraction_and_divergence' does not depend on any axioms
+info: M19_UnifiedFullMetaAudit.lean:267:0: 'DAS.MathToolkit.M30.intertwining_fold_telescoping_error' does not depend on any axioms
+info: M19_UnifiedFullMetaAudit.lean:268:0: 'DAS.MathToolkit.M30.su2_overrelax_preserves_staple_trace' does not depend on any axioms
+info: M19_UnifiedFullMetaAudit.lean:269:0: 'DAS.MathToolkit.M30.two_shear_det_one_not_symplectic' does not depend on any axioms
+info: M19_UnifiedFullMetaAudit.lean:270:0: 'DAS.MathToolkit.M30.mean_masking_vs_positive_part_regression' does not depend on any axioms
+info: M19_UnifiedFullMetaAudit.lean:271:0: 'DAS.MathToolkit.M30.atomic_budget_reservation_invariant' does not depend on any axioms
+info: M19_UnifiedFullMetaAudit.lean:272:0: 'DAS.MathToolkit.M30.hdc_cyclic_wraparound_collision' does not depend on any axioms
+info: M19_UnifiedFullMetaAudit.lean:273:0: 'DAS.MathToolkit.M30.greedy_vs_opt_hitting_set_9q' does not depend on any axioms
+info: M19_UnifiedFullMetaAudit.lean:276:0: 'DAS.MathToolkit.M31.mat2_delta_contraction_and_amplification' does not depend on any axioms
+info: M19_UnifiedFullMetaAudit.lean:277:0: 'DAS.MathToolkit.M31.mat2_intertwining_fold_telescoping' does not depend on any axioms
+info: M19_UnifiedFullMetaAudit.lean:278:0: 'DAS.MathToolkit.M31.mat2_noncomm_fold_order_sep' does not depend on any axioms
+info: M19_UnifiedFullMetaAudit.lean:279:0: 'DAS.MathToolkit.M31.budget_trace_preserves_invariant' does not depend on any axioms
+info: M19_UnifiedFullMetaAudit.lean:280:0: 'DAS.MathToolkit.M31.octonion_cd3_norm_multiplicative' does not depend on any axioms
+info: M19_UnifiedFullMetaAudit.lean:281:0: 'DAS.MathToolkit.M31.sedenion_cd4_moufang_failure' does not depend on any axioms
+info: M19_UnifiedFullMetaAudit.lean:282:0: 'DAS.MathToolkit.M31.qec_bloch_lambda_norm_identity' does not depend on any axioms
+info: M19_UnifiedFullMetaAudit.lean:283:0: 'DAS.MathToolkit.M31.qec_d3_binomial_crossterm_and_contraction' does not depend on any axioms
+info: M19_UnifiedFullMetaAudit.lean:284:0: 'DAS.MathToolkit.M31.qec_p_eq_trace_ambiguity' does not depend on any axioms
+info: M19_UnifiedFullMetaAudit.lean:285:0: 'DAS.MathToolkit.M31.z2_constant_op_not_group' does not depend on any axioms
+info: M19_UnifiedFullMetaAudit.lean:286:0: 'DAS.MathToolkit.M31.finite_group_metric_averaging_invariance' does not depend on any axioms
+info: M19_UnifiedFullMetaAudit.lean:287:0: 'DAS.MathToolkit.M31.kronecker_sum8_rank_collapse' does not depend on any axioms
+info: M19_UnifiedFullMetaAudit.lean:288:0: 'DAS.MathToolkit.M31.amp_untracked_grad_norm_inflation' does not depend on any axioms
+info: M19_UnifiedFullMetaAudit.lean:289:0: 'DAS.MathToolkit.M31.pauli_truncation_l1_vs_l2_separation' does not depend on any axioms
+info: M19_UnifiedFullMetaAudit.lean:290:0: 'DAS.MathToolkit.M31.pauli_direction_dependent_bias_sep' does not depend on any axioms
+info: M19_UnifiedFullMetaAudit.lean:291:0: 'DAS.MathToolkit.M31.quotient_group_word_collision_cap' does not depend on any axioms
+info: M19_UnifiedFullMetaAudit.lean:292:0: 'DAS.MathToolkit.M31.mobius_double_cover_no_global_section' does not depend on any axioms
+info: M19_UnifiedFullMetaAudit.lean:293:0: 'DAS.MathToolkit.M31.speculative_rejection_drift_bias' does not depend on any axioms
+info: M19_UnifiedFullMetaAudit.lean:296:0: 'DAS.MathToolkit.M32.octonion_cd3_left_alternativity_universal' does not depend on any axioms
+info: M19_UnifiedFullMetaAudit.lean:297:0: 'DAS.MathToolkit.M32.octonion_cd3_right_alternativity_universal' does not depend on any axioms
+info: M19_UnifiedFullMetaAudit.lean:298:0: 'DAS.MathToolkit.M32.mat3_delta_contraction_and_amplification' does not depend on any axioms
+info: M19_UnifiedFullMetaAudit.lean:299:0: 'DAS.MathToolkit.M32.mat3_intertwining_fold_telescoping' does not depend on any axioms
+info: M19_UnifiedFullMetaAudit.lean:300:0: 'DAS.MathToolkit.M32.speculative_markov_tstep_drift_closed_form' does not depend on any axioms
+info: M19_UnifiedFullMetaAudit.lean:301:0: 'DAS.MathToolkit.M32.hyperssm_rank1_proj_sign_collision' does not depend on any axioms
+info: M19_UnifiedFullMetaAudit.lean:302:0: 'DAS.MathToolkit.M32.hyperssm_affine_real_sign_order_sep' does not depend on any axioms
+info: M19_UnifiedFullMetaAudit.lean:303:0: 'DAS.MathToolkit.M32.grqc_dirac_ratio_pointwise_lt_one_sup_one' does not depend on any axioms
+info: M19_UnifiedFullMetaAudit.lean:304:0: 'DAS.MathToolkit.M32.grqc_taylor_ratio_high_momentum_diverge' does not depend on any axioms
+info: M19_UnifiedFullMetaAudit.lean:305:0: 'DAS.MathToolkit.M32.fsg_icosahedral_frame_potential_t1_to_t6' does not depend on any axioms
+info: M19_UnifiedFullMetaAudit.lean:306:0: 'DAS.MathToolkit.M32.fsg_euler_char_match_not_collapse' does not depend on any axioms
+info: M19_UnifiedFullMetaAudit.lean:307:0: 'DAS.MathToolkit.M32.fsg_list_abel_witness_p2_to_p6' does not depend on any axioms
+info: M19_UnifiedFullMetaAudit.lean:308:0: 'DAS.MathToolkit.M32.mahler_polar_volume_simplex_vs_cube' does not depend on any axioms
+info: M19_UnifiedFullMetaAudit.lean:309:0: 'DAS.MathToolkit.M32.xinghan_r27_axis_swap_energy_collapse' does not depend on any axioms
+info: M19_UnifiedFullMetaAudit.lean:312:0: 'DAS.MathToolkit.M33.octonion_cd3_flexible_universal' does not depend on any axioms
+info: M19_UnifiedFullMetaAudit.lean:313:0: 'DAS.MathToolkit.M33.octonion_cd3_left_moufang_universal' does not depend on any axioms
+info: M19_UnifiedFullMetaAudit.lean:314:0: 'DAS.MathToolkit.M33.octonion_cd3_right_moufang_universal' does not depend on any axioms
+info: M19_UnifiedFullMetaAudit.lean:315:0: 'DAS.MathToolkit.M33.octonion_cd3_middle_moufang_universal' does not depend on any axioms
+info: M19_UnifiedFullMetaAudit.lean:316:0: 'DAS.MathToolkit.M33.general_vec_n_delta_contraction_and_amplification' does not depend on any axioms
+info: M19_UnifiedFullMetaAudit.lean:317:0: 'DAS.MathToolkit.M33.general_mat_n_intertwining_fold_telescoping' does not depend on any axioms
+info: M19_UnifiedFullMetaAudit.lean:318:0: 'DAS.MathToolkit.M33.mathpy_140_gaussian_memory_sample_barrier' does not depend on any axioms
+info: M19_UnifiedFullMetaAudit.lean:319:0: 'DAS.MathToolkit.M33.mathpy_238_thorp_shuffle_bijection_and_mixing' does not depend on any axioms
+info: M19_UnifiedFullMetaAudit.lean:320:0: 'DAS.MathToolkit.M33.mathpy_227_sk_critical_triangle_frustration_gap' does not depend on any axioms
+info: M19_UnifiedFullMetaAudit.lean:321:0: 'DAS.MathToolkit.M33.mathpy_376_box_transport_bijection_and_fredkin' does not depend on any axioms
+info: M19_UnifiedFullMetaAudit.lean:322:0: 'DAS.MathToolkit.M33.fsg_abel_half_int_exponent_separation' does not depend on any axioms
+info: M19_UnifiedFullMetaAudit.lean:323:0: 'DAS.MathToolkit.M33.speculative_markov_inhomogeneous_upper_envelope' does not depend on any axioms
+info: M19_UnifiedFullMetaAudit.lean:324:0: 'DAS.MathToolkit.M33.mahler_simplex_vs_cube_n_dim_ratio_step' does not depend on any axioms
+info: M19_UnifiedFullMetaAudit.lean:327:0: 'DAS.MathToolkit.M34.thorp_2powr_de_bruijn_exact_uniformity' does not depend on any axioms
+info: M19_UnifiedFullMetaAudit.lean:328:0: 'DAS.MathToolkit.M34.thorp_8card_step_bijection' does not depend on any axioms
+info: M19_UnifiedFullMetaAudit.lean:329:0: 'DAS.MathToolkit.M34.mahler_cross_polytope_exact_and_duality' does not depend on any axioms
+info: M19_UnifiedFullMetaAudit.lean:330:0: 'DAS.MathToolkit.M34.mahler_product_scaling_and_supermult' does not depend on any axioms
+info: M19_UnifiedFullMetaAudit.lean:331:0: 'DAS.MathToolkit.M34.mathpy_134_finite_monoid_star_height' does not depend on any axioms
+info: M19_UnifiedFullMetaAudit.lean:332:0: 'DAS.MathToolkit.M34.mathpy_113_birkhoff_matching_vdw_gap' does not depend on any axioms
+info: M19_UnifiedFullMetaAudit.lean:333:0: 'DAS.MathToolkit.M34.mathpy_157_hadwiger_alpha2_bound' does not depend on any axioms
+info: M19_UnifiedFullMetaAudit.lean:334:0: 'DAS.MathToolkit.M34.mathpy_266_mub_dim6_fourier_welch_bound' does not depend on any axioms
+info: M19_UnifiedFullMetaAudit.lean:335:0: 'DAS.MathToolkit.M34.mathpy_281_sk_qaoa_k4_variational_bound' does not depend on any axioms
+info: M19_UnifiedFullMetaAudit.lean:336:0: 'DAS.MathToolkit.M34.fsg_abel_quarter_int_exponent_sep' does not depend on any axioms
+info: M19_UnifiedFullMetaAudit.lean:337:0: 'DAS.MathToolkit.M34.vec_n_delta_iterated_contraction_t_step' does not depend on any axioms
+info: M19_UnifiedFullMetaAudit.lean:338:0: 'DAS.MathToolkit.M34.noflush_lazy_root_live_bytes_dominance' does not depend on any axioms
+info: M19_UnifiedFullMetaAudit.lean:341:0: 'DAS.MathToolkit.M35.false_sharing_chunk_lifetime_coupling' does not depend on any axioms
+info: M19_UnifiedFullMetaAudit.lean:342:0: 'DAS.MathToolkit.M35.adaptive_flush_threshold_monotone_and_bounds' does not depend on any axioms
+info: M19_UnifiedFullMetaAudit.lean:343:0: 'DAS.MathToolkit.M35.mathpy_126_psd_shift_matching_rank_core' does not depend on any axioms
+info: M19_UnifiedFullMetaAudit.lean:344:0: 'DAS.MathToolkit.M35.mathpy_229_kesten_stigum_3state_4state_tree' does not depend on any axioms
+info: M19_UnifiedFullMetaAudit.lean:345:0: 'DAS.MathToolkit.M35.mathpy_017_diophantine_irrationality_bracket' does not depend on any axioms
+info: M19_UnifiedFullMetaAudit.lean:346:0: 'DAS.MathToolkit.M35.mathpy_218_ising_pinned_boundary_transfer' does not depend on any axioms
+info: M19_UnifiedFullMetaAudit.lean:347:0: 'DAS.MathToolkit.M35.mathpy_260_penrose_horizon_rigidity_grqc' does not depend on any axioms
+info: M19_UnifiedFullMetaAudit.lean:348:0: 'DAS.MathToolkit.M35.thorp_2powr_both_inverses_and_injectivity' does not depend on any axioms
+info: M19_UnifiedFullMetaAudit.lean:349:0: 'DAS.MathToolkit.M35.mahler_submult_strict_and_simplex_ratio' does not depend on any axioms
+info: M19_UnifiedFullMetaAudit.lean:350:0: 'DAS.MathToolkit.M35.fsg_abel_eighth_int_exponent_sep' does not depend on any axioms
+info: M19_UnifiedFullMetaAudit.lean:351:0: 'DAS.MathToolkit.M35.vec_n_inhom_contraction_t_step' does not depend on any axioms
+info: M19_UnifiedFullMetaAudit.lean:352:0: 'DAS.MathToolkit.M35.welch_bound_gram_cauchy_schwarz_and_sic' does not depend on any axioms
+info: M19_UnifiedFullMetaAudit.lean:355:0: 'DAS.MathToolkit.M36.lifetime_pinning_gap_bound' does not depend on any axioms
+info: M19_UnifiedFullMetaAudit.lean:356:0: 'DAS.MathToolkit.M36.fine_theta_monotone_interpolation' does not depend on any axioms
+info: M19_UnifiedFullMetaAudit.lean:357:0: 'DAS.MathToolkit.M36.mathpy_261_anderson_finite_disorder_gershgorin' does not depend on any axioms
+info: M19_UnifiedFullMetaAudit.lean:358:0: 'DAS.MathToolkit.M36.mathpy_280_voa_conformal_mobius_sl2z_core' does not depend on any axioms
+info: M19_UnifiedFullMetaAudit.lean:359:0: 'DAS.MathToolkit.M36.mathpy_287_free_group_reduced_word_trace_core' does not depend on any axioms
+info: M19_UnifiedFullMetaAudit.lean:360:0: 'DAS.MathToolkit.M36.mathpy_295_kadison_ringrose_hochschild_m2_core' does not depend on any axioms
+info: M19_UnifiedFullMetaAudit.lean:361:0: 'DAS.MathToolkit.M36.mathpy_317_thomason_globular_nerve_core' does not depend on any axioms
+info: M19_UnifiedFullMetaAudit.lean:362:0: 'DAS.MathToolkit.M36.fsg_abel_sixteenth_int_exponent_sep' does not depend on any axioms
+info: M19_UnifiedFullMetaAudit.lean:363:0: 'DAS.MathToolkit.M36.mahler_central_binom_and_product_bounds' does not depend on any axioms
+info: M19_UnifiedFullMetaAudit.lean:364:0: 'DAS.MathToolkit.M36.thorp_2powr_deck_bit_involution_and_conservation' does not depend on any axioms
+info: M19_UnifiedFullMetaAudit.lean:365:0: 'DAS.MathToolkit.M36.vec_n_lyapunov_amortized_budget_envelope' does not depend on any axioms
+info: M19_UnifiedFullMetaAudit.lean:366:0: 'DAS.MathToolkit.M36.welch_tetrahedral_exact_tight_frame' does not depend on any axioms
 
 leanchecker --fresh M19_UnifiedFullMetaAudit exit code: 0

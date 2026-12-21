@@ -1,0 +1,36 @@
+# M36 — Lifetime-Aware Chunk Pinning, Fine Rational `θ` Chain, `mathpy` `#26–#30` Finite Cores & Exact Tight Frames (`v0.14.0`, Cycle 9 / Phase 18)
+
+## Overview
+
+- **Lean module**: [`lean/M36_LifetimePinningMathpyQ26To30Core.lean`](../lean/M36_LifetimePinningMathpyQ26To30Core.lean) (`2,017` lines, `126` `theorem` + `69` `def` = `195/195` **100% literal `[]`** zero-axiom declarations, **zero external imports / `Mathlib`-free**, zero `Quot`, zero `Int.*`, zero `sorry` / `admit` / `native_decide` / `unsafe` / `partial`).
+- **Python verifier**: [`das_math_toolkit/m36_lifetime_pinning_mathpy_q26to30.py`](../das_math_toolkit/m36_lifetime_pinning_mathpy_q26to30.py) (exact `int`/`Fraction`/`bool` arithmetic, `-O`-safe `ValueError` checks with zero bare `assert`s, strict exact-type & DoS guards).
+- **Receipts**: [`results/m36_benchmarks.json`](../results/m36_benchmarks.json) (`3dbba5a7cc9e058a9f1886e22722199ca9f0cd0578acda8f43a1d5ae0a925d0d`), [`results/universal_toolkit_v0140_benchmarks.json`](../results/universal_toolkit_v0140_benchmarks.json) (`d2fe564ecda75c41f755a8aa518be7e0c46b4f3e9343c22a51ab0acd4af00b61`), [`results/lean4_universal_toolkit_audit.txt`](../results/lean4_universal_toolkit_audit.txt) (`32` Lean files, `238` headline theorems, `160` literal `[]` in `M24`–`M36`, `171` literal `[]` overall).
+- **5-agent adversarial review**: `BLOCKED_PENDING` — the 5 independent R1 auditor subagents could not start (LLM quota `resource_exhausted`); **5/5 PASS is NOT claimed**. Interim author-agent mechanical self-audit (not independent): post-rebase `lake build` + `leanchecker --fresh M08/M19` exit 0, M36 `199/199` decls literal `[]`, 84/84 tests, hygiene clean — [`results/m36_5agent_adversarial_audit.json`](../results/m36_5agent_adversarial_audit.json) `28900ce5559e2d203f0fedabe0a76adcb9c784e307fe432ae1ce8997a0aab2e4` (automated same-model AI review, not external human peer review).
+
+## 12 Unconditional Zero-Axiom Headline Theorems
+
+| # | Line | Theorem | What Is Proved (All Literal `[]`) | Explicit Scope Limits |
+|---:|---:|---|---|---|
+| 1 | `L545` | `lifetime_pinning_gap_bound` | Exact pinning gate (`dB − dA > Δ` ⇒ `0` penalty for all `t`; `≤ Δ` ⇒ `+sA` on `(dA, dB]`, wasted byte-steps `≤ sA·Δ`, sandwich `sepLive ≤ pinnedLive ≤ mergedLive`) | Two-chunk local model; full multi-cone DAG optimality is empirical (`Phase 18` sweep) |
+| 2 | `L623` | `fine_theta_monotone_interpolation` | Strict cross-mult chain `0/1 < 1/10 < 3/20 < 1/5 < 1/4 < 3/10 < 1/1`, exact equivalences `1/5 = 2/10` & `1/4 = 5/20`, universal `shouldFlush` monotonicity for all `cur, cap : Nat` | Does not predict optimal `(θ, Δ)` across DAG families |
+| 3 | `L681` | `mathpy_261_anderson_finite_disorder_gershgorin` | Discrete 1D/2D nearest-neighbor Anderson Gershgorin radius `d_deg + h` (`2+h`, `4+h`), universal `ZInt` 1D dimer shifted quadratic identity, universal `ZInt` 4-cycle shifted PSD form (`h + v_i ≥ 0`) | Finite discrete Anderson core; continuum spectral localization & Lyapunov exponents out of scope |
+| 4 | `L853` | `mathpy_280_voa_conformal_mobius_sl2z_core` | VOA polynomial energy monotonicity, `SL(2,ℤ)` closure (`det(XY) = 1`, `X·adj(X) = I`) over `ZInt` (`zDet_mul_eq`), unitary Virasoro discrete-series `0 < c_m < 1` (`c_1=1/2, c_2=7/10, c_3=4/5`) | Finite algebraic core; full modular vertex operator algebras out of scope |
+| 5 | `L946` | `mathpy_287_free_group_reduced_word_trace_core` | Free group `F₂` generator involution, non-increasing reduced-word length, faithful trace `τ(g·g⁻¹) = τ(g⁻¹·g) = 1` & cyclicity `τ(g₁g₂) = τ(g₂g₁)` for all `g, g₁, g₂`, interpolated factor scaling `t(r−1)=s−1` | Word-level `F₂` core (16 non-overlapping arms in `isInvPair`); operator-algebraic free-group factor isomorphism out of scope |
+| 6 | `L1005` | `mathpy_295_kadison_ringrose_hochschild_m2_core` | Universal Hochschild coboundary `δ²(δ¹ f)(a,b,c) = 0` for all `f : ZInt → ZInt`, non-commutative inner-derivation Leibniz rule `d_X(AB) = d_X(A)B + A d_X(B)` on all `Mat2Z`, `δ¹(id)(a,b) = a·b` | Algebraic ring/matrix core; bounded Banach/von Neumann cohomology (`H^n(M, M) = 0`) out of scope |
+| 7 | `L1092` | `mathpy_317_thomason_globular_nerve_core` | All 6 simplicial face identities `∂_i ∂_j = ∂_{j-1} ∂_i` (`0 ≤ i < j ≤ 3`) on `Δ³`, plus universal **Eckmann–Hilton** coincidence & commutativity over ANY `α : Type` with shared-unit interchange | Finite nerve skeleton + generic Type Eckmann–Hilton; full Thomason model structure on `Cat` / strict ∞-categories out of scope |
+| 8 | `L1245` | `fsg_abel_sixteenth_int_exponent_sep` | `FSG` Abel separation (`T=[3], U=[2,2,1]`) at `p = m/16` for ALL `m ≥ 1`: `1..15` (`3^m < 3^16`), `16..23` (`3^m < 5^16`), `24..31` (8 exact lower brackets `4/3..13/7`), **`m=32` (`p=2`) exact zero `9 = 9`**, ALL `m ≥ 33` via 15 upper brackets `14/13..2/1` + `65536 ≤ 43046721` induction (`r=0, k≥1` via `2·2^{3+k'}+1 < 3^{3+k'}`) | Discrete rational grid `p ∈ (1/16)ℤ_{≥1}`; continuum `p ∈ ℝ` monotonicity left to real-analysis closure |
+| 9 | `L1570` | `mahler_central_binom_and_product_bounds` | Universal central-binomial sandwich `C(2n,n) ≤ 4^n ≤ (2n+1)·C(2n,n)` for all `n : Nat`, exact Mahler recurrence `(n+1)·C(2n+2,n+1) = 2(2n+1)·C(2n,n)`, spot-checks `n=0..5` (`1,2,6,20,70,252`) | Discrete harmonic/binomial core; general convex-body Mahler conjecture remains open |
+| 10 | `L1674` | `thorp_2powr_deck_bit_involution_and_conservation` | Deck-level Thorp routing bijection on `{2j, 2j+1}`, disjointness across `j₁ ≠ j₂`, `< 2n` range, exact inverse `(halfNat, thorpUnroute c ∘ parityB)` (using `Nat.not_succ_le_zero` without `nomatch` `[propext]`), pair-swap involution, full `thorpApplyPairs` length & sum conservation, `2·2^r = 2^{r+1}` | One-round deterministic routing & conservation; multi-round total-variation mixing bound out of scope |
+| 11 | `L1858` | `vec_n_lyapunov_amortized_budget_envelope` | Arbitrary-dimension `v : List ZInt` `‖v‖² ≥ 0`, exact `‖c^T·v‖² = (c²)^T·‖v‖²`, universal contractive envelope `‖c^T·v‖² ≤ (d²)^T·‖v‖²` (`c² ≤ d²`), guarded `BudgetOp` trace invariant `balance + spent = init + refunded` | Exact integer scaling dynamics; nonlinear/stochastic Lyapunov drift out of scope |
+| 12 | `L1933` | `welch_tetrahedral_exact_tight_frame` | Constructive tetrahedral ETF (`N=4, d=3`) in `ZInt³`: `⟨v_i,v_i⟩=3`, `⟨v_i,v_j⟩=-1`, exact Welch equality `3·48 = 144 = 16·9` & off-diagonal `3·3·1 = (4-3)·9`, universal **Parseval identity** `∑_{i=0}^3 ⟨v_i, x⟩² = 4(x₀²+x₁²+x₂²)` via 4-line `zParallelogram` | Real `N=4, d=3` ETF; complex higher-dimensional SIC-POVM existence (Zauner's conjecture) remains open |
+
+## Preserved Prior Standalone Receipts (`M28`–`M35`)
+
+- `M28`: `1e6eacf09b8319d1c166b3c63e604324ac92e1f5de9c5b5347756d10c3e3eb11`
+- `M29`: `c01166e19bf268ee081a730f5caf9ecbf12d70e13dfcacd84fa47b3df0a569b8`
+- `M30`: `b29426f4c1731429c63fa6c30c82263275c5b896ae8988070be4243f5585674e`
+- `M31`: `4af612934043fc079f390e664f04fbf0787414f00b71b1edfb63afa1400df09f`
+- `M32`: `d7d903e8b2daa35a951ffc9b546c8e5dccce4cb5858a66b87dc249096a694c27`
+- `M33`: `e20843333af52a902257949e4e0cba2a9e6c5ed72a090cdc57899062d52df04b`
+- `M34`: `0946c2f9a6ac55bb664deedd506e18c8d732df7411061011b11048daeae9ed13`
+- `M35`: `a6125f8fd52845ce2e812af1983ae249be26f3f4410d8cbe0334cb69e72d5bb7`

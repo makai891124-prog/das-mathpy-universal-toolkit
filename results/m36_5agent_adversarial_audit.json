@@ -1,0 +1,37 @@
+{
+  "cycle": 9,
+  "five_agent_block_reason": "All 5 R1 auditor subagents (and 5 replacement alternates) failed to start: LLM 'Individual quota reached' (resource_exhausted). No R1 verdicts were produced; 5/5 PASS is NOT claimed.",
+  "five_agent_status": "BLOCKED_PENDING",
+  "interim_verification": "mechanical_self_audit_by_author_agent_not_independent",
+  "mechanical_self_audit": {
+    "lake_build_exit": 0,
+    "lake_build_jobs": 67,
+    "leanchecker_fresh_M08_exit": 0,
+    "leanchecker_fresh_M19_exit": 0,
+    "m19_counts": {
+      "files": 32,
+      "literal_empty_M24_M36": 160,
+      "literal_empty_overall": 171,
+      "m08_theorems": 35,
+      "m19_theorems": 238
+    },
+    "m36_decls_literal_no_axioms": "199/199 (126 theorem + 69 def + structures/inductives), stdin #print axioms",
+    "m36_forbidden_tokens": "none (sorry/admit/native_decide/axiom/Mathlib/Quot/Int./unsafe/implemented_by/extern)",
+    "m36_imports": [],
+    "m36_receipt": "3dbba5a7cc9e058a9f1886e22722199ca9f0cd0578acda8f43a1d5ae0a925d0d",
+    "pinned_M35_receipt_updated_to_upstream": "a6125f8fd52845ce2e812af1983ae249be26f3f4410d8cbe0334cb69e72d5bb7",
+    "pyc_count": 0,
+    "python_O_mode_receipt": "3dbba5a7cc9e058a9f1886e22722199ca9f0cd0578acda8f43a1d5ae0a925d0d (identical under -O)",
+    "python_unittests": "84/84 OK (python3 -B -m unittest discover -s tests)",
+    "rebased_onto_origin_main": "9ebbc1c (PR #9 merged, incl. Wave 7/8 M34/M35 fixes)",
+    "scan_repo_hygiene_clean": true,
+    "v0140_receipt": "d2fe564ecda75c41f755a8aa518be7e0c46b4f3e9343c22a51ab0acd4af00b61 (regenerated after rebase: upstream Wave 8 changed M35 receipt to a6125f8f...)",
+    "version_consistency_0_14_0": true
+  },
+  "module": "M36_LifetimePinningMathpyQ26To30Core",
+  "points_weight": 0.0,
+  "receipt_sha256": "28900ce5559e2d203f0fedabe0a76adcb9c784e307fe432ae1ce8997a0aab2e4",
+  "review_type": "automated_same_model_5agent_adversarial_review_not_external_human_peer_review",
+  "schema": "das.m36_5agent_adversarial_audit.v1",
+  "version": "0.14.0"
+}

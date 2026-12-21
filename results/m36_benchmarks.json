@@ -1,0 +1,109 @@
+{
+  "module": "M36_LifetimePinningMathpyQ26To30Core",
+  "version": "0.14.0",
+  "passed": true,
+  "all_passed": true,
+  "checks_count": 12,
+  "checks": {
+    "lifetime_pinning_gap_bound": {
+      "passed": true,
+      "gap": 6,
+      "max_gap": 5,
+      "blocked_at_max_gap": true,
+      "wasted_byte_steps_if_merged": 6144
+    },
+    "fine_theta_monotone_interpolation": {
+      "passed": true,
+      "cap": 12000,
+      "chain": [
+        "0/1",
+        "1/10",
+        "3/20",
+        "1/5",
+        "1/4",
+        "3/10",
+        "1/1"
+      ],
+      "implications_checked": 60
+    },
+    "mathpy_261_anderson_finite_disorder_gershgorin": {
+      "passed": true,
+      "max_h": 3,
+      "d1_r_at_h1": 3,
+      "d2_r_at_h1": 5,
+      "cases_checked": 224
+    },
+    "mathpy_280_voa_conformal_mobius_sl2z_core": {
+      "passed": true,
+      "sl2z_pairs_checked": 25,
+      "c_1_to_3": [
+        "1/2",
+        "7/10",
+        "4/5"
+      ]
+    },
+    "mathpy_287_free_group_reduced_word_trace_core": {
+      "passed": true,
+      "gens": [
+        "a",
+        "A",
+        "b",
+        "B"
+      ],
+      "pairs_checked": 16
+    },
+    "mathpy_295_kadison_ringrose_hochschild_m2_core": {
+      "passed": true,
+      "cobound_checked": 108,
+      "leibniz_checked": 64
+    },
+    "mathpy_317_thomason_globular_nerve_core": {
+      "passed": true,
+      "simplicial_identities_checked": 6
+    },
+    "fsg_abel_sixteenth_int_exponent_sep": {
+      "passed": true,
+      "neg_range": "1..31",
+      "zero_at_m": 32,
+      "pos_range": "33..64",
+      "pos_checked": 32,
+      "neg_brackets": 8,
+      "pos_brackets": 15
+    },
+    "mahler_central_binom_and_product_bounds": {
+      "passed": true,
+      "max_n": 12,
+      "spots_0_to_5": [
+        1,
+        2,
+        6,
+        20,
+        70,
+        252
+      ]
+    },
+    "thorp_2powr_deck_bit_involution_and_conservation": {
+      "passed": true,
+      "r": 4,
+      "deck_size": 32,
+      "total_card_sum": 496
+    },
+    "vec_n_lyapunov_amortized_budget_envelope": {
+      "passed": true,
+      "dim": 5,
+      "steps": 5,
+      "norm0": 103,
+      "final_balance": 50,
+      "final_spent": 80,
+      "final_refunded": 30
+    },
+    "welch_tetrahedral_exact_tight_frame": {
+      "passed": true,
+      "N": 4,
+      "d": 3,
+      "gram_sum_sq": 48,
+      "parseval_points_checked": 36
+    }
+  },
+  "receipt_sha256": "3dbba5a7cc9e058a9f1886e22722199ca9f0cd0578acda8f43a1d5ae0a925d0d"
+}

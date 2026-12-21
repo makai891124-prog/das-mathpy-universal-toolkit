@@ -1,0 +1,101 @@
+{
+  "module": "M34_Thorp8MahlerDualAndMathpyQ6To15Core",
+  "version": "0.12.0",
+  "passed": true,
+  "all_passed": true,
+  "checks_count": 12,
+  "checks": {
+    "thorp_2powr_marginal": {
+      "passed": true,
+      "max_r": 4,
+      "checked_pairs": 340
+    },
+    "thorp_8card_step_bijection": {
+      "passed": true,
+      "marginal_cell_count": 512,
+      "total_schedules": 4096,
+      "distinct_perms": 4096,
+      "eight_factorial": 40320,
+      "tv_lower_bound": "283/315"
+    },
+    "mahler_cross_polytope_duality": {
+      "passed": true,
+      "max_n": 12,
+      "samples": {
+        "n1": {
+          "cube_cross": "4",
+          "simplex": "4"
+        },
+        "n2": {
+          "cube_cross": "8",
+          "simplex": "27/4"
+        },
+        "n3": {
+          "cube_cross": "32/3",
+          "simplex": "64/9"
+        },
+        "n4": {
+          "cube_cross": "32/3",
+          "simplex": "3125/576"
+        }
+      }
+    },
+    "mahler_scaling_and_supermult": {
+      "passed": true,
+      "checked_pairs": 49
+    },
+    "mathpy_134_monoids": {
+      "passed": true,
+      "r3_aperiodic": true,
+      "z2_non_aperiodic": true
+    },
+    "mathpy_113_vdw_and_matchings": {
+      "passed": true,
+      "k4_matchings": 3,
+      "c4_matchings": 2,
+      "k3_matchings": 0
+    },
+    "mathpy_157_hadwiger_alpha2": {
+      "passed": true,
+      "c5_alpha": 2,
+      "c5_proper_2colorings": 0,
+      "c5_chi": 3
+    },
+    "mathpy_266_f6_eisenstein_mub": {
+      "passed": true,
+      "f6_gram_ok": true,
+      "f6_unbiased_ok": true,
+      "d6_mub_ceiling": 7
+    },
+    "mathpy_281_sk_qaoa_k4": {
+      "passed": true,
+      "k4_histogram": {
+        "-2": 6,
+        "0": 8,
+        "6": 2
+      },
+      "frustration_gap": 4
+    },
+    "fsg_abel_quarter_int": {
+      "passed": true,
+      "max_m": 40,
+      "zero_at_m": 8
+    },
+    "vec_n_iterated_contraction": {
+      "passed": true,
+      "steps": 4,
+      "strict_decay": true
+    },
+    "noflush_lazy_root_dominance": {
+      "passed": true,
+      "checked_steps": 9,
+      "strict_gap_steps": [
+        0,
+        1,
+        2,
+        3
+      ]
+    }
+  },
+  "receipt_sha256": "0946c2f9a6ac55bb664deedd506e18c8d732df7411061011b11048daeae9ed13"
+}

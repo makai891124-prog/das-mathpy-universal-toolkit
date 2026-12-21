@@ -25,13 +25,14 @@ import M30_GeneralOddCycleAbelAndOctonionCore
 import M31_NonCommDeltaMoufangBlochAndBudgetCore
 import M32_UniversalOctAltMat3MarkovSpecAnd29RepoCore
 import M33_OctMoufangMatNMathpyTop4AndRealAbelCore
+import M34_Thorp8MahlerDualAndMathpyQ6To15Core
 
 /-!
 # M19_UnifiedFullMetaAudit.lean
 
 Full-spectrum zero-axiom kernel meta-auditor importing ALL **16 domain modules** (`M01`–`M07`,
 `M09`–`M17`, covering all 17 mathematical disciplines of `mathpy` without discrimination), the
-**Higher-Abstraction Unifying Meta-Layer (`M18`)**, PLUS the **Phase 8–15 Cognitive-Core Expansion
+**Higher-Abstraction Unifying Meta-Layer (`M18`)**, PLUS the **Phase 8–16 Cognitive-Core Expansion
 Modules (`M24` Hat Monotile Holography, `M25` ATG Adelic Tensor Core, `M26` COTG Obstruction-Forcing
 Bridge, `M27` Arithmetic Invariant Jump & LTE Certifier, `M28` Dual-Envelope Peak-Skyline &
 Potential-Connection Field, `M29` Multi-Dimensional Dual Envelope, Non-Abelian `Q₈` Holonomy,
@@ -43,9 +44,12 @@ Octonion Left/Right Alternativity, `Mat3Z` Delta/Fold, `T`-Step Speculative Mark
 29/29 GitHub Account Synergy: `HyperSSM`, `gr-qc`, `FSG`, `Mahler`, `Xinghan`, `M33` Universal `CD3`
 Octonion Flexibility & Left/Right/Middle Moufang Identities, `∀ n : Nat` `Vec_n` Delta / `Mat_n` Fold,
 `mathpy` Top-4 Queued Finite Cores `140/238/227/376`, All-`m ≥ 1` Half-Int `FSG` Abel Separation,
-Inhomogeneous `T`-Step Speculative Markov Envelope & All-`n ≥ 2` Mahler Volume Dominance)** (= 27 active
-core modules; 29 Lean files total including `M08` and `M19`) — **202 unconditional headline theorems total**
-(including **124 literal zero-axiom `[]`** theorems in `M24`–`M33`, and **135 literal `[]`** overall) —
+Inhomogeneous `T`-Step Speculative Markov Envelope & All-`n ≥ 2` Mahler Volume Dominance,
+`M34` Universal `2^R` Thorp Marginals & `8`-Card Step Bijection, Mahler `L_∞`/`L_1` Cross-Polytope
+Polar-Dual Pair & Submultiplicativity, `mathpy` `#6–#15` Finite Cores `134/113/157/266/281`,
+Quarter-Int `FSG` Abel, `T`-Step `Vec_n` Contraction & No-Flush Dominance)** (= 28 active
+core modules; 30 Lean files total including `M08` and `M19`) — **214 unconditional headline theorems total**
+(including **136 literal zero-axiom `[]`** theorems in `M24`–`M34`, and **147 literal `[]`** overall) —
 and printing `#print axioms` on EVERY SINGLE ONE so `lake clean && lake build` +
 `lake env leanchecker --fresh M19_UnifiedFullMetaAudit` cryptographically certifies:
 - ZERO external dependencies (`Mathlib`-free);
@@ -308,3 +312,17 @@ and printing `#print axioms` on EVERY SINGLE ONE so `lake clean && lake build` +
 #print axioms DAS.MathToolkit.M33.fsg_abel_half_int_exponent_separation
 #print axioms DAS.MathToolkit.M33.speculative_markov_inhomogeneous_upper_envelope
 #print axioms DAS.MathToolkit.M33.mahler_simplex_vs_cube_n_dim_ratio_step
+
+-- M34: Universal 2^R Thorp Marginals, Mahler L_1 Cross-Polytope Duality, mathpy #6-#15 Finite Cores (134/113/157/266/281), Quarter-Int FSG Abel, T-Step Vec_n Contraction & No-Flush Dominance (12 theorems, literal [])
+#print axioms DAS.MathToolkit.M34.thorp_2powr_de_bruijn_exact_uniformity
+#print axioms DAS.MathToolkit.M34.thorp_8card_step_bijection
+#print axioms DAS.MathToolkit.M34.mahler_cross_polytope_exact_and_duality
+#print axioms DAS.MathToolkit.M34.mahler_product_scaling_and_supermult
+#print axioms DAS.MathToolkit.M34.mathpy_134_finite_monoid_star_height
+#print axioms DAS.MathToolkit.M34.mathpy_113_birkhoff_matching_vdw_gap
+#print axioms DAS.MathToolkit.M34.mathpy_157_hadwiger_alpha2_bound
+#print axioms DAS.MathToolkit.M34.mathpy_266_mub_dim6_fourier_welch_bound
+#print axioms DAS.MathToolkit.M34.mathpy_281_sk_qaoa_k4_variational_bound
+#print axioms DAS.MathToolkit.M34.fsg_abel_quarter_int_exponent_sep
+#print axioms DAS.MathToolkit.M34.vec_n_delta_iterated_contraction_t_step
+#print axioms DAS.MathToolkit.M34.noflush_lazy_root_live_bytes_dominance

@@ -42,16 +42,20 @@ def _is_int_nonbool(v: Any) -> bool:
     return isinstance(v, numbers.Integral) and not isinstance(v, (bool, np.bool_))
 
 
-def _require_finite_seq(values: Sequence[float], name: str = "values") -> List[float]:
-    out: List[float] = []
-    for v in values:
-        if not _is_real_nonbool(v):
-            raise ValueError(f"{name} must contain only non-bool real numbers")
+def _to_finite_float(v: Any, name: str) -> float:
+    if not _is_real_nonbool(v):
+        raise ValueError(f"{name} must be a non-bool real number")
+    try:
         fv = float(v)
-        if not math.isfinite(fv):
-            raise ValueError(f"{name} must contain only finite real numbers")
-        out.append(fv)
-    return out
+    except OverflowError as exc:
+        raise ValueError(f"{name} must fit in float64") from exc
+    if not math.isfinite(fv):
+        raise ValueError(f"{name} must be finite")
+    return fv
+
+
+def _require_finite_seq(values: Sequence[float], name: str = "values") -> List[float]:
+    return [_to_finite_float(v, name) for v in values]
 
 
 def _validate_step_mode(step_mode: str) -> None:
@@ -415,28 +419,37 @@ def heat_smooth_float(values: Sequence[float], steps: int) -> np.ndarray:
 
 def weighted_barycenter(masses: Sequence[float], coords: Sequence[Sequence[float]]) -> Dict[str, Any]:
     """Compute overflow/subnormal-safe mass-weighted gravitational barycenter of peaks."""
-    if len(masses) != len(coords):
+    masses_list = list(masses)
+    coords_in = list(coords)
+    if len(masses_list) != len(coords_in):
         raise ValueError("masses and coords must have identical length")
-    if len(masses) == 0:
+    if len(masses_list) == 0:
         return {"total_mass": 0.0, "barycenter": None, "confined": True}
-    m_list = _require_finite_seq(masses, "masses")
+    m_list = _require_finite_seq(masses_list, "masses")
     m = np.asarray(m_list, dtype=np.float64)
     if np.any(m < 0.0):
         raise ValueError("masses must be finite and non-negative")
-    X_arr = np.asarray(coords)
-    if X_arr.dtype == bool or X_arr.dtype.kind == "b":
-        raise ValueError("coords must contain only non-bool real numbers")
-    if X_arr.ndim == 1:
-        X_arr = X_arr.reshape(-1, 1)
-    if X_arr.ndim != 2:
-        raise ValueError("coords must be a 1D or 2D sequence of real numbers")
-    if X_arr.shape[0] != len(m_list):
+    coords_list = coords_in
+    coords_list = list(coords)
+    if len(m_list) != len(coords_list):
         raise ValueError("masses and coords must have identical length")
-    for row in X_arr:
-        for val in row:
-            if not _is_real_nonbool(val):
-                raise ValueError("coords must contain only non-bool real numbers")
-    X = X_arr.astype(np.float64)
+    if len(coords_list) == 0:
+        return {"total_mass": 0.0, "barycenter": None, "confined": True}
+    rows_f: List[List[float]] = []
+    for row in coords_list:
+        if isinstance(row, (str, bytes)):
+            raise ValueError("coords must contain only non-bool real numbers")
+        if hasattr(row, "__iter__"):
+            row_vals = [_to_finite_float(val, "coords") for val in row]
+        else:
+            row_vals = [_to_finite_float(row, "coords")]
+        if not row_vals:
+            raise ValueError("coords rows must be non-empty")
+        rows_f.append(row_vals)
+    dim = len(rows_f[0])
+    if any(len(r) != dim for r in rows_f):
+        raise ValueError("coords must be a rectangular 1D or 2D sequence of real numbers")
+    X = np.asarray(rows_f, dtype=np.float64)
     if not np.all(np.isfinite(X)):
         raise ValueError("coords must be finite")
     m_max = float(np.max(m))
@@ -447,6 +460,7 @@ def weighted_barycenter(masses: Sequence[float], coords: Sequence[Sequence[float
     w = m / m_max
     w_sum = float(np.sum(w))
     p = w / w_sum
+    active = p > 0.0
     lo = np.min(X, axis=0)
     hi = np.max(X, axis=0)
     center = np.zeros(X.shape[1], dtype=np.float64)
@@ -456,8 +470,8 @@ def weighted_barycenter(masses: Sequence[float], coords: Sequence[Sequence[float
         if math.isfinite(span):
             center[d] = lo[d] + float(np.sum(p * (X[:, d] - lo[d])))
         else:
-            cscale = float(np.max(np.abs(X[:, d])))
-            center[d] = float(np.sum(p * (X[:, d] / cscale))) * cscale if cscale > 0.0 else 0.0
+            cscale = float(np.max(np.abs(X[active, d])))
+            center[d] = float(np.sum(p[active] * (X[active, d] / cscale))) * cscale if cscale > 0.0 else 0.0
     tols = np.array([1e-12 * max(1.0, abs(float(lo[d])), abs(float(hi[d]))) for d in range(X.shape[1])], dtype=np.float64)
     confined = bool(np.all(np.isfinite(center)) and np.all(center >= lo - tols) and np.all(center <= hi + tols))
     with np.errstate(over="ignore"):
@@ -524,15 +538,12 @@ def spherical_cap_area_fraction(dim: int, half_angle_deg: float, panels: int = 2
     avoiding high-dimensional quadrature peak under-resolution and cancellation near `θ = 0`.
     The `panels` parameter is kept and validated for API compatibility.
     """
-    if isinstance(dim, bool) or not isinstance(dim, int) or dim < 2:
+    if not _is_int_nonbool(dim) or int(dim) < 2:
         raise ValueError("dim must be an integer >= 2")
-    if isinstance(panels, bool) or not isinstance(panels, int) or panels < 2:
+    dim = int(dim)
+    if not _is_int_nonbool(panels) or int(panels) < 2:
         raise ValueError("panels must be an integer >= 2")
-    if isinstance(half_angle_deg, bool) or not isinstance(half_angle_deg, (int, float)):
-        raise ValueError("half_angle_deg must be a real number")
-    deg = float(half_angle_deg)
-    if not math.isfinite(deg):
-        raise ValueError("half_angle_deg must be finite")
+    deg = _to_finite_float(half_angle_deg, "half_angle_deg")
     if deg <= 0.0:
         return 0.0
     if deg >= 180.0:
@@ -600,17 +611,25 @@ def run_dual_envelope_skyline_ascent(
     selection rather than a hard visibility-only jump.
     """
     vals = _require_finite_seq(height, "height")
-    if barrier_sigma <= 0.0 or not math.isfinite(barrier_sigma):
+    for iname, ival in (("start_idx", start_idx), ("budget", budget), ("smooth_steps", smooth_steps)):
+        if not _is_int_nonbool(ival):
+            raise ValueError(f"{iname} must be a non-bool integer")
+    start_idx_i, budget_i, smooth_steps_i = int(start_idx), int(budget), int(smooth_steps)
+    barrier_sigma = _to_finite_float(barrier_sigma, "barrier_sigma")
+    sat_sigma = _to_finite_float(sat_sigma, "sat_sigma")
+    barrier_weight = _to_finite_float(barrier_weight, "barrier_weight")
+    sat_weight = _to_finite_float(sat_weight, "sat_weight")
+    if barrier_sigma <= 0.0:
         raise ValueError("barrier_sigma must be finite and strictly positive")
-    if sat_sigma <= 0.0 or not math.isfinite(sat_sigma):
+    if sat_sigma <= 0.0:
         raise ValueError("sat_sigma must be finite and strictly positive")
-    if barrier_weight < 0.0 or not math.isfinite(barrier_weight):
+    if barrier_weight < 0.0:
         raise ValueError("barrier_weight must be finite and non-negative")
-    if sat_weight < 0.0 or not math.isfinite(sat_weight):
+    if sat_weight < 0.0:
         raise ValueError("sat_weight must be finite and non-negative")
 
     n = len(vals)
-    if n == 0 or budget <= 0:
+    if n == 0 or budget_i <= 0:
         return {
             "best_idx": None,
             "best_height": None,
@@ -623,7 +642,7 @@ def run_dual_envelope_skyline_ascent(
 
     h = np.asarray(vals, dtype=np.float64)
     xs = np.arange(n, dtype=np.float64)
-    base_field = heat_smooth_float(h, smooth_steps) if use_smoothing else h.copy()
+    base_field = heat_smooth_float(h, smooth_steps_i) if use_smoothing else h.copy()
     global_max = float(np.max(h))
     sorted_h = np.sort(h)
     if n % 2 == 1:
@@ -633,12 +652,12 @@ def run_dual_envelope_skyline_ascent(
 
     visited: List[int] = []
     rep_field = np.zeros(n, dtype=np.float64)
-    cur = max(0, min(n - 1, int(start_idx)))
+    cur = max(0, min(n - 1, start_idx_i))
     best_idx = cur
     best_h = float(h[cur])
     steps_to_global: int | None = None
 
-    for t in range(int(budget)):
+    for t in range(budget_i):
         for _ in range(n):
             nbrs = [j for j in (cur - 1, cur + 1) if 0 <= j < n]
             if not nbrs:
@@ -660,7 +679,7 @@ def run_dual_envelope_skyline_ascent(
         if use_repulsion and h[cur] < median_h:
             rep_field += barrier_weight * np.exp(-0.5 * ((xs - cur) / barrier_sigma) ** 2)
 
-        if t + 1 == int(budget):
+        if t + 1 == budget_i:
             break
 
         if use_skyline_launch:

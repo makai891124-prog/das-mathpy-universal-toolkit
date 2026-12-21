@@ -1,10 +1,10 @@
-"""M27-Meta / Cognitive-Core Structural Morphism Mapper & Cross-Domain Transfer Engine (v0.6.0).
+"""M27-Meta / Cognitive-Core Structural Morphism Mapper & Cross-Domain Transfer Engine (v0.8.0).
 
 Turns `das-mathpy-universal-toolkit` from a static library into an active mathematical
 cognitive core capable of:
   1. Extracting a deterministic 7-dimensional Canonical Structural Signature from any
      formal Lean statement, mathematical conjecture, or theoretical physics theorem;
-  2. Mapping problems to optimal core modules (`M01`–`M18`, `M20`–`M28`) via functorial
+  2. Mapping problems to optimal core modules (`M01`–`M18`, `M20`–`M30`) via functorial
      resonance and computing explicit per-axis Structural Gap Vectors;
   3. Discovering cross-domain transfer hypotheses (Math <-> Theoretical Physics,
      Number Theory <-> Gauge/QFT, Hat Quasicrystal Holography <-> HQEC/Spin Glass)
@@ -350,6 +350,17 @@ CORE_MODULE_PROFILES: Tuple[CoreModuleProfile, ...] = (
         transfer_domains=("nonabelian_gauge_holonomy", "signed_cycle_conflict_pricing", "spectral_sieve_moments", "hypercomplex_left_envelope"),
         lean_module="M29_MultiDimDualEnvelopeAndNonAbelianHolonomy",
     ),
+    CoreModuleProfile(
+        module_id="M30",
+        name="GeneralOddCycleAbelAndOctonionCore",
+        discipline="Strong_Duality_Abel_CayleyDickson_Streaming",
+        signature=(0.86, 0.90, 0.72, 0.64, 0.98, 0.88, 0.98),
+        input_premises=("odd_signed_cycle_list", "n_cell_weighted_schur", "d_dim_barycentric_polytope", "wpow_abel_single_crossing", "octonion_cd3_sedenion_cd4", "atomic_budget_ledger"),
+        output_invariants=("odd_cycle_strong_duality", "r27cube_80cell_144_65", "all_order_k_ge_3_dichotomy", "l8_gram_norm_I8", "sedenion_zero_divisor", "su2_overrelax_trace", "atomic_budget_invariant"),
+        obstruction_boundaries=("sedenion_zero_divisors_no_norm_comp", "det1_not_symplectic_shear", "hdc_cyclic_wraparound", "iqp_greedy_2k_gap"),
+        transfer_domains=("streaming_wavefront_execution", "spectral_obstruction_forcing", "cayley_dickson_hypercomplex", "lattice_gauge_overrelaxation", "quantum_hitting_set_bounds"),
+        lean_module="M30_GeneralOddCycleAbelAndOctonionCore",
+    ),
 )
 
 PROFILE_BY_ID: Dict[str, CoreModuleProfile] = {p.module_id: p for p in CORE_MODULE_PROFILES}
@@ -472,7 +483,7 @@ def map_problem_to_core_modules(
     lean_statement: str = "",
     top_k: int = 5,
 ) -> Dict[str, Any]:
-    """Map a mathematical or physical problem to the cognitive core (`M01`–`M29`) and compute Gap Vector."""
+    """Map a mathematical or physical problem to the cognitive core (`M01`–`M30`) and compute Gap Vector."""
     sig = extract_structural_signature(description, tags=tags, lean_statement=lean_statement)
     q_vec = sig["vector"]
     combined_lower = f"{description} {' '.join(tags or ())} {lean_statement}".lower()

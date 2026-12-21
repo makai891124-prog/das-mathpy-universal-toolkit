@@ -21,20 +21,22 @@ import M26_COTG_ObstructionForcingBridge
 import M27_ArithmeticInvariantJumpAndLTECertifier
 import M28_DualEnvelopePotentialConnection
 import M29_MultiDimDualEnvelopeAndNonAbelianHolonomy
+import M30_GeneralOddCycleAbelAndOctonionCore
 
 /-!
 # M19_UnifiedFullMetaAudit.lean
 
 Full-spectrum zero-axiom kernel meta-auditor importing ALL **16 domain modules** (`M01`–`M07`,
 `M09`–`M17`, covering all 17 mathematical disciplines of `mathpy` without discrimination), the
-**Higher-Abstraction Unifying Meta-Layer (`M18`)**, PLUS the **Phase 8–11 Cognitive-Core Expansion
+**Higher-Abstraction Unifying Meta-Layer (`M18`)**, PLUS the **Phase 8–12 Cognitive-Core Expansion
 Modules (`M24` Hat Monotile Holography, `M25` ATG Adelic Tensor Core, `M26` COTG Obstruction-Forcing
 Bridge, `M27` Arithmetic Invariant Jump & LTE Certifier, `M28` Dual-Envelope Peak-Skyline &
 Potential-Connection Field, `M29` Multi-Dimensional Dual Envelope, Non-Abelian `Q₈` Holonomy,
-Schur Energy & Discrete Abel Moments)** (= 23 active core modules; 25 Lean files total including
-`M08` and `M19`) — **137 unconditional headline theorems total** (including **59 literal zero-axiom `[]`**
-theorems in `M24`–`M29`, and **70 literal `[]`** overall) — and printing `#print axioms` on EVERY
-SINGLE ONE so `lake clean && lake build` +
+Schur Energy & Discrete Abel Moments, `M30` General Odd-Cycle Strong Duality, All-Order Abel
+Dichotomy, Octonion `L₈`/Sedenion `CD4` & 9 Cross-Repo Invariants from 8 Repos)** (= 24 active core modules;
+26 Lean files total including `M08` and `M19`) — **157 unconditional headline theorems total**
+(including **79 literal zero-axiom `[]`** theorems in `M24`–`M30`, and **90 literal `[]`** overall) —
+and printing `#print axioms` on EVERY SINGLE ONE so `lake clean && lake build` +
 `lake env leanchecker --fresh M19_UnifiedFullMetaAudit` cryptographically certifies:
 - ZERO external dependencies (`Mathlib`-free);
 - ZERO `sorry` / `admit` / `native_decide` / `unsafe` / custom axioms;
@@ -223,3 +225,25 @@ SINGLE ONE so `lake clean && lake build` +
 #print axioms DAS.MathToolkit.M29.left_envelope_norm_preserve_quat
 #print axioms DAS.MathToolkit.M29.speculative_drop_bias_identity
 #print axioms DAS.MathToolkit.M29.canonical_vs_mechanical_gauge_shift
+
+-- M30: General Odd-Cycle Strong Duality, All-Order Abel Dichotomy, Octonion L₈/Sedenion CD4 & 9 Cross-Repo Invariants from 8 Repos (20 theorems, literal [])
+#print axioms DAS.MathToolkit.M30.odd_cycle_list_weak_duality
+#print axioms DAS.MathToolkit.M30.odd_cycle_strong_duality_witness
+#print axioms DAS.MathToolkit.M30.n_cell_weighted_cauchy_schwarz
+#print axioms DAS.MathToolkit.M30.r27cube_80cell_schur_exact_lean
+#print axioms DAS.MathToolkit.M30.d_dim_barycentric_hyperplane_exclusion
+#print axioms DAS.MathToolkit.M30.WPow_strict_mono_all_k_ge_3
+#print axioms DAS.MathToolkit.M30.two_mul_diff_eq_abel_all_k
+#print axioms DAS.MathToolkit.M30.plancherel_mu_sum_zero_and_all_k_ge_3_dichotomy
+#print axioms DAS.MathToolkit.M30.octonion_cd3_conjugate_and_norm_form
+#print axioms DAS.MathToolkit.M30.octonion_left8_gram_eq_norm_I8
+#print axioms DAS.MathToolkit.M30.sedenion_cd4_zero_divisor_and_oct_cocycle
+#print axioms DAS.MathToolkit.M30.inv_stereo_unit_sphere_identity
+#print axioms DAS.MathToolkit.M30.rank1_delta_contraction_and_divergence
+#print axioms DAS.MathToolkit.M30.intertwining_fold_telescoping_error
+#print axioms DAS.MathToolkit.M30.su2_overrelax_preserves_staple_trace
+#print axioms DAS.MathToolkit.M30.two_shear_det_one_not_symplectic
+#print axioms DAS.MathToolkit.M30.mean_masking_vs_positive_part_regression
+#print axioms DAS.MathToolkit.M30.atomic_budget_reservation_invariant
+#print axioms DAS.MathToolkit.M30.hdc_cyclic_wraparound_collision
+#print axioms DAS.MathToolkit.M30.greedy_vs_opt_hitting_set_9q

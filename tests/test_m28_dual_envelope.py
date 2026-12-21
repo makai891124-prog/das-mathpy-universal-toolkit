@@ -3,9 +3,15 @@
 from __future__ import annotations
 
 import math
+import sys
 import unittest
+from pathlib import Path
 
 import numpy as np
+
+ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
 
 from das_math_toolkit.dual_envelope_potential_connection import (
     benchmark_dual_envelope_potential_connection,

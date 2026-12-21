@@ -679,7 +679,7 @@ theorem thorp_8card_step_bijection :
                   have hbad : 8 ≤ p8 + 8 := Nat.le_add_left 8 p8
                   exact absurd hp (Nat.not_lt_of_le hbad)
 
-/-! ### Section 3 & 4: Mahler `L_∞` Cube / `L_1` Cross-Polytope Duality & Supermultiplicativity -/
+/-! ### Section 3 & 4: Mahler `L_∞` Cube / `L_1` Cross-Polytope Duality & `M(C_n)` Submultiplicativity (`1/M` Supermultiplicativity) -/
 
 def binom : Nat → Nat → Nat
   | _, 0 => 1
@@ -956,13 +956,26 @@ theorem mahler_cross_polytope_exact_and_duality :
     change (2 * pow2 n) * (2 * pow2 n) = 4 * pow4 n
     rw [natMulPairSwap 2 (pow2 n) 2 (pow2 n), ih]
 
-/-- Theorem 4: Homothety invariance (`a > 0` for non-degenerate scaling) & Cartesian product
-    Mahler submultiplicativity of `M(C_n)` (`4^{m+n}/(m+n)! ≤ (4^m/m!)(4^n/n!)`, equivalently
-    `1/M(C_n)` is supermultiplicative). -/
+/-- Theorem 4: Reciprocal polar homothety invariance (`a > 0`, cross-multiplied exact rational
+    identity `((a^n v_n)/d_n) · (v_s/(a^n d_s)) = (v_n/d_n) · (v_s/d_s)` plus scaled-polar cancellation)
+    & Cartesian product Mahler submultiplicativity of `M(C_n)` (`4^{m+n}/(m+n)! ≤ (4^m/m!)(4^n/n!)`,
+    equivalently `1/M(C_n)` is supermultiplicative). -/
 theorem mahler_product_scaling_and_supermult :
-    (∀ a n vn vs : Nat, (powNat a n * vn) * vs = vn * (powNat a n * vs))
+    (∀ a n vn dn vs ds : Nat, 0 < a → 0 < dn → 0 < ds →
+      0 < dn * (powNat a n * ds)
+      ∧ ((powNat a n * vn) * vs) * (dn * ds)
+        = (vn * vs) * (dn * (powNat a n * ds)))
+    ∧ (∀ a n vn vs vsScaled : Nat, 0 < a →
+        powNat a n * vsScaled = vs → (powNat a n * vn) * vsScaled = vn * vs)
     ∧ (∀ m n : Nat, pow4 (m + n) * (fact m * fact n) ≤ (pow4 m * pow4 n) * fact (m + n)) := by
-  refine ⟨fun a n vn vs => by rw [Nat.mul_comm (powNat a n) vn, natMulAssoc], ?_⟩
+  refine ⟨fun a n vn dn vs ds ha hdn hds =>
+      ⟨Nat.mul_pos hdn (Nat.mul_pos (natPowPos a n ha) hds), ?_⟩,
+    fun a n vn vs vsScaled _ hrec => by
+      rw [Nat.mul_comm (powNat a n) vn, natMulAssoc, hrec], ?_⟩
+  · rw [natMulAssoc (powNat a n) vn vs,
+        Nat.mul_comm (powNat a n) (vn * vs),
+        natMulAssoc (vn * vs) (powNat a n) (dn * ds),
+        natMulSwapMid (powNat a n) dn ds]
   intro m n
   have hpow := powNat_add 4 m n
   have hbin := fact_mul_binom (m + n) m (Nat.le_add_right m n)

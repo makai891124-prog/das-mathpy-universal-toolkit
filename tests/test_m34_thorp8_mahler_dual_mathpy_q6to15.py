@@ -3,7 +3,16 @@
 from __future__ import annotations
 
 import json
+from pathlib import Path
+from unittest.mock import patch
+import subprocess
+import sys
 import unittest
+
+from das_math_toolkit import agi_meta_orchestrator
+from das_math_toolkit import m34_thorp8_mahler_dual_mathpy_q6to15 as m34_mod
+
+ROOT = Path(__file__).resolve().parent.parent
 
 from das_math_toolkit.m29_multidim_nonabelian_envelope import benchmark_m29_multidim_nonabelian_envelope
 from das_math_toolkit.m30_general_oddcycle_abel_octonion import benchmark_m30_general_oddcycle_abel_octonion
@@ -118,6 +127,95 @@ class TestM34Thorp8MahlerDualMathpyQ6To15(unittest.TestCase):
             benchmark_m33_oct_moufang_matn_mathpy_top4_real_abel()["receipt_sha256"],
             "e20843333af52a902257949e4e0cba2a9e6c5ed72a090cdc57899062d52df04b",
         )
+        # Live parity vs archived m34_benchmarks.json & v0.12.0 composite module
+        arch_m34 = json.loads((ROOT / "results" / "m34_benchmarks.json").read_text(encoding="utf-8"))
+        self.assertEqual(r1, arch_m34)
+        arch_v0120 = json.loads((ROOT / "results" / "universal_toolkit_v0120_benchmarks.json").read_text(encoding="utf-8"))
+        self.assertEqual(r1, arch_v0120["modules"]["M34_thorp8_mahler_dual_mathpy_q6to15"])
+
+    def test_w7_opt_safety_dos_caps_adversarial_types_and_fail_mock(self) -> None:
+        import numpy as np
+
+        class SneakyInt(int):
+            pass
+
+        class SneakyList(list):
+            pass
+
+        class SneakyTuple(tuple):
+            pass
+
+        # Must fail (NOT silently pass) under python -O if an invariant helper is broken
+        code = (
+            "from unittest.mock import patch\n"
+            "import das_math_toolkit.m34_thorp8_mahler_dual_mathpy_q6to15 as m\n"
+            "with patch.object(m, '_e_mul', return_value=(0, 0)):\n"
+            "    try:\n"
+            "        m.verify_mathpy_266_f6_eisenstein_mub(6)\n"
+            "        raise SystemExit(2)\n"
+            "    except AssertionError:\n"
+            "        pass\n"
+        )
+        proc = subprocess.run([sys.executable, "-B", "-O", "-c", code], cwd=str(ROOT), capture_output=True, text=True)
+        self.assertEqual(proc.returncode, 0, msg=f"-O bypass detected: rc={proc.returncode} stdout={proc.stdout} stderr={proc.stderr}")
+
+        # Bigint DoS magnitude caps
+        with self.assertRaises(ValueError):
+            verify_vec_n_iterated_contraction([10**5000, 0], 1, 2)
+        with self.assertRaises(ValueError):
+            verify_vec_n_iterated_contraction([10, 5], 10**5000, 2 * 10**5000)
+        with self.assertRaises(ValueError):
+            verify_noflush_lazy_root_dominance([(10**5000, 0, 1)], 2)
+        with self.assertRaises(ValueError):
+            verify_noflush_lazy_root_dominance([(10, 10**7, 10**7)], 2)
+        with self.assertRaises(ValueError):
+            verify_vec_n_iterated_contraction([100], 1, 0)
+        with self.assertRaises(ValueError):
+            verify_vec_n_iterated_contraction([-1], 1, 2)
+        with self.assertRaises(ValueError):
+            verify_vec_n_iterated_contraction([], 1, 2)
+        with self.assertRaises(ValueError):
+            verify_vec_n_iterated_contraction([1] * 66, 1, 2)
+
+        # Adversarial exact-type rejections
+        for bad in (np.bool_(True), np.int64(1), SneakyInt(1), float("nan"), float("inf")):
+            with self.assertRaises(ValueError):
+                verify_mahler_cross_polytope_duality(bad)  # type: ignore[arg-type]
+        for bad_seq in (SneakyList([0]), SneakyTuple((0,)), b"0", {0: 0}, (x for x in (0,))):
+            with self.assertRaises(ValueError):
+                check_alpha2_coloring_bound(bad_seq, 1)  # type: ignore[arg-type]
+        with self.assertRaises(ValueError):
+            check_alpha2_coloring_bound([0], 0)
+        with self.assertRaises(ValueError):
+            check_alpha2_coloring_bound([2], 2)
+        with self.assertRaises(ValueError):
+            verify_noflush_lazy_root_dominance([SneakyTuple((1, 0, 1))], 2)  # type: ignore[list-item]
+        # Verify broken helper raises AssertionError directly too
+        with patch.object(m34_mod, "thorp8_inv", return_value=0):
+            with self.assertRaises(AssertionError):
+                verify_thorp_8card_step_bijection()
+
+        # Orchestrator M34 fail-mock propagation
+        with patch.object(
+            agi_meta_orchestrator,
+            "benchmark_m34_thorp8_mahler_dual_mathpy_q6to15",
+            return_value={"passed": False},
+        ):
+            out = agi_meta_orchestrator.run_all_toolkit_verifications()
+        self.assertFalse(out["all_33_engines_passed"])
+        for k in (
+            "all_32_engines_passed",
+            "all_31_engines_passed",
+            "all_30_engines_passed",
+            "all_29_engines_passed",
+            "all_28_engines_passed",
+            "all_27_engines_passed",
+            "all_26_engines_passed",
+            "all_25_engines_passed",
+            "all_21_engines_passed",
+            "all_17_engines_passed",
+        ):
+            self.assertTrue(out[k], f"Expected {k}=True when only M34 fails")
 
 
 if __name__ == "__main__":

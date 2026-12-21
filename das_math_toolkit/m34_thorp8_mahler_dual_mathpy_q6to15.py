@@ -18,6 +18,12 @@ MAX_ROOTS = 512
 MAX_THORP_R = 6
 
 
+def _check(cond: bool, msg: str) -> None:
+    """Verification check that stays active under `python -O` / `PYTHONOPTIMIZE`."""
+    if not cond:
+        raise AssertionError(msg)
+
+
 def _req_int(val: Any, name: str, lo: int | None = None, hi: int | None = None) -> int:
     if type(val) is not int:
         raise ValueError(f"{name} must be exact int (not {type(val).__name__})")
@@ -90,18 +96,18 @@ def verify_thorp_2powr_marginal(max_r: int = 4) -> Dict[str, Any]:
                 for target in range(deck):
                     cs = _nat_to_bits(r, target)
                     flips = _flips_for(k0, p, cs)
-                    assert len(flips) == r
-                    assert _unflips_for(k0, p, flips) == cs
-                    assert _run_flip(k0, p, flips) == target
+                    _check(len(flips) == r, f"flips length mismatch for r={r}, p={p}, target={target}")
+                    _check(_unflips_for(k0, p, flips) == cs, f"unflips inverse failed for r={r}, p={p}")
+                    _check(_run_flip(k0, p, flips) == target, f"run_flip target mismatch for r={r}, p={p}")
                     checked_pairs += 1
         else:
             for p in (0, 1, deck // 2 - 1, deck // 2, deck - 1):
                 for target in (0, 3, deck // 2, deck - 1):
                     cs = _nat_to_bits(r, target)
                     flips = _flips_for(k0, p, cs)
-                    assert len(flips) == r
-                    assert _unflips_for(k0, p, flips) == cs
-                    assert _run_flip(k0, p, flips) == target
+                    _check(len(flips) == r, f"flips length mismatch for r={r}, p={p}, target={target}")
+                    _check(_unflips_for(k0, p, flips) == cs, f"unflips inverse failed for r={r}, p={p}")
+                    _check(_run_flip(k0, p, flips) == target, f"run_flip target mismatch for r={r}, p={p}")
                     checked_pairs += 1
     return {"passed": True, "max_r": max_r, "checked_pairs": checked_pairs}
 
@@ -133,8 +139,8 @@ def verify_thorp_8card_step_bijection() -> Dict[str, Any]:
     """Check all 16x8 single-step bijections and full 4096-schedule 3-step 8-card marginal matrix."""
     for f in itertools.product((False, True), repeat=4):
         for p in range(8):
-            assert thorp8_inv(f, thorp8_step(f, p)) == p
-            assert thorp8_step(f, thorp8_inv(f, p)) == p
+            _check(thorp8_inv(f, thorp8_step(f, p)) == p, f"thorp8 left-inv failed for p={p}")
+            _check(thorp8_step(f, thorp8_inv(f, p)) == p, f"thorp8 right-inv failed for p={p}")
     # Exact 3-round marginal count matrix across all 2^12 = 4096 schedules
     counts = [[0] * 8 for _ in range(8)]
     flips_all = list(itertools.product((False, True), repeat=4))
@@ -148,14 +154,14 @@ def verify_thorp_8card_step_bijection() -> Dict[str, Any]:
                 distinct_perms.add(m123)
                 for card, pos in enumerate(m123):
                     counts[card][pos] += 1
-    assert all(counts[i][j] == 512 for i in range(8) for j in range(8))
+    _check(all(counts[i][j] == 512 for i in range(8) for j in range(8)), "8-card 3-step marginals must all be 512")
     total_schedules = 1 << 12
     fact8 = math.factorial(8)
-    assert total_schedules == 4096 and fact8 == 40320
-    assert len(distinct_perms) <= total_schedules < fact8
+    _check(total_schedules == 4096 and fact8 == 40320, "unexpected schedule/8! constant")
+    _check(len(distinct_perms) <= total_schedules < fact8, "distinct permutations exceed schedule/8! bound")
     return {
         "passed": True,
-        "marginal_cell_count": 512,
+        "marginal_cell_count": counts[0][0],
         "total_schedules": total_schedules,
         "distinct_perms": len(distinct_perms),
         "eight_factorial": fact8,
@@ -166,35 +172,43 @@ def verify_thorp_8card_step_bijection() -> Dict[str, Any]:
 def verify_mahler_cross_polytope_duality(max_n: int = 12) -> Dict[str, Any]:
     """Verify L_inf cube & L_1 cross-polytope Mahler product 4^n/n! vs simplex (n+1)^{n+1}/(n!)^2."""
     max_n = _req_int(max_n, "max_n", 1, 40)
-    assert (2 ** 2) == (4 ** 1) * math.factorial(1)
+    _check((2 ** 2) == (4 ** 1) * math.factorial(1), "n=1 Mahler equality failed")
     samples = {}
     for n in range(1, max_n + 1):
         cube_vol = 2 ** n
         cross_vol = Fraction(2 ** n, math.factorial(n))
         prod = cube_vol * cross_vol
-        assert prod == Fraction(4 ** n, math.factorial(n))
+        _check(prod == Fraction(4 ** n, math.factorial(n)), f"Mahler cube*cross mismatch at n={n}")
         simplex_prod = Fraction((n + 1) ** (n + 1), math.factorial(n) ** 2)
         if n == 1:
-            assert prod == simplex_prod
+            _check(prod == simplex_prod, "n=1 cube/cross != simplex")
         else:
-            assert simplex_prod < prod
-            assert (n + 1) ** (n + 1) < (4 ** n) * math.factorial(n)
+            _check(simplex_prod < prod, f"simplex >= cube_cross at n={n}")
+            _check((n + 1) ** (n + 1) < (4 ** n) * math.factorial(n), f"Mahler int bound failed at n={n}")
         if n in (1, 2, 3, 4):
             samples[f"n{n}"] = {"cube_cross": str(prod), "simplex": str(simplex_prod)}
     return {"passed": True, "max_n": max_n, "samples": samples}
 
 
 def verify_mahler_scaling_and_supermult(max_m: int = 6, max_n: int = 6) -> Dict[str, Any]:
-    """Verify homothety invariance and M(C_n) submultiplicativity (1/M supermultiplicative)."""
+    """Verify reciprocal polar homothety invariance and M(C_n) submultiplicativity (1/M supermultiplicative)."""
     max_m = _req_int(max_m, "max_m", 0, 12)
     max_n = _req_int(max_n, "max_n", 0, 12)
     for m in range(max_m + 1):
         for n in range(max_n + 1):
             lhs = (4 ** (m + n)) * (math.factorial(m) * math.factorial(n))
             rhs = ((4 ** m) * (4 ** n)) * math.factorial(m + n)
-            assert lhs <= rhs
-            assert math.comb(m + n, m) >= 1
-    assert ((3 ** 4) * 7) * 5 == 7 * ((3 ** 4) * 5)
+            comb = math.comb(m + n, m)
+            _check(comb >= 1 and rhs == comb * lhs, f"binomial submult identity failed at ({m},{n})")
+            _check(lhs <= rhs, f"M(C_n) submultiplicativity failed at ({m},{n})")
+    # Exact reciprocal polar scaling: vol(a*K) * vol(a^-1 * K^o) = (a^n * vn/dn) * (vs / (a^n * ds)) == (vn/dn) * (vs/ds)
+    for a in (1, 2, 3, 5):
+        for dim in (1, 2, 3, 4):
+            vn, dn, vs, ds = 7, 2, 5, 3
+            orig = Fraction(vn, dn) * Fraction(vs, ds)
+            scaled = Fraction((a ** dim) * vn, dn) * Fraction(vs, (a ** dim) * ds)
+            _check(scaled == orig, f"polar homothety invariance failed for a={a}, n={dim}")
+    _check(Fraction((3 ** 4) * 7, 1) * Fraction(5, 3 ** 4) == Fraction(7 * 5, 1), "3^4 reciprocal scaling failed")
     return {"passed": True, "checked_pairs": (max_m + 1) * (max_n + 1)}
 
 
@@ -215,18 +229,18 @@ def verify_mathpy_134_monoids() -> Dict[str, Any]:
         return (len(w) % 2) == 1
 
     for x in elems:
-        assert r3_mul(x, x) == x
+        _check(r3_mul(x, x) == x, f"R3 idempotence failed on {x}")
         for y in elems:
             for z in elems:
-                assert r3_mul(r3_mul(x, y), z) == r3_mul(x, r3_mul(y, z))
-    assert (True ^ True) is not True and ((True ^ True) ^ True) is True
+                _check(r3_mul(r3_mul(x, y), z) == r3_mul(x, r3_mul(y, z)), "R3 associativity failed")
+    _check((True ^ True) is not True and ((True ^ True) ^ True) is True, "Z2 non-aperiodic witness failed")
     for lu in range(5):
         for u in itertools.product((False, True), repeat=lu):
-            assert (eval_z2(u) is False) == (len(u) % 2 == 0)
+            _check((eval_z2(u) is False) == (len(u) % 2 == 0), "Z2 parity check failed")
             for lv in range(3):
                 for v in itertools.product((False, True), repeat=lv):
-                    assert eval_r3(u + v) == r3_mul(eval_r3(u), eval_r3(v))
-                    assert eval_z2(u + v) == (eval_z2(u) ^ eval_z2(v))
+                    _check(eval_r3(u + v) == r3_mul(eval_r3(u), eval_r3(v)), "R3 homomorphism failed")
+                    _check(eval_z2(u + v) == (eval_z2(u) ^ eval_z2(v)), "Z2 homomorphism failed")
     return {"passed": True, "r3_aperiodic": True, "z2_non_aperiodic": True}
 
 
@@ -236,9 +250,9 @@ def verify_mathpy_113_vdw_and_matchings(grid: int = 20) -> Dict[str, Any]:
     for a in range(grid + 1):
         for b in range(grid + 1):
             perm = a * a + b * b
-            assert 2 * perm == (a + b) ** 2 + (a - b) ** 2
-            assert (a + b) ** 2 <= 2 * perm
-            assert (2 * perm == (a + b) ** 2) == (a == b)
+            _check(2 * perm == (a + b) ** 2 + (a - b) ** 2, "2x2 perm identity failed")
+            _check((a + b) ** 2 <= 2 * perm, "2x2 VdW inequality failed")
+            _check((2 * perm == (a + b) ** 2) == (a == b), "2x2 VdW equality case failed")
 
     def match4(adj: Any) -> int:
         return (
@@ -256,7 +270,7 @@ def verify_mathpy_113_vdw_and_matchings(grid: int = 20) -> Dict[str, Any]:
         for p in itertools.permutations(range(3))
         if all(p[i] != i and p[p[i]] == i for i in range(3))
     )
-    assert k4_cnt == 3 and c4_cnt == 2 and k3_cnt == 0 and k3_cnt < c4_cnt < k4_cnt
+    _check(k4_cnt == 3 and c4_cnt == 2 and k3_cnt == 0 and k3_cnt < c4_cnt < k4_cnt, "matching counts mismatch")
     return {"passed": True, "k4_matchings": k4_cnt, "c4_matchings": c4_cnt, "k3_matchings": k3_cnt}
 
 
@@ -278,17 +292,18 @@ def verify_mathpy_157_hadwiger_alpha2() -> Dict[str, Any]:
     """Verify C5 alpha=2, chi=3, 2*3>=5 tight boundary and Hadwiger obstruction criterion."""
     c5_edges = {(0, 1), (1, 0), (1, 2), (2, 1), (2, 3), (3, 2), (3, 4), (4, 3), (4, 0), (0, 4)}
     for i, j, l in itertools.combinations(range(5), 3):
-        assert (i, j) in c5_edges or (j, l) in c5_edges or (i, l) in c5_edges
+        _check((i, j) in c5_edges or (j, l) in c5_edges or (i, l) in c5_edges, "C5 alpha <= 2 violated")
+    _check((0, 2) not in c5_edges, "C5 size-2 independent set witness failed")
     proper2 = 0
     for col in itertools.product((0, 1), repeat=5):
         if all(col[u] != col[v] for u, v in c5_edges):
             proper2 += 1
-    assert proper2 == 0
+    _check(proper2 == 0, "C5 must have 0 proper 2-colorings")
     wit3 = [0, 1, 0, 1, 2]
-    assert all(wit3[u] != wit3[v] for u, v in c5_edges)
-    assert check_alpha2_coloring_bound(wit3, 3) is True
-    assert 5 <= 2 * 3
-    return {"passed": True, "c5_alpha": 2, "c5_proper_2colorings": 0, "c5_chi": 3}
+    _check(all(wit3[u] != wit3[v] for u, v in c5_edges), "C5 3-coloring witness invalid")
+    _check(check_alpha2_coloring_bound(wit3, 3) is True, "alpha<=2 coloring bound failed")
+    _check(5 <= 2 * 3, "C5 5 <= 2*3 failed")
+    return {"passed": True, "c5_alpha": 2, "c5_proper_2colorings": proper2, "c5_chi": 3}
 
 
 def _e_add(x: Tuple[int, int], y: Tuple[int, int]) -> Tuple[int, int]:
@@ -313,9 +328,10 @@ def verify_mathpy_266_f6_eisenstein_mub(max_d: int = 20) -> Dict[str, Any]:
     max_d = _req_int(max_d, "max_d", 2, 100)
     omega = (0, 1)
     one = (1, 0)
-    assert _e_mul(_e_mul(omega, omega), omega) == one
-    assert _e_add(one, _e_add(omega, _e_mul(omega, omega))) == (0, 0)
+    _check(_e_mul(_e_mul(omega, omega), omega) == one, "omega^3 != 1")
+    _check(_e_add(one, _e_add(omega, _e_mul(omega, omega))) == (0, 0), "1 + omega + omega^2 != 0")
     z6 = [(1, 0), (0, -1), (-1, -1), (-1, 0), (0, 1), (1, 1)]
+    _check(_e_mul(z6[1], z6[5]) == one and _e_mul(z6[3], z6[3]) == one, "zeta6 inverse checks failed")
     f6 = [[z6[(r * c) % 6] for c in range(6)] for r in range(6)]
     for r1 in range(6):
         for r2 in range(6):
@@ -323,13 +339,13 @@ def verify_mathpy_266_f6_eisenstein_mub(max_d: int = 20) -> Dict[str, Any]:
             for c in range(6):
                 acc = _e_add(acc, _e_mul(f6[r1][c], _e_conj(f6[r2][c])))
             expected = (6, 0) if r1 == r2 else (0, 0)
-            assert acc == expected
+            _check(acc == expected, f"F6 Gram mismatch at ({r1},{r2})")
     for r in range(6):
         for c in range(6):
-            assert _e_norm_sq(f6[r][c]) == 1
+            _check(_e_norm_sq(f6[r][c]) == 1, f"F6 norm_sq != 1 at ({r},{c})")
     for d in range(2, max_d + 1):
         max_m = (d * d - 1) // (d - 1)
-        assert max_m == d + 1
+        _check(max_m == d + 1, f"MUB bound failed at d={d}")
     return {"passed": True, "f6_gram_ok": True, "f6_unbiased_ok": True, "d6_mub_ceiling": 7}
 
 
@@ -339,39 +355,39 @@ def verify_mathpy_281_sk_qaoa_k4() -> Dict[str, Any]:
     for bits in itertools.product((False, True), repeat=4):
         s = [1 if b else -1 for b in bits]
         e = sum(s[i] * s[j] for i in range(4) for j in range(i + 1, 4))
-        assert abs(e) <= 6
+        _check(abs(e) <= 6, f"K4 energy {e} exceeds 6")
         hist[e] = hist.get(e, 0) + 1
-    assert hist == {-2: 6, 0: 8, 6: 2}
-    assert sum(k * v for k, v in hist.items()) == 0
-    return {"passed": True, "k4_histogram": {str(k): v for k, v in sorted(hist.items())}, "frustration_gap": 4}
+    _check(hist == {-2: 6, 0: 8, 6: 2}, f"K4 histogram mismatch: {hist}")
+    _check(sum(k * v for k, v in hist.items()) == 0, "K4 mean energy != 0")
+    return {"passed": True, "k4_histogram": {str(k): v for k, v in sorted(hist.items())}, "frustration_gap": min(hist) - (-6)}
 
 
 def verify_fsg_abel_quarter_int(max_m: int = 40) -> Dict[str, Any]:
     """Verify all quarter-integer exponents p=m/4 (m>=1) on FSG pair T=[3], U=[2,2,1]."""
     max_m = _req_int(max_m, "max_m", 9, 200)
     # Rational brackets on 2^(1/4), 2^(2/4), 2^(3/4)
-    assert 1 ** 4 < 2 * 1 ** 4 and 2 * 5 ** 4 < 6 ** 4
-    assert 7 ** 2 < 2 * 5 ** 2 and 2 * 2 ** 2 < 3 ** 2
-    assert 5 ** 4 < 8 * 3 ** 4 and 8 * 4 ** 4 < 7 ** 4
+    _check(1 ** 4 < 2 * 1 ** 4 and 2 * 5 ** 4 < 6 ** 4, "2^(1/4) bracket failed")
+    _check(7 ** 2 < 2 * 5 ** 2 and 2 * 2 ** 2 < 3 ** 2, "2^(2/4) bracket failed")
+    _check(5 ** 4 < 8 * 3 ** 4 and 8 * 4 ** 4 < 7 ** 4, "2^(3/4) bracket failed")
     # Negative m=1..7 lower-bound checks
-    assert 3 ** 4 > 3 ** 1 and 3 ** 2 > 3 ** 1 and 3 ** 4 > 3 ** 3
-    assert 2 * 2 + 1 > 3
-    assert 5 ** 4 > 3 ** 5
-    assert 33 ** 2 > (5 ** 2) * (3 ** 3)
-    assert 23 ** 4 > (3 ** 4) * (3 ** 7)
+    _check(3 ** 4 > 3 ** 1 and 3 ** 2 > 3 ** 1 and 3 ** 4 > 3 ** 3, "m=1..3 lower bounds failed")
+    _check(2 * 2 + 1 > 3, "m=4 lower bound failed")
+    _check(5 ** 4 > 3 ** 5, "m=5 lower bound failed")
+    _check(33 ** 2 > (5 ** 2) * (3 ** 3), "m=6 lower bound failed")
+    _check(23 ** 4 > (3 ** 4) * (3 ** 7), "m=7 lower bound failed")
     # Zero m=8
-    assert 2 * (2 ** 2) + 1 == 3 ** 2
+    _check(2 * (2 ** 2) + 1 == 3 ** 2, "m=8 equality failed")
     # Positive m=9..max_m
     for m in range(9, max_m + 1):
         k, r = divmod(m, 4)
         if r == 0:
-            assert 2 * (2 ** k) + 1 < 3 ** k
+            _check(2 * (2 ** k) + 1 < 3 ** k, f"m={m} r=0 failed")
         elif r == 1:
-            assert (12 * (2 ** k) + 5) ** 4 < (625 * 3) * (81 ** k)
+            _check((12 * (2 ** k) + 5) ** 4 < (625 * 3) * (81 ** k), f"m={m} r=1 failed")
         elif r == 2:
-            assert (3 * (2 ** k) + 1) ** 4 < 9 * (81 ** k)
+            _check((3 * (2 ** k) + 1) ** 4 < 9 * (81 ** k), f"m={m} r=2 failed")
         else:
-            assert (7 * (2 ** k) + 2) ** 4 < (16 * 27) * (81 ** k)
+            _check((7 * (2 ** k) + 2) ** 4 < (16 * 27) * (81 ** k), f"m={m} r=3 failed")
     return {"passed": True, "max_m": max_m, "zero_at_m": 8}
 
 
@@ -379,21 +395,21 @@ def verify_vec_n_iterated_contraction(sq_seq: Sequence[int], n_num: int, d_den: 
     """Verify exact integer-scaled T-step contraction D^T * sq(T) <= N^T * sq(0)."""
     if type(sq_seq) not in (list, tuple) or not (1 <= len(sq_seq) <= MAX_STEPS + 1):
         raise ValueError(f"sq_seq must be list/tuple of len 1..{MAX_STEPS + 1}")
-    n_num = _req_int(n_num, "n_num", 0)
-    d_den = _req_int(d_den, "d_den", 1)
+    n_num = _req_int(n_num, "n_num", 0, 10**18)
+    d_den = _req_int(d_den, "d_den", 1, 10**18)
     if n_num > d_den:
         raise ValueError("n_num must be <= d_den for contraction")
-    vals = [_req_int(v, "sq_t", 0) for v in sq_seq]
+    vals = [_req_int(v, "sq_t", 0, 10**18) for v in sq_seq]
     t_steps = len(vals) - 1
     for t in range(t_steps):
         if d_den * vals[t + 1] > n_num * vals[t]:
             raise ValueError(f"step {t} violates contraction D*sq(t+1) <= N*sq(t)")
     lhs = (d_den ** t_steps) * vals[-1]
     rhs = (n_num ** t_steps) * vals[0]
-    assert lhs <= rhs
+    _check(lhs <= rhs, "T-step contraction envelope violated")
     strict = (n_num < d_den) and (t_steps > 0) and (vals[0] > 0)
     if strict:
-        assert lhs < (d_den ** t_steps) * vals[0]
+        _check(lhs < (d_den ** t_steps) * vals[0], "strict decay violated")
     return {"passed": True, "steps": t_steps, "strict_decay": strict}
 
 
@@ -406,9 +422,9 @@ def verify_noflush_lazy_root_dominance(roots: Sequence[Tuple[int, int, int]], ma
     for item in roots:
         if type(item) is not tuple or len(item) != 3:
             raise ValueError("each root must be 3-tuple (size, first_cone, last_cone)")
-        sz = _req_int(item[0], "size", 0)
-        fc = _req_int(item[1], "first_cone", 0)
-        lc = _req_int(item[2], "last_cone", 0)
+        sz = _req_int(item[0], "size", 0, 10**18)
+        fc = _req_int(item[1], "first_cone", 0, 10**6)
+        lc = _req_int(item[2], "last_cone", 0, 10**6)
         if fc > lc:
             raise ValueError(f"first_cone ({fc}) must be <= last_cone ({lc})")
         norm.append((sz, fc, lc))
@@ -416,9 +432,9 @@ def verify_noflush_lazy_root_dominance(roots: Sequence[Tuple[int, int, int]], ma
     for t in range(max_t + 1):
         lazy_b = sum(sz for sz, fc, lc in norm if fc <= t <= lc)
         eager_b = sum(sz for sz, fc, lc in norm if t <= lc)
-        assert lazy_b <= eager_b
+        _check(lazy_b <= eager_b, f"lazy_b > eager_b at t={t}")
         if any(sz > 0 and t < fc <= lc for sz, fc, lc in norm):
-            assert lazy_b < eager_b
+            _check(lazy_b < eager_b, f"expected strict lazy_b < eager_b at t={t}")
             strict_ts.append(t)
     return {"passed": True, "checked_steps": max_t + 1, "strict_gap_steps": strict_ts}
 

@@ -115,6 +115,7 @@ class TestM32OctAltMat3MarkovSpec29Repo(unittest.TestCase):
             return_value={"passed": False},
         ):
             out = agi_meta_orchestrator.run_all_toolkit_verifications()
+        self.assertFalse(out["all_32_engines_passed"])
         self.assertFalse(out["all_31_engines_passed"])
         for k in (
             "all_30_engines_passed",
@@ -165,7 +166,7 @@ class TestM32OctAltMat3MarkovSpec29Repo(unittest.TestCase):
         with self.assertRaises(ValueError):
             verify_grqc_dirac_and_taylor(1, 5, 2, 0, 1)
 
-    def test_mapper_registers_m32_30_profiles(self) -> None:
+    def test_mapper_registers_m32_profile(self) -> None:
         self.assertGreaterEqual(len(CORE_MODULE_PROFILES), 30)
         self.assertIn("M32", PROFILE_BY_ID)
         self.assertEqual(PROFILE_BY_ID["M32"].lean_module, "M32_UniversalOctAltMat3MarkovSpecAnd29RepoCore")

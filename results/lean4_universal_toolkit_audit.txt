@@ -1,8 +1,9 @@
 # Lean 4.36.0 Full Zero-Import Audit Receipt (29 files, 202 headline theorems, 124 literal [] in M24-M33, 135 literal [] overall)
-Lean toolchain: Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Lean toolchain: Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
 Build command: lake build && lake env leanchecker --fresh M08_UnifiedMetaAudit && lake env leanchecker --fresh M19_UnifiedFullMetaAudit
+Build completed successfully (61 jobs).
 
-M08_UnifiedMetaAudit:
+ℹ [16/61] Replayed M08_UnifiedMetaAudit
 info: M08_UnifiedMetaAudit.lean:22:0: 'DAS.MathToolkit.M01.karatsuba_complex_3mul' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: M08_UnifiedMetaAudit.lean:23:0: 'DAS.MathToolkit.M01.strassen_2x2_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: M08_UnifiedMetaAudit.lean:24:0: 'DAS.MathToolkit.M01.quat_8mul_doubled_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -38,9 +39,48 @@ info: M08_UnifiedMetaAudit.lean:65:0: 'DAS.MathToolkit.M07.unit_propagation_cnf_
 info: M08_UnifiedMetaAudit.lean:66:0: 'DAS.MathToolkit.M07.pareto_gate_all_generations' depends on axioms: [propext, Quot.sound]
 info: M08_UnifiedMetaAudit.lean:67:0: 'DAS.MathToolkit.M07.adelic_product_formula_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: M08_UnifiedMetaAudit.lean:68:0: 'DAS.MathToolkit.M07.prime_valuation_mul_additive' depends on axioms: [propext, Quot.sound]
-leanchecker --fresh M08_UnifiedMetaAudit exit code: 0
-
-M19_UnifiedFullMetaAudit:
+ℹ [45/61] Replayed M27_ArithmeticInvariantJumpAndLTECertifier
+info: M27_ArithmeticInvariantJumpAndLTECertifier.lean:398:0: 'DAS.MathToolkit.M27.lte_geom_factor_eq' does not depend on any axioms
+info: M27_ArithmeticInvariantJumpAndLTECertifier.lean:399:0: 'DAS.MathToolkit.M27.lte_geom_sum_mod_shift' does not depend on any axioms
+info: M27_ArithmeticInvariantJumpAndLTECertifier.lean:400:0: 'DAS.MathToolkit.M27.lte_power_lifting_step' does not depend on any axioms
+info: M27_ArithmeticInvariantJumpAndLTECertifier.lean:401:0: 'DAS.MathToolkit.M27.lte_iterated_tower_lifting' does not depend on any axioms
+info: M27_ArithmeticInvariantJumpAndLTECertifier.lean:402:0: 'DAS.MathToolkit.M27.wieferich_order3_super_lift_criterion' does not depend on any axioms
+info: M27_ArithmeticInvariantJumpAndLTECertifier.lean:403:0: 'DAS.MathToolkit.M27.arithmetic_invariant_jump_certificate' does not depend on any axioms
+info: M27_ArithmeticInvariantJumpAndLTECertifier.lean:404:0: 'DAS.MathToolkit.M27.crt_coprime_jump_recombination' does not depend on any axioms
+ℹ [47/61] Replayed M28_DualEnvelopePotentialConnection
+info: M28_DualEnvelopePotentialConnection.lean:1212:0: 'DAS.MathToolkit.M28.dual_flip_trajectory_iso' does not depend on any axioms
+info: M28_DualEnvelopePotentialConnection.lean:1213:0: 'DAS.MathToolkit.M28.naive_local_trap_witness' does not depend on any axioms
+info: M28_DualEnvelopePotentialConnection.lean:1214:0: 'DAS.MathToolkit.M28.ridge_occludes_valley_universal' does not depend on any axioms
+info: M28_DualEnvelopePotentialConnection.lean:1215:0: 'DAS.MathToolkit.M28.peak_sees_taller_peak_unoccluded' does not depend on any axioms
+info: M28_DualEnvelopePotentialConnection.lean:1216:0: 'DAS.MathToolkit.M28.upper_envelope_dominates_terrain' does not depend on any axioms
+info: M28_DualEnvelopePotentialConnection.lean:1217:0: 'DAS.MathToolkit.M28.interior_trapped_point_excluded_from_envelope' does not depend on any axioms
+info: M28_DualEnvelopePotentialConnection.lean:1218:0: 'DAS.MathToolkit.M28.supporting_dual_certifies_global_peak' does not depend on any axioms
+info: M28_DualEnvelopePotentialConnection.lean:1219:0: 'DAS.MathToolkit.M28.heat_step_preserves_mass' does not depend on any axioms
+info: M28_DualEnvelopePotentialConnection.lean:1220:0: 'DAS.MathToolkit.M28.heat_step_damps_alternating_forest_noise' does not depend on any axioms
+info: M28_DualEnvelopePotentialConnection.lean:1221:0: 'DAS.MathToolkit.M28.heat_step_tv_bounded_ring' does not depend on any axioms
+info: M28_DualEnvelopePotentialConnection.lean:1222:0: 'DAS.MathToolkit.M28.heat_step_max_principle_ring' does not depend on any axioms
+info: M28_DualEnvelopePotentialConnection.lean:1223:0: 'DAS.MathToolkit.M28.metadynamics_deflation_forces_escape' does not depend on any axioms
+info: M28_DualEnvelopePotentialConnection.lean:1224:0: 'DAS.MathToolkit.M28.weighted_barycenter_equivariant_and_confined' does not depend on any axioms
+info: M28_DualEnvelopePotentialConnection.lean:1225:0: 'DAS.MathToolkit.M28.connection_holonomy_gauge_invariant' does not depend on any axioms
+info: M28_DualEnvelopePotentialConnection.lean:1226:0: 'DAS.MathToolkit.M28.truncated_horizon_lipschitz_pinch' does not depend on any axioms
+ℹ [49/61] Replayed M29_MultiDimDualEnvelopeAndNonAbelianHolonomy
+info: M29_MultiDimDualEnvelopeAndNonAbelianHolonomy.lean:2032:0: 'DAS.MathToolkit.M29.int_affine_majorant_finite_domain_exclusion' does not depend on any axioms
+info: M29_MultiDimDualEnvelopeAndNonAbelianHolonomy.lean:2033:0: 'DAS.MathToolkit.M29.rat_exact_chord_exclusion' does not depend on any axioms
+info: M29_MultiDimDualEnvelopeAndNonAbelianHolonomy.lean:2034:0: 'DAS.MathToolkit.M29.two_dim_support_plane_exclusion' does not depend on any axioms
+info: M29_MultiDimDualEnvelopeAndNonAbelianHolonomy.lean:2035:0: 'DAS.MathToolkit.M29.two_dim_support_plane_dominates' does not depend on any axioms
+info: M29_MultiDimDualEnvelopeAndNonAbelianHolonomy.lean:2036:0: 'DAS.MathToolkit.M29.q8_holonomy_nonabelian_order_sep' does not depend on any axioms
+info: M29_MultiDimDualEnvelopeAndNonAbelianHolonomy.lean:2037:0: 'DAS.MathToolkit.M29.q8_norm_multiplicative' does not depend on any axioms
+info: M29_MultiDimDualEnvelopeAndNonAbelianHolonomy.lean:2038:0: 'DAS.MathToolkit.M29.q8_pure_gauge_conjugation_invariants' does not depend on any axioms
+info: M29_MultiDimDualEnvelopeAndNonAbelianHolonomy.lean:2039:0: 'DAS.MathToolkit.M29.affine_pair_noncomm_order_sep' does not depend on any axioms
+info: M29_MultiDimDualEnvelopeAndNonAbelianHolonomy.lean:2040:0: 'DAS.MathToolkit.M29.signed_edge_vertex_potential_weak_duality' does not depend on any axioms
+info: M29_MultiDimDualEnvelopeAndNonAbelianHolonomy.lean:2041:0: 'DAS.MathToolkit.M29.schur_cauchy_schwarz_min_energy_lb' does not depend on any axioms
+info: M29_MultiDimDualEnvelopeAndNonAbelianHolonomy.lean:2042:0: 'DAS.MathToolkit.M29.discrete_abel_second_diff_pos' does not depend on any axioms
+info: M29_MultiDimDualEnvelopeAndNonAbelianHolonomy.lean:2043:0: 'DAS.MathToolkit.M29.discrete_abel_single_crossing_moment3_dom' does not depend on any axioms
+info: M29_MultiDimDualEnvelopeAndNonAbelianHolonomy.lean:2044:0: 'DAS.MathToolkit.M29.discrete_abel_plancherel_mu_sum_zero' does not depend on any axioms
+info: M29_MultiDimDualEnvelopeAndNonAbelianHolonomy.lean:2045:0: 'DAS.MathToolkit.M29.left_envelope_norm_preserve_quat' does not depend on any axioms
+info: M29_MultiDimDualEnvelopeAndNonAbelianHolonomy.lean:2046:0: 'DAS.MathToolkit.M29.speculative_drop_bias_identity' does not depend on any axioms
+info: M29_MultiDimDualEnvelopeAndNonAbelianHolonomy.lean:2047:0: 'DAS.MathToolkit.M29.canonical_vs_mechanical_gauge_shift' does not depend on any axioms
+ℹ [59/61] Replayed M19_UnifiedFullMetaAudit
 info: M19_UnifiedFullMetaAudit.lean:57:0: 'DAS.MathToolkit.M01.karatsuba_complex_3mul' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: M19_UnifiedFullMetaAudit.lean:58:0: 'DAS.MathToolkit.M01.strassen_2x2_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
 info: M19_UnifiedFullMetaAudit.lean:59:0: 'DAS.MathToolkit.M01.quat_8mul_doubled_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -247,4 +287,7 @@ info: M19_UnifiedFullMetaAudit.lean:307:0: 'DAS.MathToolkit.M33.mathpy_376_box_t
 info: M19_UnifiedFullMetaAudit.lean:308:0: 'DAS.MathToolkit.M33.fsg_abel_half_int_exponent_separation' does not depend on any axioms
 info: M19_UnifiedFullMetaAudit.lean:309:0: 'DAS.MathToolkit.M33.speculative_markov_inhomogeneous_upper_envelope' does not depend on any axioms
 info: M19_UnifiedFullMetaAudit.lean:310:0: 'DAS.MathToolkit.M33.mahler_simplex_vs_cube_n_dim_ratio_step' does not depend on any axioms
+Build completed successfully (61 jobs).
+
+leanchecker --fresh M08_UnifiedMetaAudit exit code: 0
 leanchecker --fresh M19_UnifiedFullMetaAudit exit code: 0

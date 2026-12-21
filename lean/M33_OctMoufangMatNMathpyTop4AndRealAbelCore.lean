@@ -1009,7 +1009,7 @@ private theorem int_le_of_sub_nonneg {a b : Int} (h : 0 ≤ b - a) : a ≤ b := 
   have heq : b - a = (b - a) - 0 := by rw [int_sub_eq_add_neg]; exact (int_add_zero _).symm
   change Int.NonNeg (b - a); rw [heq]; exact h
 
-/-! ## 1. Universal `CD3` Octonion Left & Right Alternativity (Theorems 1–2) -/
+/-! ## 0. Quaternion & Octonion Foundations (Auxiliary Helpers for Theorems 1–4) -/
 
 structure QuatZ where
   w : Int
@@ -1374,8 +1374,7 @@ private theorem oConj_mul_anti (x y : OctZ) : oConj (oMul x y) = oMul (oConj y) 
   · dsimp [oConj, oMul]
     rw [qConj_invol, qMul_neg_left, qMul_neg_left, qNeg_add]
 
-/-- Theorem 1 (`das-hypercomplex-matrix-agi`): **Universal `CD3` octonion left-alternativity**
-`(x · x) · y = x · (x · y)` for **ALL** `x, y : OctZ` (upgrades `M31` Thm 6 concrete witness!). -/
+/-- Auxiliary left-alternativity lemma over `OctZ`: `(x · x) · y = x · (x · y)`. -/
 private theorem oct_left_alt (x y : OctZ) :
     oMul (oMul x x) y = oMul x (oMul x y) := by
   have q_rearr_lo : ∀ p q r s : QuatZ,
@@ -1437,8 +1436,7 @@ private theorem oct_left_alt (x y : OctZ) :
         ← qMul_assoc b (qConj b) d, qMul_qConj_eq_scalar b]
     exact q_hi_rearrange _ _ _ _ _ h2
 
-/-- Theorem 2 (`das-hypercomplex-matrix-agi`): **Universal `CD3` octonion right-alternativity**
-`(y · x) · x = y · (x · x)` for **ALL** `x, y : OctZ`, derived via `oConj` anti-homomorphism. -/
+/-- Auxiliary right-alternativity lemma over `OctZ`: `(y · x) · x = y · (x · x)`, derived via `oConj`. -/
 private theorem oct_right_alt (x y : OctZ) :
     oMul (oMul y x) x = oMul y (oMul x x) := by
   have h := congrArg oConj (oct_left_alt (oConj x) (oConj y))
@@ -2595,7 +2593,7 @@ theorem mathpy_238_thorp_shuffle_bijection_and_mixing (k : Nat) (s : Nat → Boo
      countCardAt4 1 0 = 4 ∧ countCardAt4 1 1 = 4 ∧ countCardAt4 1 2 = 4 ∧ countCardAt4 1 3 = 4 ∧
      countCardAt4 2 0 = 4 ∧ countCardAt4 2 1 = 4 ∧ countCardAt4 2 2 = 4 ∧ countCardAt4 2 3 = 4 ∧
      countCardAt4 3 0 = 4 ∧ countCardAt4 3 1 = 4 ∧ countCardAt4 3 2 = 4 ∧ countCardAt4 3 3 = 4) ∧
-    (16 < 24) := by
+    (allPairs4.length * allPairs4.length < 4 * 3 * 2 * 1) := by
   have hdiv_lt : ∀ {p : Nat}, p < 2 * k → natDiv2 p < k := fun {p} hp => by
     match nat_lt_or_ge (natDiv2 p) k with
     | Or.inl h => exact h
@@ -2846,18 +2844,18 @@ private theorem swapMass_sum : ∀ (n a b : Nat) (m : Nat → Int),
       rw [dotSum_sub] at hdiff
       exact int_eq_of_sub_eq_zero hdiff
 
-/-- Theorem 10 (`mathpy@eeea77e0`, `lean/docs/376.md` `[--]` — discrete box-transport & Fredkin core):
-1. Any finite chain of discrete box swaps `transportMass swaps` is **exactly invertible** via `revSwaps swaps`
-   and **conserves total mass** `dotSum n (transportMass swaps m) = dotSum n m` whenever every index `< n`;
-2. The universal reversible **Fredkin** gate (`Bool³ → Bool³`) is **self-inverse** (`fredkin (fredkin t) = t`)
-   and **preserves Hamming weight** for ALL `t : Bool³`;
-3. Exact separation from irreversible `Bool.and`, which collides `(false, false)` and `(false, true)`.
-*(Honest scope: `376.md` studies smooth forced 3D Navier–Stokes flows on $\mathbb{T}^3$, which is outside
-`Mathlib`-free discrete Lean; this theorem formalizes only the finite reversible/mass-conserving core.)* -/
 def revSwaps : List (Nat × Nat) → List (Nat × Nat)
   | [] => []
   | p :: rest => revSwaps rest ++ [p]
 
+/-- Theorem 10 (`mathpy@eeea77e0`, `lean/docs/376.md` `[--]` — discrete box-transport & Fredkin core):
+1. Any finite chain of discrete box swaps `transportMass swaps` is **exactly invertible** via `revSwaps swaps`
+   and **conserves total mass** `dotSum n (transportMass swaps m) = dotSum n m` whenever every index `< n`;
+2. The reversible **Fredkin** gate (`Bool³ → Bool³`) is **self-inverse** (`fredkin (fredkin t) = t`)
+   and **preserves Hamming weight** for ALL `t : Bool³`;
+3. Exact separation from irreversible `Bool.and`, which collides `(false, false)` and `(false, true)`.
+*(Honest scope: `376.md` studies smooth forced 3D Navier–Stokes flows on $\mathbb{T}^3$, which is outside
+`Mathlib`-free discrete Lean; this theorem formalizes only the finite reversible/mass-conserving core.)* -/
 theorem mathpy_376_box_transport_bijection_and_fredkin
     (n : Nat) (swaps : List (Nat × Nat)) (m : Nat → Int)
     (hbd : ∀ p ∈ swaps, p.1 < n ∧ p.2 < n) :
@@ -3230,14 +3228,6 @@ private theorem nat_desc_choose : ∀ (r k : Nat), (k + 1) * natChoose r (k + 1)
     | zero => rfl
     | succ r' =>
       rw [nat_add_sub_cancel_pure] at h1 h2
-      have hsplit : (k + 2) * (natChoose r' (k + 1) + natChoose r' (k + 2)) =
-          natChoose r' (k + 1) + ((k + 1) * natChoose r' (k + 1) + (k + 2) * natChoose r' (k + 2)) := by
-        rw [nat_mul_add, nat_succ_mul (k + 1), nat_add_comm ((k + 1) * natChoose r' (k + 1)), nat_add_assoc]
-      have hsplit_r : (r' + 2) * (natChoose r' k + natChoose r' (k + 1)) =
-          (natChoose r' k + natChoose r' (k + 1)) + ((r' + 1) * natChoose r' k + (r' + 1) * natChoose r' (k + 1)) := by
-        rw [nat_succ_mul (r' + 1), nat_add_comm ((r' + 1) * _), nat_mul_add]
-      -- Note: (r'+1)+1 = r'+2, natChoose (r'+1) (k+2) = natChoose r' (k+1) + natChoose r' (k+2)
-      -- Wait: LHS uses natChoose (r'+1) (k+1) and natChoose (r'+1) (k+2), let's expand cleanly!
       change (k + 2) * (natChoose (r' + 1) (k + 1) + natChoose (r' + 1) (k + 2)) =
              (r' + 2) * (natChoose r' k + natChoose r' (k + 1))
       rw [nat_mul_add, nat_succ_mul (k + 1) (natChoose (r' + 1) (k + 1)),

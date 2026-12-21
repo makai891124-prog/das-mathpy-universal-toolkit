@@ -16,14 +16,16 @@ import hashlib
 import json
 import math
 from fractions import Fraction
-from typing import Any, Dict, List, Sequence, Tuple
+from typing import Any, Dict, List, Tuple
 
 OctTuple = Tuple[Tuple[int, int, int, int], Tuple[int, int, int, int]]
 
 
-def _req_int(val: Any, name: str) -> int:
+def _req_int(val: Any, name: str, *, max_abs: int | None = None) -> int:
     if type(val) is not int:
         raise ValueError(f"{name} must be exact Python int (not {type(val).__name__})")
+    if max_abs is not None and abs(val) > max_abs:
+        raise ValueError(f"{name} magnitude must be <= {max_abs}, got {val}")
     return val
 
 
@@ -51,37 +53,53 @@ def _req_nonneg_int(val: Any, name: str, max_val: int | None = None) -> int:
     return v
 
 
-def _req_seq(val: Any, name: str, expected_len: int | None = None) -> Tuple[Any, ...]:
+def _req_seq(
+    val: Any,
+    name: str,
+    expected_len: int | None = None,
+    *,
+    min_len: int | None = None,
+    max_len: int | None = None,
+) -> Tuple[Any, ...]:
     if type(val) not in (tuple, list):
         raise ValueError(f"{name} must be exact tuple or list (not {type(val).__name__})")
-    if expected_len is not None and len(val) != expected_len:
-        raise ValueError(f"{name} must have length {expected_len}, got {len(val)}")
+    n = len(val)
+    if expected_len is not None and n != expected_len:
+        raise ValueError(f"{name} must have length {expected_len}, got {n}")
+    if min_len is not None and n < min_len:
+        raise ValueError(f"{name} length must be >= {min_len}, got {n}")
+    if max_len is not None and n > max_len:
+        raise ValueError(f"{name} length must be <= {max_len}, got {n}")
     return tuple(val)
 
 
-def _req_int_vec(val: Any, name: str, expected_len: int | None = None) -> Tuple[int, ...]:
-    seq = _req_seq(val, name, expected_len)
-    return tuple(_req_int(x, f"{name}[{i}]") for i, x in enumerate(seq))
+def _req_int_vec(
+    val: Any,
+    name: str,
+    expected_len: int | None = None,
+    *,
+    min_len: int | None = None,
+    max_len: int | None = None,
+    max_abs: int | None = None,
+) -> Tuple[int, ...]:
+    seq = _req_seq(val, name, expected_len, min_len=min_len, max_len=max_len)
+    return tuple(_req_int(x, f"{name}[{i}]", max_abs=max_abs) for i, x in enumerate(seq))
 
 
 def _req_oct(val: Any, name: str) -> OctTuple:
     pair = _req_seq(val, name, 2)
-    lo = _req_int_vec(pair[0], f"{name}.lo", 4)
-    hi = _req_int_vec(pair[1], f"{name}.hi", 4)
+    lo = _req_int_vec(pair[0], f"{name}.lo", 4, max_abs=10**18)
+    hi = _req_int_vec(pair[1], f"{name}.hi", 4, max_abs=10**18)
     return ((lo[0], lo[1], lo[2], lo[3]), (hi[0], hi[1], hi[2], hi[3]))
 
 
-def _req_mat_n(val: Any, n: int, name: str) -> Tuple[Tuple[int, ...], ...]:
+def _req_mat_n(val: Any, n: int, name: str, *, max_abs: int | None = None) -> Tuple[Tuple[int, ...], ...]:
     rows = _req_seq(val, name, n)
-    return tuple(_req_int_vec(row, f"{name}[{i}]", n) for i, row in enumerate(rows))
+    return tuple(_req_int_vec(row, f"{name}[{i}]", n, max_abs=max_abs) for i, row in enumerate(rows))
 
 
 def _q_conj(p: Tuple[int, int, int, int]) -> Tuple[int, int, int, int]:
     return (p[0], -p[1], -p[2], -p[3])
-
-
-def _q_neg(p: Tuple[int, int, int, int]) -> Tuple[int, int, int, int]:
-    return (-p[0], -p[1], -p[2], -p[3])
 
 
 def _q_add(p: Tuple[int, int, int, int], q: Tuple[int, int, int, int]) -> Tuple[int, int, int, int]:
@@ -128,19 +146,18 @@ def verify_octonion_moufang_and_flex(x: Any, y: Any, z: Any) -> Dict[str, Any]:
 
 def verify_vec_n_delta_rule(d: int, eta: int, k: Any, v: Any) -> Dict[str, Any]:
     """Exact arbitrary-dimension `Mv = (d*I_n - eta*k k^T)v` norm identity and regimes."""
-    di = _req_int(d, "d")
-    etai = _req_int(eta, "eta")
-    kv = _req_int_vec(k, "k")
-    vv = _req_int_vec(v, "v", len(kv))
+    di = _req_int(d, "d", max_abs=10**18)
+    etai = _req_int(eta, "eta", max_abs=10**18)
+    kv = _req_int_vec(k, "k", max_len=256, max_abs=10**18)
     n = len(kv)
-    if n > 256:
-        raise ValueError(f"dimension must be <= 256, got {n}")
+    vv = _req_int_vec(v, "v", n, max_abs=10**18)
     dot_kv = sum(kv[i] * vv[i] for i in range(n))
     norm_k = sum(kv[i] * kv[i] for i in range(n))
     norm_v = sum(vv[i] * vv[i] for i in range(n))
     mv = [di * vv[i] - etai * kv[i] * dot_kv for i in range(n)]
     norm_mv = sum(x * x for x in mv)
     rhs = di * di * norm_v - etai * (2 * di - etai * norm_k) * (dot_kv * dot_kv)
+    entry_ok = all(mv[i] == di * vv[i] - (etai * dot_kv) * kv[i] for i in range(n))
     ortho_ok = (dot_kv != 0) or (mv == [di * vv[i] for i in range(n)])
     contr_ok = not (etai >= 0 and etai * norm_k <= 2 * di) or (norm_mv <= di * di * norm_v)
     strict_c_ok = not (etai > 0 and etai * norm_k < 2 * di and dot_kv != 0) or (norm_mv < di * di * norm_v)
@@ -152,7 +169,7 @@ def verify_vec_n_delta_rule(d: int, eta: int, k: Any, v: Any) -> Dict[str, Any]:
         "norm_v": norm_v,
         "norm_mv": norm_mv,
         "rhs": rhs,
-        "passed": (norm_mv == rhs) and ortho_ok and contr_ok and strict_c_ok and amp_ok,
+        "passed": entry_ok and (norm_mv == rhs) and ortho_ok and contr_ok and strict_c_ok and amp_ok,
     }
 
 
@@ -177,14 +194,15 @@ def _mat_id_n(n: int) -> Tuple[Tuple[int, ...], ...]:
 
 def verify_mat_n_intertwining_fold(A: Any, B: Any, V: Any, steps: int) -> Dict[str, Any]:
     """Exact arbitrary-dimension `A^steps V - V B^steps = sum_{j=0}^{steps-1} A^{steps-1-j}(AV-VB)B^j`."""
-    rows_a = _req_seq(A, "A")
-    n = len(rows_a)
+    if type(A) not in (tuple, list):
+        raise ValueError(f"A must be exact tuple or list (not {type(A).__name__})")
+    n = len(A)
     if n == 0 or n > 16:
         raise ValueError(f"matrix dimension n must be in [1, 16], got {n}")
     st = _req_nonneg_int(steps, "steps", max_val=32)
-    ma = _req_mat_n(A, n, "A")
-    mb = _req_mat_n(B, n, "B")
-    mv = _req_mat_n(V, n, "V")
+    ma = _req_mat_n(A, n, "A", max_abs=10**9)
+    mb = _req_mat_n(B, n, "B", max_abs=10**9)
+    mv = _req_mat_n(V, n, "V", max_abs=10**9)
     pow_a = _mat_id_n(n)
     pow_b = _mat_id_n(n)
     fold = tuple(tuple(0 for _ in range(n)) for _ in range(n))
@@ -199,16 +217,12 @@ def verify_mat_n_intertwining_fold(A: Any, B: Any, V: Any, steps: int) -> Dict[s
 
 def verify_mathpy_140_replica_and_pigeonhole(weights: Any, labels: Any, f_map: Any, m: int) -> Dict[str, Any]:
     """Verify exact equal-label replica identity + constructive pigeonhole collision for `m < d`."""
-    ws = _req_int_vec(weights, "weights")
-    if len(ws) > 256:
-        raise ValueError(f"weights length must be <= 256, got {len(ws)}")
+    ws = _req_int_vec(weights, "weights", max_len=256, max_abs=10**18)
     ls_seq = _req_seq(labels, "labels", len(ws))
     ls = tuple(_req_bool(x, f"labels[{i}]") for i, x in enumerate(ls_seq))
-    fm = _req_int_vec(f_map, "f_map")
-    mi = _req_nonneg_int(m, "m")
+    fm = _req_int_vec(f_map, "f_map", min_len=1, max_len=256)
     d = len(fm)
-    if mi >= d:
-        raise ValueError(f"pigeonhole requires m < d, got m={mi}, d={d}")
+    mi = _req_nonneg_int(m, "m", max_val=d - 1)
     for i, val in enumerate(fm):
         if val < 0 or val >= mi:
             raise ValueError(f"f_map[{i}]={val} out of [0, {mi})")
@@ -281,9 +295,9 @@ def verify_mathpy_227_sk_triangle_gauge_and_frustration(
     j: Any, s: Any, g: Any
 ) -> Dict[str, Any]:
     """Verify exact local Z_2 spin-gauge invariance and 8-state frustrated vs unfrustrated spectrum."""
-    j12, j23, j31 = _req_int_vec(j, "j", 3)
-    s1, s2, s3 = _req_int_vec(s, "s", 3)
-    g1, g2, g3 = _req_int_vec(g, "g", 3)
+    j12, j23, j31 = _req_int_vec(j, "j", 3, max_abs=10**18)
+    s1, s2, s3 = _req_int_vec(s, "s", 3, max_abs=10**18)
+    g1, g2, g3 = _req_int_vec(g, "g", 3, max_abs=1)
     if any(x * x != 1 for x in (g1, g2, g3)):
         raise ValueError("gauge bits g must satisfy g_i^2 == 1")
     def energy(a12: int, a23: int, a31: int, x1: int, x2: int, x3: int) -> int:
@@ -309,13 +323,9 @@ def verify_mathpy_227_sk_triangle_gauge_and_frustration(
 
 def verify_mathpy_376_box_transport_and_fredkin(swaps: Any, masses: Any) -> Dict[str, Any]:
     """Verify discrete incompressible box-transport permutation invertibility/conservation + Fredkin gate."""
-    ms = list(_req_int_vec(masses, "masses"))
+    ms = _req_int_vec(masses, "masses", min_len=1, max_len=256, max_abs=10**18)
     n = len(ms)
-    if n == 0 or n > 256:
-        raise ValueError(f"masses length must be in [1, 256], got {n}")
-    sw_seq = _req_seq(swaps, "swaps")
-    if len(sw_seq) > 1024:
-        raise ValueError(f"swaps length must be <= 1024, got {len(sw_seq)}")
+    sw_seq = _req_seq(swaps, "swaps", max_len=1024)
     clean_swaps: List[Tuple[int, int]] = []
     for idx, pair in enumerate(sw_seq):
         a, b = _req_int_vec(pair, f"swaps[{idx}]", 2)
@@ -329,7 +339,7 @@ def verify_mathpy_376_box_transport_and_fredkin(swaps: Any, masses: Any) -> Dict
     rev_arr = list(arr)
     for a, b in reversed(clean_swaps):
         rev_arr[a], rev_arr[b] = rev_arr[b], rev_arr[a]
-    inv_ok = rev_arr == ms
+    inv_ok = tuple(rev_arr) == ms
 
     def fredkin(t: Tuple[bool, bool, bool]) -> Tuple[bool, bool, bool]:
         return (t[0], t[2], t[1]) if t[0] else t
@@ -341,7 +351,7 @@ def verify_mathpy_376_box_transport_and_fredkin(swaps: Any, masses: Any) -> Dict
         fredkin(fredkin((c, a, b))) == (c, a, b) and ham(fredkin((c, a, b))) == ham((c, a, b))
         for c in (False, True) for a in (False, True) for b in (False, True)
     )
-    and_collision_ok = (False and False) == (False and True)
+    and_collision_ok = ((False and False) == (False and True)) and ((False, False) != (False, True))
     return {
         "n_boxes": n,
         "mass_before": sum(ms),
@@ -358,8 +368,16 @@ def verify_fsg_half_int_abel_and_inhom_markov_and_mahler(
     """Verify Thms 11-13 exactly over Python ints & Fractions (zero float64 gating)."""
     hm = _req_pos_int(max_half_m, "max_half_m", max_val=60)
     mn = _req_pos_int(max_mahler_n, "max_mahler_n", max_val=30)
-    # Thm 11: m = 1..max_half_m
-    abel_ok = (3 < 9) and (3 < 5) and (27 < 33) and (9 == 9)
+    # Thm 11: m = 1..max_half_m (exact Lean Thm 11 surrogate expressions)
+    abel_ok = True
+    if hm >= 1:
+        abel_ok = abel_ok and (pow(3, 1) < pow(2, 3) + 1)
+    if hm >= 2:
+        abel_ok = abel_ok and (pow(3, 1) < 2 * pow(2, 1) + 1)
+    if hm >= 3:
+        abel_ok = abel_ok and (pow(3, 3) < pow(2, 5) + 1)
+    if hm >= 4:
+        abel_ok = abel_ok and (pow(3, 2) == 2 * pow(2, 2) + 1)
     for m in range(5, hm + 1):
         if m % 2 == 1:
             k = (m - 5) // 2
@@ -367,7 +385,7 @@ def verify_fsg_half_int_abel_and_inhom_markov_and_mahler(
         else:
             k = (m - 6) // 2
             abel_ok = abel_ok and (2 * pow(2, k + 3) + 1 < pow(3, k + 3))
-    # Thm 12: inhomogeneous speculative Markov chain (D=7, a_min=2, a_j cycling {2,3,5}, p0=1)
+    # Thm 12: inhomogeneous speculative Markov chain (D=7, a_min=2, seq=[2,3,5,2,4,6,3,5,2,4], p0=1)
     D, a_min, p0 = 7, 2, 1
     seq = [2, 3, 5, 2, 4, 6, 3, 5, 2, 4]
     num = p0
@@ -382,9 +400,14 @@ def verify_fsg_half_int_abel_and_inhom_markov_and_mahler(
         markov_ok = markov_ok and (num < d_pow) and (D * num < nxt)
         num = nxt
         prod *= (D - aj)
+    # Verify final state t = len(seq)
+    t_fin = len(seq)
+    d_fin = pow(D, t_fin + 1)
+    gap_fin = d_fin - num
+    markov_ok = markov_ok and (gap_fin == prod * (D - p0)) and (0 <= gap_fin <= pow(D - a_min, t_fin) * (D - p0)) and (num < d_fin)
     # Thm 13: Mahler (n+1)^(n+1) vs 4^n * n!
     mahler_eq1 = (pow(2, 2) == 4 * math.factorial(1))
-    mahler_strict_ok = all(pow(n + 1, n + 1) < pow(4, n) * math.factorial(n) for n in range(2, max(2, mn) + 1))
+    mahler_strict_ok = True if mn < 2 else all(pow(n + 1, n + 1) < pow(4, n) * math.factorial(n) for n in range(2, mn + 1))
     return {
         "max_half_m": hm,
         "max_mahler_n": mn,

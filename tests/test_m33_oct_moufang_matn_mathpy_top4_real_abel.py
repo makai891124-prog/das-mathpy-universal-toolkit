@@ -5,11 +5,15 @@ from __future__ import annotations
 import hashlib
 import json
 import sys
+import time
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
+
+from das_math_toolkit import agi_meta_orchestrator
 
 from das_math_toolkit.dual_envelope_potential_connection import benchmark_dual_envelope_potential_connection
 from das_math_toolkit.m29_multidim_nonabelian_envelope import benchmark_m29_multidim_nonabelian_envelope
@@ -51,6 +55,8 @@ class TestM33OctMoufangMatNMathpyTop4RealAbel(unittest.TestCase):
         self.assertTrue(verify_vec_n_delta_rule(7, 1, (1, 2, -1, 1, 0, 2), (3, -2, 1, 4, 5, -1))["passed"])
         self.assertTrue(verify_vec_n_delta_rule(2, 1, (2, 1, 1, 1), (1, 1, 1, 1))["passed"])
         self.assertTrue(verify_vec_n_delta_rule(5, 9, (1, 2, -1), (1, 0, 1))["passed"])
+        # Exact boundary eta * norm_k == 2 * d
+        self.assertTrue(verify_vec_n_delta_rule(3, 2, (1, 1, 1), (2, -1, 0))["passed"])
         self.assertTrue(verify_vec_n_delta_rule(3, 1, (), ())["passed"])
         with self.assertRaises(ValueError):
             verify_vec_n_delta_rule(3, 1, (1, 2), (1,))
@@ -118,6 +124,12 @@ class TestM33OctMoufangMatNMathpyTop4RealAbel(unittest.TestCase):
         self.assertIn("M33", PROFILE_BY_ID)
         self.assertEqual(len(CORE_MODULE_PROFILES), 31)
 
+        # Verify live benchmark matches archived m33_benchmarks.json & v0110 embedded entry bit-for-bit
+        archived_m33 = json.loads((ROOT / "results" / "m33_benchmarks.json").read_text(encoding="utf-8"))
+        self.assertEqual(b1, archived_m33)
+        archived_v0110 = json.loads((ROOT / "results" / "universal_toolkit_v0110_benchmarks.json").read_text(encoding="utf-8"))
+        self.assertEqual(b1, archived_v0110["modules"]["M33_oct_moufang_matn_mathpy_top4_real_abel"])
+
         # Verify ALL pinned M28-M32 standalone receipts remain bit-for-bit identical!
         self.assertEqual(
             benchmark_dual_envelope_potential_connection()["receipt_sha256"],
@@ -139,6 +151,82 @@ class TestM33OctMoufangMatNMathpyTop4RealAbel(unittest.TestCase):
             benchmark_m32_oct_left_alt_mat3_markov_spec_29repo()["receipt_sha256"],
             "d7d903e8b2daa35a951ffc9b546c8e5dccce4cb5858a66b87dc249096a694c27",
         )
+
+    def test_w6_dos_precopy_caps_adversarial_types_and_orchestrator_fail_mock(self) -> None:
+        import numpy as np
+
+        class SneakyInt(int):
+            pass
+
+        class SneakyStr(str):
+            pass
+
+        class SneakyList(list):
+            pass
+
+        class SneakyTuple(tuple):
+            pass
+
+        # Pre-copy length caps reject huge lists rapidly without element-by-element traversal
+        big_200k = [0] * 200_000
+        t0 = time.perf_counter()
+        with self.assertRaises(ValueError):
+            verify_vec_n_delta_rule(1, 1, big_200k, big_200k)
+        with self.assertRaises(ValueError):
+            verify_mathpy_140_replica_and_pigeonhole(big_200k, [False] * 200_000, [0, 0], 1)
+        with self.assertRaises(ValueError):
+            verify_mathpy_140_replica_and_pigeonhole([1], [True], list(range(200_000)) + [0], 200_000)
+        with self.assertRaises(ValueError):
+            verify_mathpy_376_box_transport_and_fredkin([], big_200k)
+        with self.assertRaises(ValueError):
+            verify_mathpy_376_box_transport_and_fredkin([(0, 0)] * 1025, [1])
+        with self.assertRaises(ValueError):
+            verify_mat_n_intertwining_fold([[] for _ in range(17)], [[]], [[]], 1)
+        self.assertLess(time.perf_counter() - t0, 0.25)
+
+        # Magnitude caps prevent int_max_str_digits DoS
+        with self.assertRaises(ValueError):
+            verify_mathpy_140_replica_and_pigeonhole((10**2500,), (True,), (0, 0), 1)
+        with self.assertRaises(ValueError):
+            verify_mathpy_376_box_transport_and_fredkin((), (10**4500,))
+        with self.assertRaises(ValueError):
+            verify_vec_n_delta_rule(10**720, 1, (1,), (1,))
+        with self.assertRaises(ValueError):
+            verify_mat_n_intertwining_fold(((10**10,),), ((1,),), ((1,),), 1)
+
+        # Adversarial exact-type rejections
+        for bad in (np.bool_(True), np.int64(1), SneakyInt(1), float("nan"), float("inf")):
+            with self.assertRaises(ValueError):
+                verify_vec_n_delta_rule(bad, 1, (1,), (1,))  # type: ignore[arg-type]
+        for bad_seq in (SneakyList([1]), SneakyTuple((1,)), b"1", bytearray(b"1"), {0: 1}, (x for x in (1,))):
+            with self.assertRaises(ValueError):
+                verify_vec_n_delta_rule(1, 1, bad_seq, (1,))
+        with self.assertRaises(ValueError):
+            verify_mathpy_140_replica_and_pigeonhole((1,), (True,), (-1, 0), 1)
+        with self.assertRaises(ValueError):
+            verify_mathpy_140_replica_and_pigeonhole((1,), (True,), (0, 1), -1)
+        self.assertTrue(verify_fsg_half_int_abel_and_inhom_markov_and_mahler(1, 1)["passed"])
+
+        # Orchestrator M33 failure propagation
+        with patch.object(
+            agi_meta_orchestrator,
+            "benchmark_m33_oct_moufang_matn_mathpy_top4_real_abel",
+            return_value={"passed": False},
+        ):
+            out = agi_meta_orchestrator.run_all_toolkit_verifications()
+        self.assertFalse(out["all_32_engines_passed"])
+        for k in (
+            "all_31_engines_passed",
+            "all_30_engines_passed",
+            "all_29_engines_passed",
+            "all_28_engines_passed",
+            "all_27_engines_passed",
+            "all_26_engines_passed",
+            "all_25_engines_passed",
+            "all_21_engines_passed",
+            "all_17_engines_passed",
+        ):
+            self.assertTrue(out[k], f"Expected {k}=True when only M33 fails")
 
 
 if __name__ == "__main__":

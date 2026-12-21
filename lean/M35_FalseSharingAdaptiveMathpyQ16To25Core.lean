@@ -372,14 +372,18 @@ theorem zNonneg_mul {a b : ZInt} (ha : zNonneg a) (hb : zNonneg b) : zNonneg (zM
   rw [heq_l, heq_r, evalIds_eq_of_sort env [0, 2, 0, 1] [0, 1, 2, 0] rfl]
   exact Nat.le_add_right _ _
 
+theorem zNonneg_of_zEq {a b : ZInt} (heq : zEq a b) (ha : zNonneg a) : zNonneg b := by
+  unfold zEq at heq; unfold zNonneg at ha ⊢
+  have h : a.n + b.n ≤ a.p + b.n := Nat.add_le_add_right ha b.n
+  rw [heq, Nat.add_comm b.p a.n] at h
+  exact natLeOfAddLeLeft h
+
 theorem zEq_of_eq_parts {a b : ZInt} (hp : a.p = b.p) (hn : a.n = b.n) : zEq a b := by
   unfold zEq; rw [hp, hn]
 
 theorem natAdd6Swap (a b c d e f : Nat) :
     ((a + b) + c) + ((d + e) + f) = ((a + d) + (b + e)) + (c + f) := by
   rw [natAdd4Swap (a + b) c (d + e) f, natAdd4Swap a b d e]
-
-theorem natMulPairAdd (p n : Nat) : p + n = p + n := rfl
 
 -- Helper: prove Nat 4-var exact square/product expansions without ac_rfl!
 theorem zSq_zero_imp {a : ZInt} (h : zEq (zMul a a) zZero) : zEq a zZero := by
@@ -672,14 +676,13 @@ theorem mathpy_126_psd_shift_matching_rank_core :
         zEq (q2Shift (zOfNat (t + 1)) x y)
             (zAdd (zMul (zOfNat t) (zAdd (zMul x x) (zMul y y))) (zMul (zAdd x y) (zAdd x y))))
     ∧ (∀ t : Nat, ∀ x y : ZInt,
-        zNonneg (zAdd (zMul (zOfNat t) (zAdd (zMul x x) (zMul y y))) (zMul (zAdd x y) (zAdd x y))))
+        zNonneg (q2Shift (zOfNat (t + 1)) x y))
     ∧ (∀ t : Nat, ∀ x y z : ZInt,
         zEq (q3Shift (zOfNat (t + 1)) x y z)
             (zAdd (zMul (zOfNat t) (zAdd (zAdd (zMul x x) (zMul y y)) (zMul z z)))
                   (zMul (zAdd (zAdd x y) z) (zAdd (zAdd x y) z))))
     ∧ (∀ t : Nat, ∀ x y z : ZInt,
-        zNonneg (zAdd (zMul (zOfNat t) (zAdd (zAdd (zMul x x) (zMul y y)) (zMul z z)))
-                      (zMul (zAdd (zAdd x y) z) (zAdd (zAdd x y) z))))
+        zNonneg (q3Shift (zOfNat (t + 1)) x y z))
     ∧ (∀ a b : ZInt, zEq (zMul a a) zZero → zEq (zMul b b) zZero → zEq (zMul a b) zOne → False) := by
   refine ⟨rfl, rfl, ?_, ?_, ?_, ?_, ?_⟩
   · intro t x y
@@ -692,9 +695,19 @@ theorem mathpy_126_psd_shift_matching_rank_core :
         Nat.add_assoc (t * (x.p * x.n + x.n * x.p + (y.p * y.n + y.n * y.p))),
         nat_q2_id x.p x.n y.p y.n, nat_q2_cross x.p x.n y.p y.n]
   · intro t x y
-    exact zNonneg_add
+    have hEq : zEq (q2Shift (zOfNat (t + 1)) x y)
+        (zAdd (zMul (zOfNat t) (zAdd (zMul x x) (zMul y y))) (zMul (zAdd x y) (zAdd x y))) := by
+      unfold q2Shift zEq zAdd zMul zOfNat zTwo; dsimp only
+      repeat rw [Nat.zero_mul]
+      rw [natAddMul t 1, Nat.one_mul, natAddMul t 1, Nat.one_mul,
+          Nat.succ_mul 1, Nat.one_mul, Nat.succ_mul 1, Nat.one_mul]
+      iterate 8 (try rw [Nat.add_zero]); iterate 4 (try rw [natAddZeroLeft])
+      rw [Nat.add_assoc (t * (x.p * x.p + x.n * x.n + (y.p * y.p + y.n * y.n))),
+          Nat.add_assoc (t * (x.p * x.n + x.n * x.p + (y.p * y.n + y.n * y.p))),
+          nat_q2_id x.p x.n y.p y.n, nat_q2_cross x.p x.n y.p y.n]
+    exact zNonneg_of_zEq (zEq_symm hEq) (zNonneg_add
       (zNonneg_mul (Nat.zero_le t) (zNonneg_add (zSq_nonneg x) (zSq_nonneg y)))
-      (zSq_nonneg (zAdd x y))
+      (zSq_nonneg (zAdd x y)))
   · intro t x y z
     unfold q3Shift zEq zAdd zMul zOfNat zTwo; dsimp only
     repeat rw [Nat.zero_mul]
@@ -705,9 +718,20 @@ theorem mathpy_126_psd_shift_matching_rank_core :
         Nat.add_assoc (t * (x.p * x.n + x.n * x.p + (y.p * y.n + y.n * y.p) + (z.p * z.n + z.n * z.p))),
         nat_q3_id x.p x.n y.p y.n z.p z.n, nat_q3_cross x.p x.n y.p y.n z.p z.n]
   · intro t x y z
-    exact zNonneg_add
+    have hEq : zEq (q3Shift (zOfNat (t + 1)) x y z)
+        (zAdd (zMul (zOfNat t) (zAdd (zAdd (zMul x x) (zMul y y)) (zMul z z)))
+              (zMul (zAdd (zAdd x y) z) (zAdd (zAdd x y) z))) := by
+      unfold q3Shift zEq zAdd zMul zOfNat zTwo; dsimp only
+      repeat rw [Nat.zero_mul]
+      rw [natAddMul t 1, Nat.one_mul, natAddMul t 1, Nat.one_mul,
+          Nat.succ_mul 1, Nat.one_mul, Nat.succ_mul 1, Nat.one_mul]
+      iterate 8 (try rw [Nat.add_zero]); iterate 4 (try rw [natAddZeroLeft])
+      rw [Nat.add_assoc (t * (x.p * x.p + x.n * x.n + (y.p * y.p + y.n * y.n) + (z.p * z.p + z.n * z.n))),
+          Nat.add_assoc (t * (x.p * x.n + x.n * x.p + (y.p * y.n + y.n * y.p) + (z.p * z.n + z.n * z.p))),
+          nat_q3_id x.p x.n y.p y.n z.p z.n, nat_q3_cross x.p x.n y.p y.n z.p z.n]
+    exact zNonneg_of_zEq (zEq_symm hEq) (zNonneg_add
       (zNonneg_mul (Nat.zero_le t) (zNonneg_add (zNonneg_add (zSq_nonneg x) (zSq_nonneg y)) (zSq_nonneg z)))
-      (zSq_nonneg (zAdd (zAdd x y) z))
+      (zSq_nonneg (zAdd (zAdd x y) z)))
   · intro a b ha _ hab
     have ha0 : a.p = a.n := by
       have := zSq_zero_imp ha
@@ -1015,8 +1039,9 @@ def natAbsDiff (a b : Nat) : Nat :=
   | false => a - b
 
 /-- Theorem 5 (`mathpy` `017.md` finite Diophantine core): Distinct rationals satisfy
-    `1 ≤ |p₁ q₂ − p₂ q₁|`, unit-determinant convergents are strictly ordered, and the canonical
-    `π` convergents `3/1 < 333/106 < 355/113 < 22/7` satisfy unimodular adjacency. -/
+    `1 ≤ |p₁ q₂ − p₂ q₁|`, unit-determinant convergents are strictly ordered, and consecutive
+    continued-fraction convergents `3/1, 22/7, 333/106, 355/113` satisfy unimodular adjacency,
+    with value order `3/1 < 333/106 < 355/113 < 22/7`. -/
 theorem mathpy_017_diophantine_irrationality_bracket :
     (∀ p1 q1 p2 q2 : Nat, p1 * q2 ≠ p2 * q1 → 1 ≤ natAbsDiff (p1 * q2) (p2 * q1))
     ∧ (∀ p1 q1 p2 q2 : Nat, p1 * q2 + 1 = p2 * q1 → p1 * q2 < p2 * q1)
@@ -1504,7 +1529,7 @@ theorem list_cauchy_schwarz : ∀ xs : List Nat,
               Nat.add_assoc (xs.length * (x * x) + xs.length * sumSqList xs) (x * x) (sumSqList xs)]
 
 /-- Theorem 12: General zero-`propext` list Cauchy–Schwarz, denominator-cleared Welch bound
-    `bDen * (M − d) ≤ d * (M − 1) * bNum`, and exact SIC-POVM saturation (`d = 2, 3, 6`). -/
+    `bDen * (M − d) ≤ d * (M − 1) * bNum`, and exact SIC-POVM Welch equality (`d = 2, 3, 6`). -/
 theorem welch_bound_gram_cauchy_schwarz_and_sic :
     (∀ xs : List Nat, sumList xs * sumList xs ≤ xs.length * sumSqList xs)
     ∧ (∀ d M bNum bDen sumSq : Nat,

@@ -15,6 +15,12 @@ from typing import Any, Dict, List, Sequence, Tuple
 MAX_STEPS = 64
 MAX_LIST = 256
 MAX_THORP_R = 5
+MAX_ABS_INT = 10**18
+
+
+def _check(cond: bool, msg: str = "M35 invariant check failed") -> None:
+    if not cond:
+        raise AssertionError(msg)
 
 
 def _req_int(val: Any, name: str, lo: int | None = None, hi: int | None = None) -> int:
@@ -27,10 +33,16 @@ def _req_int(val: Any, name: str, lo: int | None = None, hi: int | None = None) 
     return val
 
 
-def _req_seq_ints(vals: Any, name: str, lo: int | None = None, max_len: int = MAX_LIST) -> List[int]:
+def _req_seq_ints(
+    vals: Any,
+    name: str,
+    lo: int | None = None,
+    hi: int | None = None,
+    max_len: int = MAX_LIST,
+) -> List[int]:
     if type(vals) not in (list, tuple) or len(vals) > max_len:
         raise ValueError(f"{name} must be list/tuple of len <= {max_len}")
-    return [_req_int(v, f"{name}[{i}]", lo) for i, v in enumerate(vals)]
+    return [_req_int(v, f"{name}[{i}]", lo, hi) for i, v in enumerate(vals)]
 
 
 def verify_false_sharing_chunk_lifetime_coupling(
@@ -40,8 +52,8 @@ def verify_false_sharing_chunk_lifetime_coupling(
     d_b: int = 7,
 ) -> Dict[str, Any]:
     """Exact 3-phase chunk false-sharing lifetime coupling verifier (M35 Theorem 1)."""
-    s_a = _req_int(s_a, "s_a", 0)
-    s_b = _req_int(s_b, "s_b", 0)
+    s_a = _req_int(s_a, "s_a", 0, MAX_ABS_INT)
+    s_b = _req_int(s_b, "s_b", 0, MAX_ABS_INT)
     d_a = _req_int(d_a, "d_a", 0, 512)
     d_b = _req_int(d_b, "d_b", d_a + 1, 513)
 
@@ -49,16 +61,16 @@ def verify_false_sharing_chunk_lifetime_coupling(
     for t in range(d_b + 3):
         merged = (s_a + s_b) if t <= max(d_a, d_b) else 0
         sep = (s_a if t <= d_a else 0) + (s_b if t <= d_b else 0)
-        assert sep <= merged
+        _check(sep <= merged, "false-sharing weak dominance failed")
         if t <= d_a:
-            assert merged == sep
+            _check(merged == sep, "phase-1 equality failed")
         elif t <= d_b:
-            assert merged == sep + s_a
+            _check(merged == sep + s_a, "phase-2 +s_a penalty failed")
             if s_a > 0:
-                assert sep < merged
+                _check(sep < merged, "phase-2 strict dominance failed")
                 strict_steps.append(t)
         else:
-            assert merged == sep == 0
+            _check(merged == sep == 0, "phase-3 zero equality failed")
     return {
         "passed": True,
         "s_a": s_a,
@@ -79,22 +91,22 @@ def verify_adaptive_flush_threshold_monotone(cap: int = 12000, q: int = 4) -> Di
     cap = _req_int(cap, "cap", 1, 10**9)
     q = _req_int(q, "q", 1, 64)
     checked = 0
-    for cur in (0, 1, cap // 4, cap // 4 + 1, cap // 2, cap // 2 + 1, (3 * cap) // 4, cap):
+    for cur in dict.fromkeys((0, 1, cap // 4, cap // 4 + 1, cap // 2, cap // 2 + 1, (3 * cap) // 4, cap)):
         if cur > cap:
             continue
         if cur > 0:
-            assert _should_flush(cur, cap, 0, q) is True
-        assert _should_flush(cur, cap, q, q) is False
+            _check(_should_flush(cur, cap, 0, q) is True, "theta=0 must flush when cur>0")
+        _check(_should_flush(cur, cap, q, q) is False, "theta=1 must not flush when cur<=cap")
         for p1 in range(q + 1):
             for p2 in range(p1, q + 1):
                 f1 = _should_flush(cur, cap, p1, q)
                 f2 = _should_flush(cur, cap, p2, q)
                 if f2:
-                    assert f1
+                    _check(f1, "threshold antitonicity failed")
                 checked += 1
         for p in range(q + 1):
             if _should_flush(cur, cap, p, q):
-                assert q * (cap - cur) < (q - p) * cap
+                _check(q * (cap - cur) < (q - p) * cap, "flush slack inequality failed")
     return {"passed": True, "cap": cap, "q": q, "pairs_checked": checked}
 
 
@@ -104,7 +116,7 @@ def verify_mathpy_126_psd_shift_matching_rank(max_t: int = 5) -> Dict[str, Any]:
     # s = 0 witnesses strictly negative values
     q2_neg = 0 * (1 * 1 + (-1) * (-1)) + 2 * 1 * (-1)
     q3_neg = 0 * (1 * 1 + (-1) * (-1) + 0 * 0) + 2 * (1 * (-1) + (-1) * 0 + 1 * 0)
-    assert q2_neg == -2 and q3_neg == -2
+    _check(q2_neg == -2 and q3_neg == -2, "s=0 PSD failure witness mismatch")
 
     samples_checked = 0
     for t in range(max_t + 1):
@@ -113,21 +125,21 @@ def verify_mathpy_126_psd_shift_matching_rank(max_t: int = 5) -> Dict[str, Any]:
             for y in (-2, 0, 1, 3):
                 lhs2 = s * (x * x + y * y) + 2 * x * y
                 rhs2 = t * (x * x + y * y) + (x + y) * (x + y)
-                assert lhs2 == rhs2 and rhs2 >= 0
+                _check(lhs2 == rhs2 and rhs2 >= 0, "q2 SoS certificate failed")
                 samples_checked += 1
         for x in (-2, 0, 1):
             for y in (-1, 0, 2):
                 for z in (-2, 1, 3):
                     lhs3 = s * (x * x + y * y + z * z) + 2 * (x * y + y * z + x * z)
                     rhs3 = t * (x * x + y * y + z * z) + (x + y + z) * (x + y + z)
-                    assert lhs3 == rhs3 and rhs3 >= 0
+                    _check(lhs3 == rhs3 and rhs3 >= 0, "q3 SoS certificate failed")
                     samples_checked += 1
 
     # No integer pair (a, b) with a^2 = 0, b^2 = 0, a*b = 1 (checked cleanly over sample + algebraic)
     for a in range(-10, 11):
         if a * a == 0:
             for b in range(-10, 11):
-                assert a * b != 1
+                _check(a * b != 1, "rank-1 integer factorization unexpectedly found")
     return {
         "passed": True,
         "q2_s0_witness": q2_neg,
@@ -148,26 +160,26 @@ def verify_mathpy_229_kesten_stigum_tree() -> Dict[str, Any]:
     for num, den in ((1, 3), (1, 2), (2, 5), (-1, 4), (3, 7)):
         d3 = 2 * num + den
         o3 = den - num
-        assert d3 + o3 + o3 == 3 * den
+        _check(d3 + o3 + o3 == 3 * den, "q=3 row sum failed")
         v3 = (1, -1, 0)
         v3_1 = _ks_vec(3, num, den, v3)
         v3_2 = _ks_vec(3, num, den, v3_1)
         ev3 = 3 * num
-        assert v3_2 == (ev3 * ev3, -(ev3 * ev3), 0)
+        _check(v3_2 == (ev3 * ev3, -(ev3 * ev3), 0), "q=3 M^2 eigenvalue failed")
 
         d4 = 3 * num + den
         o4 = den - num
-        assert d4 + o4 + o4 + o4 == 4 * den
+        _check(d4 + o4 + o4 + o4 == 4 * den, "q=4 row sum failed")
         v4 = (1, -1, 0, 0)
         v4_1 = _ks_vec(4, num, den, v4)
         v4_2 = _ks_vec(4, num, den, v4_1)
         ev4 = 4 * num
-        assert v4_2 == (ev4 * ev4, -(ev4 * ev4), 0, 0)
+        _check(v4_2 == (ev4 * ev4, -(ev4 * ev4), 0, 0), "q=4 M^2 eigenvalue failed")
 
     # Sample eigenvalues lambda=3/4 vs lambda=2/3 straddling 1/sqrt(2): 2*9=18 > 16 vs 2*4=8 <= 9
-    assert 2 * (3 * 3) > 4 * 4
-    assert 2 * (2 * 2) <= 3 * 3
-    assert 2 * (1 * 1) <= 2 * 2 and 5 * (1 * 1) > 2 * 2
+    _check(2 * (3 * 3) > 4 * 4, "KS lambda=3/4 bound failed")
+    _check(2 * (2 * 2) <= 3 * 3, "KS lambda=2/3 bound failed")
+    _check(2 * (1 * 1) <= 2 * 2 and 5 * (1 * 1) > 2 * 2, "KS lambda=-1/2 bound failed")
     return {
         "passed": True,
         "q4_ks_lhs_gt_rhs": [2 * 9, 16],
@@ -177,7 +189,7 @@ def verify_mathpy_229_kesten_stigum_tree() -> Dict[str, Any]:
 
 
 def verify_mathpy_017_diophantine_bracket() -> Dict[str, Any]:
-    """Exact Diophantine separation and pi convergents unimodular bracket verifier (M35 Theorem 5)."""
+    """Exact Diophantine separation and consecutive pi CF-convergent unimodular bracket verifier (M35 Theorem 5)."""
     convs = [(3, 1), (333, 106), (355, 113), (22, 7)]
     det1_pairs = 0
     for i in range(len(convs)):
@@ -185,14 +197,14 @@ def verify_mathpy_017_diophantine_bracket() -> Dict[str, Any]:
         for j in range(i + 1, len(convs)):
             p2, q2 = convs[j]
             det = abs(p1 * q2 - p2 * q1)
-            assert det >= 1
+            _check(det >= 1, "distinct rationals must have |det| >= 1")
             if det == 1:
                 det1_pairs += 1
-    assert 22 * 1 == 3 * 7 + 1
-    assert 22 * 106 == 333 * 7 + 1
-    assert 355 * 106 == 333 * 113 + 1
+    _check(22 * 1 == 3 * 7 + 1, "CF det(3/1, 22/7) failed")
+    _check(22 * 106 == 333 * 7 + 1, "CF det(22/7, 333/106) failed")
+    _check(355 * 106 == 333 * 113 + 1, "CF det(333/106, 355/113) failed")
     f = [Fraction(p, q) for p, q in convs]
-    assert f[0] < f[1] < f[2] < f[3]
+    _check(f[0] < f[1] < f[2] < f[3], "convergent value ordering failed")
     return {
         "passed": True,
         "convergents": [f"{p}/{q}" for p, q in convs],
@@ -208,11 +220,11 @@ def verify_mathpy_218_ising_pinned_transfer(max_n: int = 12) -> Dict[str, Any]:
     for a, b in ((3, 1), (5, 2), (4, 4), (7, 3)):
         diag, off = 1, 0
         for n in range(max_n + 1):
-            assert diag + off == (a + b) ** n
+            _check(diag + off == (a + b) ** n, "Ising row-sum failed")
             if b <= a:
-                assert diag == off + (a - b) ** n
+                _check(diag == off + (a - b) ** n, "Ising diff identity failed")
                 if b > 0 and n > 0:
-                    assert (a - b) ** n < (a + b) ** n
+                    _check((a - b) ** n < (a + b) ** n, "Ising Dobrushin contraction failed")
             diag, off = a * diag + b * off, b * diag + a * off
             checked += 1
     return {"passed": True, "max_n": max_n, "states_checked": checked}
@@ -223,17 +235,17 @@ def verify_mathpy_260_penrose_horizon_rigidity() -> Dict[str, Any]:
     checked = 0
     for m in range(1, 15):
         r_s = 2 * m
-        assert 16 * m * m == 4 * r_s * r_s
+        _check(16 * m * m == 4 * r_s * r_s, "Schwarzschild area equality failed")
         for r in range(1, r_s + 1):
-            assert 4 * r * r <= 16 * m * m
+            _check(4 * r * r <= 16 * m * m, "Penrose bound failed")
             checked += 1
-        assert 2 * m * r_s == r_s * r_s + 0 * 0
+        _check(2 * m * r_s == r_s * r_s + 0 * 0, "Q=0 horizon equation failed")
     # Reissner-Nordstrom integer triples 2*m*r = r^2 + Q^2 -> (r^2+Q^2)^2 = 4*m^2*r^2 and Q^2 <= m^2
     rn_triples = [(5, 8, 4), (5, 2, 4), (1, 1, 1), (10, 18, 6), (13, 25, 5)]
     for m, r, q in rn_triples:
-        assert 2 * m * r == r * r + q * q
-        assert (r * r + q * q) ** 2 == 4 * m * m * r * r
-        assert q * q <= m * m
+        _check(2 * m * r == r * r + q * q, "RN horizon equation failed")
+        _check((r * r + q * q) ** 2 == 4 * m * m * r * r, "RN squared identity failed")
+        _check(q * q <= m * m, "RN extremality bound failed")
     return {"passed": True, "schwarzschild_checked": checked, "rn_triples_checked": len(rn_triples)}
 
 
@@ -275,8 +287,8 @@ def verify_thorp_2powr_both_inverses(max_r: int = 4) -> Dict[str, Any]:
             for code in range(deck):
                 bits = [bool((code >> (r - 1 - i)) & 1) for i in range(r)]
                 fl = _flips_for(k0, p, bits)
-                assert _unflips_for(k0, p, fl) == bits
-                assert _flips_for(k0, p, _unflips_for(k0, p, bits)) == bits
+                _check(_unflips_for(k0, p, fl) == bits, "Thorp left inverse failed")
+                _check(_flips_for(k0, p, _unflips_for(k0, p, bits)) == bits, "Thorp right inverse failed")
                 checked += 1
     return {"passed": True, "max_r": max_r, "bijection_checks": checked}
 
@@ -291,10 +303,10 @@ def verify_mahler_submult_strict(max_m: int = 8, max_n: int = 8) -> Dict[str, An
             lhs = (4 ** (m + n)) * math.factorial(m) * math.factorial(n)
             rhs = (4 ** m) * (4 ** n) * math.factorial(m + n)
             if m >= 1 and n >= 1:
-                assert lhs < rhs
+                _check(lhs < rhs, "strict Mahler submultiplicativity failed")
                 strict_pairs += 1
             else:
-                assert lhs == rhs
+                _check(lhs == rhs, "boundary Mahler equality failed")
     return {"passed": True, "strict_pairs": strict_pairs, "boundary_checked": max_m + max_n + 1}
 
 
@@ -356,7 +368,7 @@ def verify_fsg_abel_eighth_int(max_m: int = 40) -> Dict[str, Any]:
         "passed": True,
         "neg_range": "1..15",
         "zero_at_m": 16,
-        "pos_range": f"17..{max_m}",
+        "pos_range": "empty" if max_m < 17 else f"17..{max_m}",
         "pos_checked": pos_checked,
         "brackets_verified": len(upper_brackets) + len(lower_brackets),
     }
@@ -371,20 +383,25 @@ def verify_vec_n_inhom_contraction(
     """Exact inhomogeneous T-step contraction envelope verifier (M35 Theorem 11)."""
     if sq is None:
         sq = [1000, 760, 582, 448, 348, 273]
-    seq = _req_seq_ints(sq, "sq", lo=0, max_len=MAX_STEPS)
+    seq = _req_seq_ints(sq, "sq", lo=0, hi=MAX_ABS_INT, max_len=MAX_STEPS)
     if len(seq) == 0:
         raise ValueError("sq must be non-empty")
     n_num = _req_int(n_num, "n_num", 0, 1000)
     d_den = _req_int(d_den, "d_den", 1, 1000)
+    if n_num > d_den:
+        raise ValueError("n_num must be <= d_den for contraction")
     e_bias = _req_int(e_bias, "e_bias", 0, 10**9)
 
     for t in range(len(seq) - 1):
-        assert d_den * seq[t + 1] <= n_num * seq[t] + e_bias
+        if not (d_den * seq[t + 1] <= n_num * seq[t] + e_bias):
+            raise ValueError(f"one-step contraction inequality failed at t={t}")
 
     geom = 0
     for t in range(len(seq)):
-        assert (d_den ** t) * seq[t] <= (n_num ** t) * seq[0] + e_bias * geom
-        geom = n_num * geom + (d_den ** t)
+        if t > 0:
+            geom = n_num * geom + (d_den ** (t - 1))
+        if not ((d_den ** t) * seq[t] <= (n_num ** t) * seq[0] + e_bias * geom):
+            raise ValueError(f"T-step inhomogeneous contraction envelope failed at t={t}")
 
     return {
         "passed": True,
@@ -397,24 +414,24 @@ def verify_vec_n_inhom_contraction(
 
 
 def verify_welch_gram_cauchy_schwarz(xs: Sequence[int] | None = None) -> Dict[str, Any]:
-    """Exact List Cauchy-Schwarz, rational Welch bound & SIC-POVM saturation verifier (M35 Theorem 12)."""
+    """Exact List Cauchy-Schwarz, rational Welch bound & SIC-POVM Welch equality verifier (M35 Theorem 12)."""
     if xs is None:
         xs = [1, 2, 3, 5, 8, 13]
-    vals = _req_seq_ints(xs, "xs", lo=0, max_len=MAX_LIST)
+    vals = _req_seq_ints(xs, "xs", lo=0, hi=MAX_ABS_INT, max_len=MAX_LIST)
     s = sum(vals)
     s2 = sum(v * v for v in vals)
-    assert s * s <= len(vals) * s2
+    _check(s * s <= len(vals) * s2, "list Cauchy-Schwarz failed")
 
     # Check Welch rational inequality: bDen*(M - d) <= d*(M - 1)*bNum
     sic_pairs = [(2, 4, 1, 3), (3, 9, 1, 4), (6, 36, 1, 7)]
     for d, m, b_num, b_den in sic_pairs:
-        # Check exact Gram sumSq saturation and Welch equality
+        # Check exact Gram sumSq saturation and Welch equality (parameter-level for d=6)
         sum_sq_frac = Fraction(m) + Fraction(m * (m - 1) * b_num, b_den)
-        assert Fraction(m * m) <= d * sum_sq_frac
-        assert b_den * (m - d) == d * (m - 1) * b_num
+        _check(Fraction(m * m) <= d * sum_sq_frac, "Welch Gram lower bound failed")
+        _check(b_den * (m - d) == d * (m - 1) * b_num, "SIC-POVM Welch equality failed")
 
     # Check a strictly slack case: d=3, M=6, b=1/3 -> 3*(6-3)=9 <= 3*5*1=15
-    assert 3 * (6 - 3) < 3 * (6 - 1) * 1
+    _check(3 * (6 - 3) < 3 * (6 - 1) * 1, "slack Welch witness failed")
     return {
         "passed": True,
         "cs_lhs": s * s,

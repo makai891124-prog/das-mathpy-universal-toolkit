@@ -51,7 +51,7 @@ Polar-Dual Pair & Submultiplicativity, `mathpy` `#6–#15` Finite Cores `134/113
 Quarter-Int `FSG` Abel, `T`-Step `Vec_n` Contraction & No-Flush Dominance,
 `M35` False-Sharing Chunk Lifetime Coupling & Adaptive Flush Threshold `θ`, Grothendieck-`ZInt`
 `mathpy` `#16–#25` Finite Cores `126/229/017/218/260`, Two-Sided `2^R` Thorp Bijection,
-Strict Mahler Submultiplicativity & Simplex Ratio, All-`m ≥ 1` Eighth-Int `FSG` Abel Separation,
+Strict Mahler Submultiplicativity, All-`m ≥ 1` Eighth-Int `FSG` Abel Separation,
 Inhomogeneous `T`-Step `Vec_n` Contraction & List Cauchy–Schwarz / Welch Bound)** (= 29 active
 core modules; 31 Lean files total including `M08` and `M19`) — **226 unconditional headline theorems total**
 (including **148 literal zero-axiom `[]`** theorems in `M24`–`M35`, and **159 literal `[]`** overall) —

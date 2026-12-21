@@ -128,8 +128,83 @@ class TestM35FalseSharingAdaptiveMathpyQ16To25(unittest.TestCase):
         self.assertEqual(PROFILE_BY_ID["M35"].lean_module, "M35_FalseSharingAdaptiveMathpyQ16To25Core")
 
         archived_m35 = ROOT / "results" / "m35_benchmarks.json"
-        if archived_m35.exists():
-            self.assertEqual(r1, json.loads(archived_m35.read_text(encoding="utf-8")))
+        self.assertTrue(archived_m35.exists())
+        self.assertEqual(r1, json.loads(archived_m35.read_text(encoding="utf-8")))
+        v0130 = json.loads((ROOT / "results" / "universal_toolkit_v0130_benchmarks.json").read_text(encoding="utf-8"))
+        self.assertEqual(v0130["modules"]["M35_false_sharing_adaptive_mathpy_q16to25"], r1)
+        self.assertEqual(
+            v0130["modules"]["M34_thorp8_mahler_dual_mathpy_q6to15"]["receipt_sha256"],
+            "0946c2f9a6ac55bb664deedd506e18c8d732df7411061011b11048daeae9ed13",
+        )
+
+    def test_w8_opt_safety_dos_caps_adversarial_types_and_final_geom(self) -> None:
+        import subprocess
+        import sys
+        import numpy as np
+
+        class MyInt(int):
+            pass
+
+        class MyList(list):
+            pass
+
+        class MyTuple(tuple):
+            pass
+
+        # Exact final_geom = inhomGeom(3, 4, 5) = 781 (not 3367 = inhomGeom(3, 4, 6))
+        vn = verify_vec_n_inhom_contraction()
+        self.assertEqual(vn["steps"], 5)
+        self.assertEqual(vn["final_geom"], 781)
+
+        # -O subprocess regression: non-contractive caller seq & mocked internal failure MUST fail
+        code = (
+            "from unittest import mock; "
+            "from das_math_toolkit import m35_false_sharing_adaptive_mathpy_q16to25 as m; "
+            "assert not __debug__, 'must run with -O'; "
+            "bad_ok = False\n"
+            "try:\n m.verify_vec_n_inhom_contraction([1000, 999999999], 1, 2, 0)\n"
+            "except ValueError:\n bad_ok = True\n"
+            "if not bad_ok: raise SystemExit(2)\n"
+            "mock_ok = False\n"
+            "with mock.patch.object(m, '_should_flush', lambda *a: False):\n"
+            " try:\n  m.verify_adaptive_flush_threshold_monotone(12000, 4)\n"
+            " except AssertionError:\n  mock_ok = True\n"
+            "if not mock_ok: raise SystemExit(3)\n"
+        )
+        proc = subprocess.run([sys.executable, "-B", "-O", "-c", code], cwd=str(ROOT), capture_output=True, text=True)
+        self.assertEqual(proc.returncode, 0, f"-O regression failed: {proc.stdout}\n{proc.stderr}")
+
+        # Bigint DoS caps, contraction guard, exact-type matrix & boundary edges
+        huge = 10**5000
+        for fn, args in (
+            (verify_false_sharing_chunk_lifetime_coupling, (huge, 1, 1, 2)),
+            (verify_false_sharing_chunk_lifetime_coupling, (1, huge, 1, 2)),
+            (verify_false_sharing_chunk_lifetime_coupling, (np.bool_(True), 1, 1, 2)),
+            (verify_false_sharing_chunk_lifetime_coupling, (np.int64(1), 1, 1, 2)),
+            (verify_false_sharing_chunk_lifetime_coupling, (MyInt(1), 1, 1, 2)),
+            (verify_false_sharing_chunk_lifetime_coupling, (1, 1, 513, 514)),
+            (verify_adaptive_flush_threshold_monotone, (1.5, 4)),
+            (verify_adaptive_flush_threshold_monotone, (12000, "4")),
+            (verify_thorp_2powr_both_inverses, (0,)),
+            (verify_mahler_submult_strict, (21, 1)),
+            (verify_fsg_abel_eighth_int, (201,)),
+            (verify_vec_n_inhom_contraction, ([huge, 0], 1, 1, 0)),
+            (verify_vec_n_inhom_contraction, ([1, 100], 100, 1, 0)),
+            (verify_vec_n_inhom_contraction, (MyList([10, 5]), 1, 2, 0)),
+            (verify_vec_n_inhom_contraction, (MyTuple((10, 5)), 1, 2, 0)),
+            (verify_vec_n_inhom_contraction, ([MyInt(10), 5], 1, 2, 0)),
+            (verify_welch_gram_cauchy_schwarz, ([huge, 1],)),
+            (verify_welch_gram_cauchy_schwarz, (MyList([1, 2]),)),
+            (verify_welch_gram_cauchy_schwarz, ([np.int64(1), 2],)),
+        ):
+            with self.assertRaises(ValueError):
+                fn(*args)  # type: ignore[arg-type]
+
+        # Valid boundary cases
+        self.assertEqual(verify_false_sharing_chunk_lifetime_coupling(0, 10, 1, 2)["strict_penalty_steps"], 0)
+        self.assertEqual(verify_adaptive_flush_threshold_monotone(1, 1)["pairs_checked"], 6)
+        self.assertEqual(verify_fsg_abel_eighth_int(15)["pos_range"], "empty")
+        self.assertEqual(verify_welch_gram_cauchy_schwarz([])["cs_rhs"], 0)
 
         self.assertEqual(
             benchmark_dual_envelope_potential_connection()["receipt_sha256"],

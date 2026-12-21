@@ -1,0 +1,104 @@
+{
+  "module": "M35_FalseSharingAdaptiveMathpyQ16To25Core",
+  "version": "0.13.0",
+  "passed": true,
+  "all_passed": true,
+  "checks_count": 12,
+  "checks": {
+    "false_sharing_chunk_lifetime_coupling": {
+      "passed": true,
+      "s_a": 1024,
+      "s_b": 2048,
+      "d_a": 3,
+      "d_b": 7,
+      "strict_penalty_steps": 4,
+      "penalty_bytes": 1024
+    },
+    "adaptive_flush_threshold_monotone": {
+      "passed": true,
+      "cap": 12000,
+      "q": 4,
+      "pairs_checked": 120
+    },
+    "mathpy_126_psd_shift_matching_rank": {
+      "passed": true,
+      "q2_s0_witness": -2,
+      "q3_s0_witness": -2,
+      "samples_checked": 258
+    },
+    "mathpy_229_kesten_stigum_tree": {
+      "passed": true,
+      "q4_ks_lhs_gt_rhs": [
+        18,
+        16
+      ],
+      "q3_ks_lhs_le_rhs": [
+        8,
+        9
+      ],
+      "neg_half_d2_vs_d5": [
+        2,
+        4,
+        5
+      ]
+    },
+    "mathpy_017_diophantine_bracket": {
+      "passed": true,
+      "convergents": [
+        "3/1",
+        "333/106",
+        "355/113",
+        "22/7"
+      ],
+      "ordered": true,
+      "unimodular_det1_pairs": 4
+    },
+    "mathpy_218_ising_pinned_transfer": {
+      "passed": true,
+      "max_n": 12,
+      "states_checked": 52
+    },
+    "mathpy_260_penrose_horizon_rigidity": {
+      "passed": true,
+      "schwarzschild_checked": 210,
+      "rn_triples_checked": 5
+    },
+    "thorp_2powr_both_inverses": {
+      "passed": true,
+      "max_r": 4,
+      "bijection_checks": 340
+    },
+    "mahler_submult_strict": {
+      "passed": true,
+      "strict_pairs": 64,
+      "boundary_checked": 17
+    },
+    "fsg_abel_eighth_int": {
+      "passed": true,
+      "neg_range": "1..15",
+      "zero_at_m": 16,
+      "pos_range": "17..40",
+      "pos_checked": 24,
+      "brackets_verified": 11
+    },
+    "vec_n_inhom_contraction": {
+      "passed": true,
+      "steps": 5,
+      "n_num": 3,
+      "d_den": 4,
+      "e_bias": 50,
+      "final_geom": 781
+    },
+    "welch_gram_cauchy_schwarz": {
+      "passed": true,
+      "cs_lhs": 1024,
+      "cs_rhs": 1632,
+      "sic_saturated_dims": [
+        2,
+        3,
+        6
+      ]
+    }
+  },
+  "receipt_sha256": "a6125f8fd52845ce2e812af1983ae249be26f3f4410d8cbe0334cb69e72d5bb7"
+}

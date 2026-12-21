@@ -1,0 +1,184 @@
+{
+  "agents": [
+    {
+      "id": "145d008a10703d9a1b3c38ac6606fa31",
+      "role": "#1 Lean 4.36.0 Kernel & OMA Guard",
+      "rounds": [
+        {
+          "critical": 0,
+          "minor": 3,
+          "moderate": 1,
+          "note": "Unused intAdd4Swap/intAddRightComm' leaked [propext] via Int.*",
+          "round": 1,
+          "verdict": "FAIL"
+        },
+        {
+          "critical": 0,
+          "minor": 1,
+          "moderate": 0,
+          "note": "Removed Int.* helpers; 83/83 internal+headline theorems in M35 literal []; M08/M19 leanchecker exit 0; line numbers exact",
+          "round": 2,
+          "verdict": "PASS"
+        }
+      ]
+    },
+    {
+      "id": "2c4694553e3f9678cf8bfc4a627b0137",
+      "role": "#2 Pure Math & Duality Breaker",
+      "rounds": [
+        {
+          "critical": 0,
+          "minor": 6,
+          "moderate": 2,
+          "note": "Python verify_fsg_abel_eighth_int formula mismatch & Report L29 m=16 off-by-one",
+          "round": 1,
+          "verdict": "FAIL"
+        },
+        {
+          "critical": 0,
+          "minor": 1,
+          "moderate": 0,
+          "note": "Confirmed 1-to-1 match with Lean Thm 10 for m=1..200 via 60-digit Decimal; all report precision notes fixed",
+          "round": 2,
+          "verdict": "PASS"
+        }
+      ]
+    },
+    {
+      "id": "0c2ed43b7f269c3c3865a0abb20f4be9",
+      "role": "#3 Python Streaming & Input Guards",
+      "rounds": [
+        {
+          "critical": 1,
+          "minor": 7,
+          "moderate": 0,
+          "note": "verify_fsg_abel_eighth_int wrong constant/missing d^8 and RHS^8/missing m=16 zero",
+          "round": 1,
+          "verdict": "FAIL"
+        },
+        {
+          "critical": 0,
+          "minor": 5,
+          "moderate": 0,
+          "note": "Pre-Wave-8 snapshot: verify_fsg_abel_eighth_int used ValueError; 44 bare asserts in other M35 verifiers subsequently replaced with -O-safe _check()/ValueError in wave8_pr_review; 79/79 tests OK; M28-M34 bit-for-bit preserved",
+          "round": 2,
+          "verdict": "PASS"
+        }
+      ]
+    },
+    {
+      "id": "d1465c2959e9ec921976c34b4d99e7b8",
+      "role": "#4 Harvest, Provenance & Epistemic Fidelity",
+      "rounds": [
+        {
+          "critical": 0,
+          "minor": 5,
+          "moderate": 2,
+          "note": "Phase 17 62.8% vs 61.46% & fixed-cone theta=2/4 dip (toolkit receipts clean)",
+          "round": 1,
+          "verdict": "FAIL"
+        },
+        {
+          "critical": 0,
+          "minor": 2,
+          "moderate": 0,
+          "note": "All M35/v0.13.0/README updates and m=16 zero wording verified consistent",
+          "round": 2,
+          "verdict": "PASS"
+        }
+      ]
+    },
+    {
+      "id": "355e2a31873e3713725d0aedc044e418",
+      "role": "#5 Hygiene, Metadata & Stacked PR Readiness",
+      "rounds": [
+        {
+          "critical": 0,
+          "minor": 2,
+          "moderate": 0,
+          "note": "Pre-merge Cycle 8 snapshot: v0.13.0 consistent, scan_repo_hygiene clean, PYC_COUNT=0, protected repos & 43-line ledger untouched (Wave 7 PR #8/#7 subsequently merged as 8eb69e0/bcdf39b)",
+          "round": 1,
+          "verdict": "PASS"
+        }
+      ]
+    }
+  ],
+  "branch": "feat/m35-false-sharing-adaptive-mathpy-q16to25-core",
+  "cycle": 8,
+  "external_human_peer_review": false,
+  "final_verdict": "5/5 PASS",
+  "lean_audit_summary": {
+    "build_jobs": 65,
+    "core_modules": 29,
+    "lean_files": 31,
+    "leanchecker_m08_exit": 0,
+    "leanchecker_m19_exit": 0,
+    "m08_theorems": 35,
+    "m19_theorems": 226,
+    "m24_to_m35_literal_zero_axiom": 148,
+    "m35_headline_theorems": 12,
+    "m35_internal_and_headline_literal_zero_axiom": "83/83",
+    "m35_lines": 1562,
+    "total_literal_zero_axiom": 159
+  },
+  "pinned_receipts": {
+    "m28_preserved_sha256": "1e6eacf09b8319d1c166b3c63e604324ac92e1f5de9c5b5347756d10c3e3eb11",
+    "m29_preserved_sha256": "c01166e19bf268ee081a730f5caf9ecbf12d70e13dfcacd84fa47b3df0a569b8",
+    "m30_preserved_sha256": "b29426f4c1731429c63fa6c30c82263275c5b896ae8988070be4243f5585674e",
+    "m31_preserved_sha256": "4af612934043fc079f390e664f04fbf0787414f00b71b1edfb63afa1400df09f",
+    "m32_preserved_sha256": "d7d903e8b2daa35a951ffc9b546c8e5dccce4cb5858a66b87dc249096a694c27",
+    "m33_preserved_sha256": "e20843333af52a902257949e4e0cba2a9e6c5ed72a090cdc57899062d52df04b",
+    "m34_preserved_sha256": "0946c2f9a6ac55bb664deedd506e18c8d732df7411061011b11048daeae9ed13",
+    "m35_benchmarks_sha256": "a6125f8fd52845ce2e812af1983ae249be26f3f4410d8cbe0334cb69e72d5bb7",
+    "universal_toolkit_v0130_sha256": "9275650cff10b46d345d43f471ff2adc96020dd1c65142530f954abdef2b0c6e"
+  },
+  "review_type": "automated_same_model_5agent_adversarial_review_not_external_human_peer_review",
+  "schema": "das.5agent_adversarial_audit.v1",
+  "target": "das-mathpy-universal-toolkit M35 v0.13.0",
+  "tests_passed": "79/79",
+  "scope_note": "Original author 5-agent table records a joint Cycle 8 audit across toolkit PR #9 (M35) and orchestrator PR #8 (Phase 17); Agents 1-4 ran R1->R2 and Agent 5 passed R1. Independent Wave 8 PR review fixes atop merged Wave 7 main (8eb69e0/bcdf39b) are recorded under wave8_pr_review.",
+  "wave8_pr_review": {
+    "reviewers": [
+      {
+        "id": 1,
+        "conversation_id": "7c45eca0-5875-4b97-b446-493e9bb52d1f",
+        "role": "M35 Lean4 Formal Auditor",
+        "r1": "APPROVE"
+      },
+      {
+        "id": 2,
+        "conversation_id": "053defd1-ca0c-482d-9dd1-52f883c04cc2",
+        "role": "M35 Python Numerical Auditor",
+        "r1": "CHANGES_REQUESTED"
+      },
+      {
+        "id": 3,
+        "conversation_id": "436597ab-f025-4495-8195-9b2ee183e484",
+        "role": "Phase17 Adaptive Flush Auditor",
+        "r1": "CHANGES_REQUESTED"
+      },
+      {
+        "id": 4,
+        "conversation_id": "068e6187-d631-4753-b5ba-d3c28033948b",
+        "role": "Wave8 Hygiene Claims Auditor",
+        "r1": "CHANGES_REQUESTED"
+      },
+      {
+        "id": 5,
+        "conversation_id": "7bbb31b7-24fe-4e10-bf63-6c06cabd889b",
+        "role": "Wave8 Adversarial QA Architect",
+        "r1": "CHANGES_REQUESTED"
+      }
+    ],
+    "fixes_applied": [
+      "Merged Wave 7 main (8eb69e0) cleanly into PR #9 branch (preserving M34 reciprocal scaling, 59 _check()s, DoS caps, updated M34 audit SHA 960538a9...).",
+      "m35 Python: replaced all 44 bare assert statements with -O-safe _check()/ValueError; added MAX_ABS_INT=10**18 hi caps to _req_seq_ints/s_a/s_b/sq/xs; enforced n_num<=d_den; fixed off-by-one final_geom (3367->781 for steps=5); deduplicated cur samples; fixed pos_range='empty' for max_m<17.",
+      "M35.lean & M19.lean: added zNonneg_of_zEq, strengthened Thm 3 conjuncts 4 & 6 directly onto q2Shift/q3Shift, dropped dead natMulPairAdd, fixed Thm 5 CF-convergent vs value-order docstring & Thm 12 Welch equality wording, removed stale '& Simplex Ratio' from M19:54 (1,562 lines, 83/83 total, 12/12 headline literal []).",
+      "Regenerated m35_benchmarks.json (a6125f8f...) and patched only M35 inside universal_toolkit_v0130_benchmarks.json (9275650c..., M28-M34 bit-for-bit preserved).",
+      "test_m35: removed soft skip, added v0130 parity, python -B -O subprocess bypass test, bigint DoS, exact-type matrix, boundary cases, and final_geom==781 check (79/79 OK)."
+    ],
+    "external_human_peer_review": false,
+    "review_type": "automated_same_model_5agent_pr_review_not_external_human_peer_review"
+  },
+  "receipt_sha256": "24e61b57c74746436a858eed875fc8df1ee3453d721a94b40651975b0e66540f"
+}

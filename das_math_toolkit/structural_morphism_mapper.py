@@ -51,7 +51,7 @@ class CoreModuleProfile:
     lean_module: str
 
 
-# All 26 verified engines (`M01`–`M07`, `M09`–`M18`, `M20`–`M28`) registered in 7D structural space.
+# All 29 verified engines (`M01`–`M07`, `M09`–`M18`, `M20`–`M31`) registered in 7D structural space.
 CORE_MODULE_PROFILES: Tuple[CoreModuleProfile, ...] = (
     CoreModuleProfile(
         module_id="M01",
@@ -360,6 +360,17 @@ CORE_MODULE_PROFILES: Tuple[CoreModuleProfile, ...] = (
         obstruction_boundaries=("sedenion_zero_divisors_no_norm_comp", "det1_not_symplectic_shear", "hdc_cyclic_wraparound", "iqp_greedy_2k_gap"),
         transfer_domains=("streaming_wavefront_execution", "spectral_obstruction_forcing", "cayley_dickson_hypercomplex", "lattice_gauge_overrelaxation", "quantum_hitting_set_bounds"),
         lean_module="M30_GeneralOddCycleAbelAndOctonionCore",
+    ),
+    CoreModuleProfile(
+        module_id="M31",
+        name="NonCommDeltaMoufangBlochAndBudgetCore",
+        discipline="NonCommutative_Algebra_QEC_Frontier_Invariants",
+        signature=(0.90, 0.92, 0.68, 0.72, 0.94, 0.96, 0.99),
+        input_premises=("mat2_noncomm_delta_operator", "budget_op_trace", "octonion_cd3_sedenion_cd4", "qec_bloch_pauli_channel", "z2_group_averaging", "speculative_rejection_branch"),
+        output_invariants=("mat2_intertwining_fold_telescoping", "budget_trace_spent_plus_reserved_le_cap", "degen_8square_norm_multiplicative", "sedenion_moufang_and_alt_failure", "bloch_multiplier_norm_iff", "mobius_zero_global_section", "speculative_drift_2a_minus_a2"),
+        obstruction_boundaries=("sedenion_no_moufang_or_alternativity", "pauli_peq_trace_ambiguity", "kronecker_rank1_vs_rank4_collapse", "amp_untracked_grad_inflation", "quotient_word_50pct_cap"),
+        transfer_domains=("noncommutative_operator_folding", "quantum_error_correction", "group_equivariant_metric_averaging", "pauli_propagation_truncation", "speculative_decoding_bias"),
+        lean_module="M31_NonCommDeltaMoufangBlochAndBudgetCore",
     ),
 )
 

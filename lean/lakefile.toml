@@ -1,5 +1,5 @@
 name = "das_mathpy_universal_toolkit"
-version = "0.8.0"
+version = "0.9.0"
 defaultTargets = ["M08_UnifiedMetaAudit", "M19_UnifiedFullMetaAudit"]
 
 [[lean_lib]]
@@ -79,3 +79,6 @@ name = "M29_MultiDimDualEnvelopeAndNonAbelianHolonomy"
 
 [[lean_lib]]
 name = "M30_GeneralOddCycleAbelAndOctonionCore"
+
+[[lean_lib]]
+name = "M31_NonCommDeltaMoufangBlochAndBudgetCore"

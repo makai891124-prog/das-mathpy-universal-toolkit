@@ -22,20 +22,23 @@ import M27_ArithmeticInvariantJumpAndLTECertifier
 import M28_DualEnvelopePotentialConnection
 import M29_MultiDimDualEnvelopeAndNonAbelianHolonomy
 import M30_GeneralOddCycleAbelAndOctonionCore
+import M31_NonCommDeltaMoufangBlochAndBudgetCore
 
 /-!
 # M19_UnifiedFullMetaAudit.lean
 
 Full-spectrum zero-axiom kernel meta-auditor importing ALL **16 domain modules** (`M01`–`M07`,
 `M09`–`M17`, covering all 17 mathematical disciplines of `mathpy` without discrimination), the
-**Higher-Abstraction Unifying Meta-Layer (`M18`)**, PLUS the **Phase 8–12 Cognitive-Core Expansion
+**Higher-Abstraction Unifying Meta-Layer (`M18`)**, PLUS the **Phase 8–13 Cognitive-Core Expansion
 Modules (`M24` Hat Monotile Holography, `M25` ATG Adelic Tensor Core, `M26` COTG Obstruction-Forcing
 Bridge, `M27` Arithmetic Invariant Jump & LTE Certifier, `M28` Dual-Envelope Peak-Skyline &
 Potential-Connection Field, `M29` Multi-Dimensional Dual Envelope, Non-Abelian `Q₈` Holonomy,
 Schur Energy & Discrete Abel Moments, `M30` General Odd-Cycle Strong Duality, All-Order Abel
-Dichotomy, Octonion `L₈`/Sedenion `CD4` & 9 Cross-Repo Invariants from 8 Repos)** (= 24 active core modules;
-26 Lean files total including `M08` and `M19`) — **157 unconditional headline theorems total**
-(including **79 literal zero-axiom `[]`** theorems in `M24`–`M30`, and **90 literal `[]`** overall) —
+Dichotomy, Octonion `L₈`/Sedenion `CD4` & 9 Cross-Repo Invariants from 8 Repos, `M31` Non-Commutative
+`Mat2Z` Delta Rule & Folding, Budget Trace Invariant, Degen 8-Square & Sedenion Moufang Failure,
+Bloch/QEC, `H2Q`, `QRLM`, `hyperssm`, `DAS-AGI`, Möbius & Speculative Drift)** (= 25 active core
+modules; 27 Lean files total including `M08` and `M19`) — **175 unconditional headline theorems total**
+(including **97 literal zero-axiom `[]`** theorems in `M24`–`M31`, and **108 literal `[]`** overall) —
 and printing `#print axioms` on EVERY SINGLE ONE so `lake clean && lake build` +
 `lake env leanchecker --fresh M19_UnifiedFullMetaAudit` cryptographically certifies:
 - ZERO external dependencies (`Mathlib`-free);
@@ -247,3 +250,23 @@ and printing `#print axioms` on EVERY SINGLE ONE so `lake clean && lake build` +
 #print axioms DAS.MathToolkit.M30.atomic_budget_reservation_invariant
 #print axioms DAS.MathToolkit.M30.hdc_cyclic_wraparound_collision
 #print axioms DAS.MathToolkit.M30.greedy_vs_opt_hitting_set_9q
+
+-- M31: Non-Commutative Mat2Z Delta/Fold, Budget Trace, Degen 8-Square, CD4 Moufang Failure & 9 Newly Harvested Repo Invariants (18 theorems, literal [])
+#print axioms DAS.MathToolkit.M31.mat2_delta_contraction_and_amplification
+#print axioms DAS.MathToolkit.M31.mat2_intertwining_fold_telescoping
+#print axioms DAS.MathToolkit.M31.mat2_noncomm_fold_order_sep
+#print axioms DAS.MathToolkit.M31.budget_trace_preserves_invariant
+#print axioms DAS.MathToolkit.M31.octonion_cd3_norm_multiplicative
+#print axioms DAS.MathToolkit.M31.sedenion_cd4_moufang_failure
+#print axioms DAS.MathToolkit.M31.qec_bloch_lambda_norm_identity
+#print axioms DAS.MathToolkit.M31.qec_d3_binomial_crossterm_and_contraction
+#print axioms DAS.MathToolkit.M31.qec_p_eq_trace_ambiguity
+#print axioms DAS.MathToolkit.M31.z2_constant_op_not_group
+#print axioms DAS.MathToolkit.M31.finite_group_metric_averaging_invariance
+#print axioms DAS.MathToolkit.M31.kronecker_sum8_rank_collapse
+#print axioms DAS.MathToolkit.M31.amp_untracked_grad_norm_inflation
+#print axioms DAS.MathToolkit.M31.pauli_truncation_l1_vs_l2_separation
+#print axioms DAS.MathToolkit.M31.pauli_direction_dependent_bias_sep
+#print axioms DAS.MathToolkit.M31.quotient_group_word_collision_cap
+#print axioms DAS.MathToolkit.M31.mobius_double_cover_no_global_section
+#print axioms DAS.MathToolkit.M31.speculative_rejection_drift_bias

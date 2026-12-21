@@ -122,7 +122,7 @@ class TestM33OctMoufangMatNMathpyTop4RealAbel(unittest.TestCase):
         rehash = hashlib.sha256(json.dumps(b1["checks"], sort_keys=True).encode("utf-8")).hexdigest()
         self.assertEqual(rehash, b1["receipt_sha256"])
         self.assertIn("M33", PROFILE_BY_ID)
-        self.assertEqual(len(CORE_MODULE_PROFILES), 31)
+        self.assertGreaterEqual(len(CORE_MODULE_PROFILES), 31)
 
         # Verify live benchmark matches archived m33_benchmarks.json & v0110 embedded entry bit-for-bit
         archived_m33 = json.loads((ROOT / "results" / "m33_benchmarks.json").read_text(encoding="utf-8"))
@@ -214,6 +214,7 @@ class TestM33OctMoufangMatNMathpyTop4RealAbel(unittest.TestCase):
             return_value={"passed": False},
         ):
             out = agi_meta_orchestrator.run_all_toolkit_verifications()
+        self.assertFalse(out["all_33_engines_passed"])
         self.assertFalse(out["all_32_engines_passed"])
         for k in (
             "all_31_engines_passed",

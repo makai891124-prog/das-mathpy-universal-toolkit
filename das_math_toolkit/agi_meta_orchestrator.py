@@ -5,7 +5,7 @@ adelic, obstruction-forcing, arithmetic-LTE, dual-envelope skyline, multi-dim no
 holonomy, general odd-cycle strong duality, all-order Abel dichotomy, octonion Degen 8-square,
 universal CD3 alternativity/flexibility/Moufang identities, sedenion Moufang failure,
 non-commutative Mat2Z/Mat3Z/∀n Vec_n/Mat_n delta/fold, T-step homogeneous/inhomogeneous
-speculative Markov drift, mathpy top-25 finite cores (140/238/227/376, 134/113/157/266/281 &
+speculative Markov drift, 14 finite cores from mathpy top-25 queue (140/238/227/376, 134/113/157/266/281 &
 126/229/017/218/260), false-sharing lifetime coupling & adaptive flush threshold θ,
 universal two-sided 2^R Thorp bijection, Mahler L_∞/L_1 polar-dual & strict submultiplicativity,
 half-/quarter-/eighth-int FSG Abel, List Cauchy–Schwarz / Welch bound, Bloch/QEC,

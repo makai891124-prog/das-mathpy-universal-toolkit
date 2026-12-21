@@ -214,6 +214,7 @@ class TestM33OctMoufangMatNMathpyTop4RealAbel(unittest.TestCase):
             return_value={"passed": False},
         ):
             out = agi_meta_orchestrator.run_all_toolkit_verifications()
+        self.assertFalse(out["all_33_engines_passed"])
         self.assertFalse(out["all_32_engines_passed"])
         for k in (
             "all_31_engines_passed",

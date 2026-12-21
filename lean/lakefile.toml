@@ -1,5 +1,5 @@
 name = "das_mathpy_universal_toolkit"
-version = "0.10.0"
+version = "0.11.0"
 defaultTargets = ["M08_UnifiedMetaAudit", "M19_UnifiedFullMetaAudit"]
 
 [[lean_lib]]
@@ -85,3 +85,6 @@ name = "M31_NonCommDeltaMoufangBlochAndBudgetCore"
 
 [[lean_lib]]
 name = "M32_UniversalOctAltMat3MarkovSpecAnd29RepoCore"
+
+[[lean_lib]]
+name = "M33_OctMoufangMatNMathpyTop4AndRealAbelCore"

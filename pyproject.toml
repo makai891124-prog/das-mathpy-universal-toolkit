@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "das-mathpy-universal-toolkit"
-version = "0.10.0"
-description = "Full-spectrum 17-discipline + M20-M32 Cognitive-Core (incl. Universal CD3 Octonion Alternativity, Mat3Z Delta/Fold, T-Step Speculative Markov Drift & 29/29 GitHub Account Synergy): 28 zero-import Lean 4.36.0 files (189 headline theorems, 111 literal [] in M24-M32, 122 overall) + 31 Python/CUDA engines"
+version = "0.11.0"
+description = "Full-spectrum 17-discipline + M20-M33 Cognitive-Core (incl. Universal CD3 Moufang Identities, ∀n Vec_n/Mat_n, mathpy Top-4 Finite Cores 140/238/227/376, All-m Half-Int FSG Abel, Inhom Markov & All-n Mahler): 29 zero-import Lean 4.36.0 files (202 headline theorems, 124 literal [] in M24-M33, 135 overall) + 32 Python/CUDA engines"
 readme = "README.md"
 license = {text = "MIT"}
 requires-python = ">=3.10"

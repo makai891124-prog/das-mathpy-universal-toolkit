@@ -1,0 +1,123 @@
+{
+  "module": "M33_OctMoufangMatNMathpyTop4AndRealAbelCore",
+  "version": "0.11.0",
+  "lean_theorems": 13,
+  "literal_zero_axiom_theorems": 13,
+  "passed": true,
+  "receipt_sha256": "e20843333af52a902257949e4e0cba2a9e6c5ed72a090cdc57899062d52df04b",
+  "checks": {
+    "octonion_cd3_moufang_witness_a": {
+      "flexible": true,
+      "left_moufang": true,
+      "right_moufang": true,
+      "middle_moufang": true,
+      "passed": true
+    },
+    "octonion_cd3_moufang_witness_b": {
+      "flexible": true,
+      "left_moufang": true,
+      "right_moufang": true,
+      "middle_moufang": true,
+      "passed": true
+    },
+    "vec_n_delta_dim5_contract": {
+      "dim": 5,
+      "dot_kv": -1,
+      "norm_k": 16,
+      "norm_v": 30,
+      "norm_mv": 2996,
+      "rhs": 2996,
+      "passed": true
+    },
+    "vec_n_delta_dim6_amplify": {
+      "dim": 6,
+      "dot_kv": 4,
+      "norm_k": 12,
+      "norm_v": 8,
+      "norm_mv": 168,
+      "rhs": 168,
+      "passed": true
+    },
+    "mat_n_fold_dim4_steps5": {
+      "dim": 4,
+      "steps": 5,
+      "exact_match": true,
+      "passed": true
+    },
+    "mathpy_140_replica_pigeonhole": {
+      "W": 14,
+      "sT": 9,
+      "sF": 5,
+      "eq_mass": 106,
+      "collision": [
+        1,
+        4,
+        2
+      ],
+      "passed": true
+    },
+    "mathpy_238_thorp_k4": {
+      "k": 4,
+      "bijection_ok": true,
+      "card4_marginal_matrix": [
+        [
+          4,
+          4,
+          4,
+          4
+        ],
+        [
+          4,
+          4,
+          4,
+          4
+        ],
+        [
+          4,
+          4,
+          4,
+          4
+        ],
+        [
+          4,
+          4,
+          4,
+          4
+        ]
+      ],
+      "card4_distinct_2step_perms": 16,
+      "card4_full_law_nonuniform": true,
+      "passed": true
+    },
+    "mathpy_227_sk_triangle": {
+      "gauge_invariant": true,
+      "frustrated_hist": {
+        "-1": 6,
+        "3": 2
+      },
+      "unfrustrated_hist": {
+        "-3": 2,
+        "1": 6
+      },
+      "passed": true
+    },
+    "mathpy_376_box_fredkin": {
+      "n_boxes": 5,
+      "mass_before": 21,
+      "mass_after": 21,
+      "invertible": true,
+      "fredkin_reversible_hamming": true,
+      "passed": true
+    },
+    "fsg_half_int_inhom_markov_mahler": {
+      "max_half_m": 24,
+      "max_mahler_n": 16,
+      "fsg_half_int_abel_ok": true,
+      "inhom_markov_ok": true,
+      "inhom_markov_final_frac": "1976894743/1977326743",
+      "mahler_n1_eq": true,
+      "mahler_all_n_ge_2_ok": true,
+      "passed": true
+    }
+  }
+}

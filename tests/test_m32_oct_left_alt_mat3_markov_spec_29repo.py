@@ -166,7 +166,7 @@ class TestM32OctAltMat3MarkovSpec29Repo(unittest.TestCase):
             verify_grqc_dirac_and_taylor(1, 5, 2, 0, 1)
 
     def test_mapper_registers_m32_30_profiles(self) -> None:
-        self.assertEqual(len(CORE_MODULE_PROFILES), 30)
+        self.assertGreaterEqual(len(CORE_MODULE_PROFILES), 30)
         self.assertIn("M32", PROFILE_BY_ID)
         self.assertEqual(PROFILE_BY_ID["M32"].lean_module, "M32_UniversalOctAltMat3MarkovSpecAnd29RepoCore")
 

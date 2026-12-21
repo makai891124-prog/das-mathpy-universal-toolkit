@@ -1,0 +1,144 @@
+{
+  "module": "M30_GeneralOddCycleAbelAndOctonionCore",
+  "receipt_sha256": "b29426f4c1731429c63fa6c30c82263275c5b896ae8988070be4243f5585674e",
+  "odd_cycle_strong_duality": {
+    "c3": {
+      "num_edges": 3,
+      "weight_sum": 9,
+      "potentials": [
+        9,
+        -1,
+        5,
+        9
+      ],
+      "max_slack_violation": 0,
+      "strong_duality_exact": true
+    },
+    "c5": {
+      "num_edges": 5,
+      "weight_sum": 18,
+      "potentials": [
+        18,
+        -8,
+        4,
+        10,
+        16,
+        18
+      ],
+      "max_slack_violation": 0,
+      "strong_duality_exact": true
+    },
+    "c7": {
+      "num_edges": 7,
+      "weight_sum": 23,
+      "potentials": [
+        23,
+        -21,
+        -13,
+        7,
+        3,
+        9,
+        19,
+        23
+      ],
+      "max_slack_violation": 0,
+      "strong_duality_exact": true
+    },
+    "passed": true
+  },
+  "r27cube_80cell_schur": {
+    "sum_d": 720,
+    "sum_dm": 144,
+    "sum_dm2": 9360,
+    "lhs_sq": 20736,
+    "rhs_prod": 6739200,
+    "exact_ratio_lhs_sq_over_sum_dm2": "144/65",
+    "holds": true,
+    "passed": true
+  },
+  "barycentric_3d_exclusion": {
+    "dimension": 3,
+    "num_vertices": 4,
+    "bary_ok": true,
+    "occluded": true,
+    "majorizes_all_verts": true,
+    "strictly_excludes_p": true,
+    "gap": 13,
+    "passed": true
+  },
+  "abel_all_order_dichotomy": {
+    "2A5": {
+      "plancherel_equal": true,
+      "mu_sum_zero": true,
+      "tau": 2,
+      "t_star": 3,
+      "single_crossing_certified": true,
+      "w_strict_mono": true,
+      "abel_identity_exact": true,
+      "dominates_for_test_ks": true,
+      "test_ks": [
+        3,
+        4,
+        5,
+        10,
+        20
+      ]
+    },
+    "2PSL2_7": {
+      "plancherel_equal": true,
+      "mu_sum_zero": true,
+      "tau": 3,
+      "t_star": 4,
+      "single_crossing_certified": true,
+      "w_strict_mono": true,
+      "abel_identity_exact": true,
+      "dominates_for_test_ks": true,
+      "test_ks": [
+        3,
+        4,
+        5,
+        10,
+        20
+      ]
+    },
+    "3PSL3_4": {
+      "plancherel_equal": true,
+      "mu_sum_zero": true,
+      "tau": 28,
+      "t_star": 29,
+      "single_crossing_certified": true,
+      "w_strict_mono": true,
+      "abel_identity_exact": true,
+      "dominates_for_test_ks": true,
+      "test_ks": [
+        3,
+        4,
+        5,
+        10,
+        20
+      ]
+    },
+    "passed": true
+  },
+  "cayley_dickson_cd3_cd4": {
+    "oct_conj_anti_and_conj_norm": true,
+    "oct_norm_multiplicativity_python": true,
+    "oct_left8_gram_eq_norm_I8": true,
+    "oct_associator_cocycle_sep": true,
+    "sedenion_zero_divisor_norm2": true,
+    "passed": true
+  },
+  "cross_repo_9_invariants": {
+    "inv_stereo_unit_sphere": true,
+    "rank1_delta_contraction_and_div": true,
+    "intertwining_fold_telescoping": true,
+    "su2_overrelax_trace_preserve": true,
+    "shear_4x4_det1_not_symplectic": true,
+    "mean_masking_vs_pos_part": true,
+    "atomic_budget_overshoot_contrast": true,
+    "hdc_cyclic_wraparound": true,
+    "iqp_9q_hitting_set_gap": true,
+    "passed": true
+  },
+  "passed": true
+}

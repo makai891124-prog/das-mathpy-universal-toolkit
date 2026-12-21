@@ -235,7 +235,7 @@ def weighted_barycenter(masses: Sequence[float], coords: Sequence[Sequence[float
     # Rescale masses by max to prevent both float64 overflow (1e308) and subnormal underflow (1e-320)
     w = m / m_max
     w_sum = float(np.sum(w))
-    center = (w @ X) / w_sum
+    center = (w / w_sum) @ X
     lo = np.min(X, axis=0)
     hi = np.max(X, axis=0)
     confined = bool(np.all(center >= lo - 1e-12) and np.all(center <= hi + 1e-12))
@@ -294,9 +294,13 @@ def spherical_cap_area_fraction(dim: int, half_angle_deg: float, panels: int = 2
         raise ValueError("panels must be an integer >= 2")
     if isinstance(half_angle_deg, bool) or not isinstance(half_angle_deg, (int, float)):
         raise ValueError("half_angle_deg must be a real number")
-    if not math.isfinite(float(half_angle_deg)):
+    try:
+        angle_f = float(half_angle_deg)
+    except OverflowError as exc:
+        raise ValueError("half_angle_deg must be finite and fit in float64") from exc
+    if not math.isfinite(angle_f):
         raise ValueError("half_angle_deg must be finite")
-    theta = math.radians(float(half_angle_deg))
+    theta = math.radians(angle_f)
     if theta <= 0.0:
         return 0.0
     if theta >= math.pi:
@@ -375,14 +379,24 @@ def run_dual_envelope_skyline_ascent(
     selection rather than a hard visibility-only jump.
     """
     vals = _require_finite_seq(height, "height")
-    if barrier_sigma <= 0.0 or not math.isfinite(barrier_sigma):
-        raise ValueError("barrier_sigma must be finite and strictly positive")
-    if sat_sigma <= 0.0 or not math.isfinite(sat_sigma):
-        raise ValueError("sat_sigma must be finite and strictly positive")
-    if barrier_weight < 0.0 or not math.isfinite(barrier_weight):
-        raise ValueError("barrier_weight must be finite and non-negative")
-    if sat_weight < 0.0 or not math.isfinite(sat_weight):
-        raise ValueError("sat_weight must be finite and non-negative")
+    for wname, wval, strict_pos in (
+        ("barrier_sigma", barrier_sigma, True),
+        ("sat_sigma", sat_sigma, True),
+        ("barrier_weight", barrier_weight, False),
+        ("sat_weight", sat_weight, False),
+    ):
+        if isinstance(wval, bool) or not isinstance(wval, (int, float)):
+            raise ValueError(f"{wname} must be a real number (bool rejected)")
+        try:
+            wf = float(wval)
+        except OverflowError as exc:
+            raise ValueError(f"{wname} must fit in float64") from exc
+        if not math.isfinite(wf):
+            raise ValueError(f"{wname} must be finite")
+        if strict_pos and wf <= 0.0:
+            raise ValueError(f"{wname} must be finite and strictly positive")
+        if (not strict_pos) and wf < 0.0:
+            raise ValueError(f"{wname} must be finite and non-negative")
 
     n = len(vals)
     if n == 0 or budget <= 0:

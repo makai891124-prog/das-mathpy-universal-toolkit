@@ -28,13 +28,14 @@ import M33_OctMoufangMatNMathpyTop4AndRealAbelCore
 import M34_Thorp8MahlerDualAndMathpyQ6To15Core
 import M35_FalseSharingAdaptiveMathpyQ16To25Core
 import M36_LifetimePinningMathpyQ26To30Core
+import M37_AdaptiveScaleMathpyQ31To40Core
 
 /-!
 # M19_UnifiedFullMetaAudit.lean
 
 Full-spectrum zero-axiom kernel meta-auditor importing ALL **16 domain modules** (`M01`–`M07`,
 `M09`–`M17`, covering all 17 mathematical disciplines of `mathpy` without discrimination), the
-**Higher-Abstraction Unifying Meta-Layer (`M18`)**, PLUS the **Phase 8–18 Cognitive-Core Expansion
+**Higher-Abstraction Unifying Meta-Layer (`M18`)**, PLUS the **Phase 8–19 Cognitive-Core Expansion
 Modules (`M24` Hat Monotile Holography, `M25` ATG Adelic Tensor Core, `M26` COTG Obstruction-Forcing
 Bridge, `M27` Arithmetic Invariant Jump & LTE Certifier, `M28` Dual-Envelope Peak-Skyline &
 Potential-Connection Field, `M29` Multi-Dimensional Dual Envelope, Non-Abelian `Q₈` Holonomy,
@@ -57,9 +58,13 @@ Inhomogeneous `T`-Step `Vec_n` Contraction & List Cauchy–Schwarz / Welch Bound
 `M36` Lifetime-Aware Chunk Pinning Gap Bound & Fine Rational `θ` Chain, `mathpy` `#26–#30`
 Finite Cores `261/280/287/295/317`, All-`m ≥ 1` Sixteenth-Int `FSG` Abel Separation (`m=32` exact 0),
 Universal Mahler Central-Binomial Sandwich & Recurrence, Deck-Level `2^{r+1}` Thorp Involution,
-Arbitrary-Dim `VecN` Lyapunov + `BudgetOp` Trace & Tetrahedral Welch Tight Frame)** (= 30 active
-core modules; 32 Lean files total including `M08` and `M19`) — **238 unconditional headline theorems total**
-(including **160 literal zero-axiom `[]`** theorems in `M24`–`M36`, and **171 literal `[]`** overall) —
+Arbitrary-Dim `VecN` Lyapunov + `BudgetOp` Trace & Tetrahedral Welch Tight Frame,
+`M37` Adaptive Scale-Aware Selector Monotonicity & Disjoint Held-Out Index Split, `mathpy` `#31–#40`
+Finite Cores `020/137/173/003/049`, All-`m ≥ 1` Thirty-Second-Int `FSG` Abel Separation (`m=64` exact 0),
+Sharp `Θ(4^n/√n)` Mahler Central-Binomial Sandwich, Thorp `2^{r+1}` Deck Orbit-Count Burnside Identity,
+Inhomogeneous `VecN` Sequence Lyapunov + `BudgetOp` Monotonicity & `Z[√3]` Mercedes-Benz Welch ETF)**
+(= 31 active core modules; 33 Lean files total including `M08` and `M19`) — **250 unconditional headline theorems total**
+(including **172 literal zero-axiom `[]`** theorems in `M24`–`M37`, and **183 literal `[]`** overall) —
 and printing `#print axioms` on EVERY SINGLE ONE so `lake clean && lake build` +
 `lake env leanchecker --fresh M19_UnifiedFullMetaAudit` cryptographically certifies:
 - ZERO external dependencies (`Mathlib`-free);
@@ -364,3 +369,17 @@ and printing `#print axioms` on EVERY SINGLE ONE so `lake clean && lake build` +
 #print axioms DAS.MathToolkit.M36.thorp_2powr_deck_bit_involution_and_conservation
 #print axioms DAS.MathToolkit.M36.vec_n_lyapunov_amortized_budget_envelope
 #print axioms DAS.MathToolkit.M36.welch_tetrahedral_exact_tight_frame
+
+-- M37: Adaptive Scale-Aware Selector, Disjoint Index Split, mathpy #31-#40 Cores (020/137/173/003/049), Thirty-Second-Int FSG Abel, Sharp Mahler Sandwich, Thorp Orbit Count, VecN Seq Lyapunov+Budget & Z[√3] Mercedes-Benz Welch ETF (12 theorems, literal [])
+#print axioms DAS.MathToolkit.M37.adaptive_scale_selector_monotone
+#print axioms DAS.MathToolkit.M37.held_out_split_disjoint
+#print axioms DAS.MathToolkit.M37.mathpy_020_quartic_local_squarefree_core
+#print axioms DAS.MathToolkit.M37.mathpy_137_onetape_crossing_exponent_core
+#print axioms DAS.MathToolkit.M37.mathpy_173_seymour_oriented_graph_core
+#print axioms DAS.MathToolkit.M37.mathpy_003_dirichlet_euler_factor_core
+#print axioms DAS.MathToolkit.M37.mathpy_049_stable_coord_triangular_jacobian_core
+#print axioms DAS.MathToolkit.M37.fsg_abel_thirtysecond_int_exponent_sep
+#print axioms DAS.MathToolkit.M37.mahler_central_binom_sharp_sqrt_sandwich
+#print axioms DAS.MathToolkit.M37.thorp_2powr_deck_orbit_count_identity
+#print axioms DAS.MathToolkit.M37.vec_n_lyapunov_inhom_seq_and_budget_mono
+#print axioms DAS.MathToolkit.M37.welch_mercedes_zsqrt3_exact_tight_frame

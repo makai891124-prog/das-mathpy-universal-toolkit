@@ -1,0 +1,90 @@
+{
+  "module": "M37_AdaptiveScaleMathpyQ31To40Core",
+  "version": "0.15.0",
+  "passed": true,
+  "all_passed": true,
+  "checks_count": 12,
+  "checks": {
+    "adaptive_scale_selector_monotone": {
+      "passed": true,
+      "cap": 12000,
+      "pairs_checked": 4368
+    },
+    "held_out_split_disjoint": {
+      "passed": true,
+      "train_count": 10,
+      "heldout_count": 10,
+      "total": 20
+    },
+    "mathpy_020_quartic_local_squarefree_core": {
+      "passed": true,
+      "checked_up_to": 200
+    },
+    "mathpy_137_onetape_crossing_exponent_core": {
+      "passed": true,
+      "max_t": 32,
+      "samples_checked": 3
+    },
+    "mathpy_173_seymour_oriented_graph_core": {
+      "passed": true,
+      "oriented_3vertex_checked": 27,
+      "c5sq_n1_n2": [
+        2,
+        2
+      ]
+    },
+    "mathpy_003_dirichlet_euler_factor_core": {
+      "passed": true,
+      "geom_identities_checked": 48,
+      "max_n": 20
+    },
+    "mathpy_049_stable_coord_triangular_jacobian_core": {
+      "passed": true,
+      "triangular_cases_checked": 45
+    },
+    "fsg_abel_thirtysecond_int_exponent_sep": {
+      "passed": true,
+      "neg_range": "1..63",
+      "zero_at_m": 64,
+      "pos_range": "65..128",
+      "pos_checked": 64,
+      "neg_brackets": 17,
+      "pos_brackets": 31
+    },
+    "mahler_central_binom_sharp_sqrt_sandwich": {
+      "passed": true,
+      "max_n": 20
+    },
+    "thorp_2powr_deck_orbit_count_identity": {
+      "passed": true,
+      "r": 4,
+      "deck_size": 32,
+      "fixed": 16,
+      "swaps": 8,
+      "orbits": 24
+    },
+    "vec_n_lyapunov_inhom_seq_and_budget_mono": {
+      "passed": true,
+      "dim": 4,
+      "norm0": 54,
+      "prod_c_sq": 36,
+      "prod_d_sq": 64,
+      "final_state": [
+        55,
+        70,
+        25
+      ]
+    },
+    "welch_mercedes_zsqrt3_exact_tight_frame": {
+      "passed": true,
+      "N": 3,
+      "d": 2,
+      "gram_sum_sq": [
+        72,
+        0
+      ],
+      "parseval_points_checked": 54
+    }
+  },
+  "receipt_sha256": "a78f0c413fe98033c56cdacfdac82f28d1c82b507b58200cd4434b971c5c54f5"
+}

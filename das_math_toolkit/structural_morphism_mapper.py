@@ -716,7 +716,7 @@ def detect_cross_domain_transfers(
 
 
 def synthesize_expansion_blueprint(gap_records: Sequence[Mapping[str, Any]]) -> Dict[str, Any]:
-    """Aggregate empirical gap vectors (successes + failures) to propose next core module M36+."""
+    """Aggregate empirical gap vectors (successes + failures) to propose next core module M37+."""
     axis_pressure = {axis: 0.0 for axis in STRUCTURAL_AXES}
     outcome_counts: Dict[str, int] = {}
     contributing_ids: List[str] = []

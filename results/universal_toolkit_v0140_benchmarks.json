@@ -1,6 +1,6 @@
 {
   "toolkit_version": "0.14.0",
-  "generated_utc": "2026-12-21T06:45:38Z",
+  "generated_utc": "2026-12-24T05:53:59Z",
   "total_engines": 35,
   "all_35_engines_passed": true,
   "all_34_engines_passed": true,
@@ -16,8 +16,8 @@
   "all_21_engines_passed": true,
   "all_17_engines_passed": true,
   "all_7_modules_passed": true,
-  "elapsed_s": 0.645,
-  "receipt_sha256": "d2fe564ecda75c41f755a8aa518be7e0c46b4f3e9343c22a51ab0acd4af00b61",
+  "elapsed_s": 0.591,
+  "receipt_sha256": "cfb729264a012190562b12e294e94e8bc614d57ebb09eabce7eb0a945b417211",
   "modules": {
     "M01_tensor_bilinear_rank": {
       "karatsuba_complex_muls": 3,
@@ -2619,9 +2619,8 @@
         "mathpy_261_anderson_finite_disorder_gershgorin": {
           "passed": true,
           "max_h": 3,
-          "d1_r_at_h1": 3,
-          "d2_r_at_h1": 5,
-          "cases_checked": 224
+          "shift_formula": "deg + h",
+          "cases_checked": 256
         },
         "mathpy_280_voa_conformal_mobius_sl2z_core": {
           "passed": true,
@@ -2649,7 +2648,10 @@
         },
         "mathpy_317_thomason_globular_nerve_core": {
           "passed": true,
-          "simplicial_identities_checked": 6
+          "simplicial_identities_checked": 6,
+          "unital_ops_on_3": 81,
+          "interchange_pairs": 9,
+          "non_interchange_negative_controls": 6552
         },
         "fsg_abel_sixteenth_int_exponent_sep": {
           "passed": true,
@@ -2695,7 +2697,7 @@
           "parseval_points_checked": 36
         }
       },
-      "receipt_sha256": "3dbba5a7cc9e058a9f1886e22722199ca9f0cd0578acda8f43a1d5ae0a925d0d"
+      "receipt_sha256": "807df0a0d298114a1d128c34c3bea82068298f30d2056faf894cf8051fc6b4b6"
     }
   }
 }

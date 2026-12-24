@@ -35,10 +35,16 @@ def _req_int(val: Any, name: str, lo: int | None = None, hi: int | None = None) 
     return val
 
 
-def _req_seq_ints(vals: Any, name: str, lo: int | None = None, max_len: int = MAX_LIST) -> List[int]:
+def _req_seq_ints(
+    vals: Any,
+    name: str,
+    lo: int | None = None,
+    hi: int | None = None,
+    max_len: int = MAX_LIST,
+) -> List[int]:
     if type(vals) not in (list, tuple) or len(vals) > max_len:
         raise ValueError(f"{name} must be list/tuple of len <= {max_len}")
-    return [_req_int(v, f"{name}[{i}]", lo) for i, v in enumerate(vals)]
+    return [_req_int(v, f"{name}[{i}]", lo, hi) for i, v in enumerate(vals)]
 
 
 def verify_lifetime_pinning_gap_bound(
@@ -58,16 +64,23 @@ def verify_lifetime_pinning_gap_bound(
     gap = d_b - d_a
     for d in (0, max(0, gap - 1), gap, max_gap, gap + 1):
         allow_merge = gap <= d
+        sum_sep = 0
+        sum_pinned = 0
         for t in range(d_b + 3):
             sep = (s_a if t <= d_a else 0) + (s_b if t <= d_b else 0)
             merged = (s_a + s_b) if t <= max(d_a, d_b) else 0
             pinned = merged if allow_merge else sep
+            sum_sep += sep
+            sum_pinned += pinned
             _require(sep <= pinned <= merged, "sandwich violated")
             if d < gap:
                 _require(pinned == sep, "expected block when gap > delta")
             elif d_a < t <= d_b:
                 _require(pinned == sep + s_a, "expected +s_a penalty when gap <= delta")
+            else:
+                _require(pinned == sep, "expected pinned == sep outside (d_a, d_b]")
         if gap <= d:
+            _require(sum_pinned - sum_sep == s_a * gap, "exact byte-step excess mismatch")
             _require(s_a * gap <= s_a * d, "wasted byte-steps bound violated")
 
     return {
@@ -114,12 +127,16 @@ def verify_fine_theta_monotone_interpolation(cap: int = 12000) -> Dict[str, Any]
 
 
 def verify_mathpy_261_anderson_finite_disorder_gershgorin(max_h: int = 3) -> Dict[str, Any]:
-    """Discrete 1D/2D Anderson Gershgorin radius & shifted PSD 4-cycle verifier (M36 Theorem 3)."""
+    """Discrete 1D dimer / 4-cycle Anderson shifted quadratic form verifier (shift 2+h; M36 Theorem 3)."""
     max_h = _req_int(max_h, "max_h", 0, 10)
     checked = 0
     for h in range(max_h + 1):
-        _require(2 + h <= 2 + h and 4 + h <= 4 + h, "Gershgorin bound violated")
-        # 1D dimer exact algebraic identity
+        # Gershgorin row-sum check: |v| + deg <= deg + h for all |v| <= h
+        for deg in (2, 4):
+            for v in range(-h, h + 1):
+                _require(abs(v) + deg <= deg + h, "Gershgorin row-sum bound violated")
+                checked += 1
+        # 1D dimer exact algebraic identity (over-shift 2 + h)
         for v0 in (-h, 0, h):
             for v1 in (-h, 0, h):
                 for x0 in (-2, 1, 3):
@@ -128,16 +145,19 @@ def verify_mathpy_261_anderson_finite_disorder_gershgorin(max_h: int = 3) -> Dic
                         rhs = (x0 - x1) ** 2 + (x0 * x0 + x1 * x1) + (h + v0) * x0 * x0 + (h + v1) * x1 * x1
                         _require(lhs == rhs and rhs >= 0, "1D dimer identity violated")
                         checked += 1
-        # 4-cycle shifted PSD form
+        # 4-cycle exact operator-to-SOS identity and nonnegativity (shift 2 + h)
         for v in (-h, h):
             vs = (v, -v, v, -v)
             xs = (1, -2, 3, -1)
+            op_form = sum((2 + h + vs[i]) * xs[i] * xs[i] for i in range(4)) - 2 * sum(
+                xs[i] * xs[(i + 1) % 4] for i in range(4)
+            )
             qform = sum((xs[i] - xs[(i + 1) % 4]) ** 2 for i in range(4)) + sum(
                 (h + vs[i]) * xs[i] * xs[i] for i in range(4)
             )
-            _require(qform >= 0, "4-cycle PSD violated")
+            _require(op_form == qform and qform >= 0 and op_form >= 0, "4-cycle operator/SOS PSD violated")
             checked += 1
-    return {"passed": True, "max_h": max_h, "d1_r_at_h1": 3, "d2_r_at_h1": 5, "cases_checked": checked}
+    return {"passed": True, "max_h": max_h, "shift_formula": "deg + h", "cases_checked": checked}
 
 
 def _m2_mul(X: Tuple[int, int, int, int], Y: Tuple[int, int, int, int]) -> Tuple[int, int, int, int]:
@@ -159,7 +179,7 @@ def _m2_adj(X: Tuple[int, int, int, int]) -> Tuple[int, int, int, int]:
 
 def verify_mathpy_280_voa_conformal_mobius_sl2z_core(max_m: int = 8) -> Dict[str, Any]:
     """VOA polynomial energy, SL(2,Z) Möbius closure & unitary c_m verifier (M36 Theorem 4)."""
-    max_m = _req_int(max_m, "max_m", 1, 32)
+    max_m = _req_int(max_m, "max_m", 3, 32)
     gens = [(0, -1, 1, 0), (1, 1, 0, 1), (1, 0, 1, 1), (2, 1, 1, 1), (3, 2, 1, 1)]
     for X in gens:
         _require(_m2_det(X) == 1, "gen det != 1")
@@ -197,7 +217,7 @@ def _f2_reduce(word: Sequence[str]) -> List[str]:
 
 
 def verify_mathpy_287_free_group_reduced_word_trace_core() -> Dict[str, Any]:
-    """Free group F_2 reduced word length, faithful trace cyclicity & dim scaling (M36 Theorem 5)."""
+    """Free group F_2 reduced word length, generator-level trace checks & arithmetic scaling (M36 Theorem 5)."""
     gens = ("a", "A", "b", "B")
     for g in gens:
         _require(_f2_inv_gen(_f2_inv_gen(g)) == g, "involution failed")
@@ -262,7 +282,7 @@ def verify_mathpy_295_kadison_ringrose_hochschild_m2_core() -> Dict[str, Any]:
 
 
 def verify_mathpy_317_thomason_globular_nerve_core() -> Dict[str, Any]:
-    """Delta^3 simplicial face identities & Eckmann-Hilton interchange verifier (M36 Theorem 7)."""
+    """Delta^3 simplicial face identities & exhaustive 3-element Eckmann-Hilton verifier (M36 Theorem 7)."""
     def f3(i: int, s: Tuple[int, int, int, int]) -> Tuple[int, int, int]:
         return s[:i] + s[i + 1:]
 
@@ -275,11 +295,47 @@ def verify_mathpy_317_thomason_globular_nerve_core() -> Dict[str, Any]:
         for i in range(j):
             _require(f2(i, f3(j, s)) == f2(j - 1, f3(i, s)), f"face identity failed i={i},j={j}")
             identities += 1
-    # Check abelian monoid Eckmann-Hilton instance (Z, +, 0) and (Z+, *, 1)
-    for a in (-3, 0, 2, 5):
-        for b in (-2, 1, 4):
-            _require((a + b) == (b + a), "commutativity violated")
-    return {"passed": True, "simplicial_identities_checked": identities}
+    # Exhaustive Eckmann-Hilton check over all 81 unital binary operations on {0, 1, 2} (unit = 0).
+    unital_ops: List[Tuple[Tuple[int, int, int], Tuple[int, int, int], Tuple[int, int, int]]] = []
+    for v11 in (0, 1, 2):
+        for v12 in (0, 1, 2):
+            for v21 in (0, 1, 2):
+                for v22 in (0, 1, 2):
+                    unital_ops.append(((0, 1, 2), (1, v11, v12), (2, v21, v22)))
+    interchange_pairs = 0
+    non_interchange_controls = 0
+    for op1 in unital_ops:
+        for op2 in unital_ops:
+            ok = True
+            for a in (0, 1, 2):
+                for b in (0, 1, 2):
+                    for c in (0, 1, 2):
+                        for d in (0, 1, 2):
+                            if op1[op2[a][b]][op2[c][d]] != op2[op1[a][c]][op1[b][d]]:
+                                ok = False
+                                break
+                        if not ok:
+                            break
+                    if not ok:
+                        break
+                if not ok:
+                    break
+            if ok:
+                interchange_pairs += 1
+                _require(op1 == op2, "Eckmann-Hilton coincidence violated")
+                for a in (0, 1, 2):
+                    for b in (0, 1, 2):
+                        _require(op1[a][b] == op1[b][a], "Eckmann-Hilton commutativity violated")
+            else:
+                non_interchange_controls += 1
+    _require(interchange_pairs > 0 and non_interchange_controls > 0, "degenerate Eckmann-Hilton sweep")
+    return {
+        "passed": True,
+        "simplicial_identities_checked": identities,
+        "unital_ops_on_3": len(unital_ops),
+        "interchange_pairs": interchange_pairs,
+        "non_interchange_negative_controls": non_interchange_controls,
+    }
 
 
 def verify_fsg_abel_sixteenth_int_exponent_sep(max_m: int = 64) -> Dict[str, Any]:
@@ -387,7 +443,7 @@ def verify_vec_n_lyapunov_amortized_budget_envelope(
     """Arbitrary-dimension VecN Lyapunov contraction & BudgetOp trace verifier (M36 Theorem 11)."""
     if vec is None:
         vec = [3, -4, 5, -2, 7]
-    v = _req_seq_ints(vec, "vec", lo=-10**6, max_len=MAX_LIST)
+    v = _req_seq_ints(vec, "vec", lo=-10**6, hi=10**6, max_len=MAX_LIST)
     c = _req_int(c, "c", -1000, 1000)
     d = _req_int(d, "d", 1, 1000)
     steps = _req_int(steps, "steps", 0, 20)

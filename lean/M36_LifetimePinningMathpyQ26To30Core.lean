@@ -2,20 +2,25 @@
 # M36_LifetimePinningMathpyQ26To30Core.lean
 
 Cycle 9 / Phase 18 (`v0.14.0`) — **100% zero external imports (`Mathlib`-free)**, zero `Quot`,
-zero `Int.*`, zero `sorry` / `admit` / `native_decide` / `unsafe` / custom axioms, targeting
-**12/12 headline & 100% internal literal zero-axiom `[]` theorems**:
-1. `lifetime_pinning_gap_bound` — exact pinning gap penalty `0` if `dB - dA > Δ`, `≤ sA·Δ` if `≤ Δ`;
+zero `Int.*`, zero `sorry` / `admit` / `native_decide` / `unsafe` / custom axioms. All user-written
+declarations of this module print literal `[]` under `#print axioms` (auto-generated `*.injEq`
+lemmas are excluded and never used). 12 headline theorems — each is a *finite / toy core*, not the
+full mathematical theory named in the source `mathpy` question:
+1. `lifetime_pinning_gap_bound` — pointwise pinning model: blocked (`= sepLive`) if `dB - dA > Δ`;
+   if `dB - dA ≤ Δ`, `+sA` exactly on `(dA, dB]`, equal outside, and the summed byte-step excess over
+   any horizon `≥ dB + 1` is exactly `sA·(dB − dA) ≤ sA·Δ`;
 2. `fine_theta_monotone_interpolation` — exact rational chain `0 < 1/10 < 3/20 < 1/5 < 1/4 < 3/10 < 1`;
-3. `mathpy_261_anderson_finite_disorder_gershgorin` — discrete 1D/2D Anderson Gershgorin & PSD cycle;
-4. `mathpy_280_voa_conformal_mobius_sl2z_core` — polynomial energy, `SL(2,ℤ)` closure, unitary `c_m`;
-5. `mathpy_287_free_group_reduced_word_trace_core` — `F₂` word reduction, trace cyclicity, dim scaling;
+3. `mathpy_261_anderson_finite_disorder_gershgorin` — 4-cycle Anderson quadratic form identity
+   `⟨x,(−Δ_{C₄} + V + hI)x⟩ = SOS` and its nonnegativity when `h + v_i ≥ 0` (no general Gershgorin theorem);
+4. `mathpy_280_voa_conformal_mobius_sl2z_core` — polynomial inequality, `SL(2,ℤ)` closure, `c_m` spot checks;
+5. `mathpy_287_free_group_reduced_word_trace_core` — `F₂` generator-level word reduction & trace checks;
 6. `mathpy_295_kadison_ringrose_hochschild_m2_core` — non-comm `Mat2Z` `d_X` Leibniz & `δ²(δ¹ f)=0`;
-7. `mathpy_317_thomason_globular_nerve_core` — strict 2-category Eckmann–Hilton & 3-simplex nerve;
+7. `mathpy_317_thomason_globular_nerve_core` — `Δ³` face identities & abstract Eckmann–Hilton;
 8. `fsg_abel_sixteenth_int_exponent_sep` — all-`m ≥ 1` `FSG` Abel sep at `p = m/16` (`m=32` exact `0`);
-9. `mahler_central_binom_and_product_bounds` — `C(2n,n) ≤ 4^n ≤ (2n+1)·C(2n,n)` universal sandwich;
-10. `thorp_2powr_deck_bit_involution_and_conservation` — deck-level Thorp involution & length conservation;
-11. `vec_n_lyapunov_amortized_budget_envelope` — `T`-step `Vec_n` contraction + `BudgetOp` trace invariant;
-12. `welch_tetrahedral_exact_tight_frame` — constructive `ZInt` tetrahedral 4-vector frame Welch equality.
+9. `mahler_central_binom_and_product_bounds` — central-binomial sandwich `C(2n,n) ≤ 4^n ≤ (2n+1)·C(2n,n)`;
+10. `thorp_2powr_deck_bit_involution_and_conservation` — Thorp pair routing; length & sum conservation;
+11. `vec_n_lyapunov_amortized_budget_envelope` — `T`-step `Vec_n` comparison envelope + `BudgetOp` invariant;
+12. `welch_tetrahedral_exact_tight_frame` — constructive `ZInt` tetrahedral frame: Welch equality & Parseval.
 -/
 
 namespace DAS.MathToolkit.M36
@@ -518,6 +523,34 @@ theorem zEq_cancel_add_mid (x y z : ZInt) : zEq (zAdd (zAdd x y) (zAdd (zNeg y) 
   apply zEq_add_r
   exact zEq_trans (zEq_add_l (zAdd_neg_eq_zero y)) (by rw [zAdd_zero_l]; exact zEq_refl z)
 
+theorem zNonneg_of_eq {a b : ZInt} (h : zEq a b) (ha : zNonneg a) : zNonneg b := by
+  unfold zEq at h; unfold zNonneg at ha ⊢
+  apply natLeOfAddLeLeft (c := a.n)
+  rw [Nat.add_comm a.n b.n, Nat.add_comm a.n b.p, ← h, Nat.add_comm b.n a.n]
+  exact Nat.add_le_add_right ha b.n
+
+/-! ### Zero-`propext` `ZInt` List-Sum Normalizer (AC-normalisation up to `zEq`) -/
+
+def zEvalIds (env : Nat → ZInt) : List Nat → ZInt
+  | [] => zZero
+  | i :: is => zAdd (env i) (zEvalIds env is)
+
+theorem zEvalIds_p (env : Nat → ZInt) : ∀ l : List Nat,
+    (zEvalIds env l).p = evalIds (fun i => (env i).p) l
+  | [] => rfl
+  | i :: is => congrArg ((env i).p + ·) (zEvalIds_p env is)
+
+theorem zEvalIds_n (env : Nat → ZInt) : ∀ l : List Nat,
+    (zEvalIds env l).n = evalIds (fun i => (env i).n) l
+  | [] => rfl
+  | i :: is => congrArg ((env i).n + ·) (zEvalIds_n env is)
+
+theorem zEvalIds_eq_of_sort (env : Nat → ZInt) (xs ys : List Nat) (h : sortIdx xs = sortIdx ys) :
+    zEq (zEvalIds env xs) (zEvalIds env ys) := by
+  unfold zEq
+  rw [zEvalIds_p env xs, zEvalIds_n env xs, zEvalIds_p env ys, zEvalIds_n env ys,
+      evalIds_eq_of_sort (fun i => (env i).p) xs ys h, evalIds_eq_of_sort (fun i => (env i).n) xs ys h]
+
 /-! ### Section 1: Lifetime-Aware Chunk Pinning Gap Bound (`Phase 18`) -/
 
 def maxNat (a b : Nat) : Nat :=
@@ -538,14 +571,100 @@ def pinnedLive (sA sB dA dB Δ t : Nat) : Nat :=
 theorem maxNat_eq_right {a b : Nat} (h : a ≤ b) : maxNat a b = b := by
   unfold maxNat; rw [natLeB_complete a b h]
 
-/-- Theorem 1 (`Phase 18`): Exact lifetime-aware chunk pinning bound generalizing `M35`.
-    If `dB − dA > Δ`, pinning is blocked (`0` false-sharing penalty at every `t`);
-    if `dB − dA ≤ Δ`, penalty duration is `dB − dA ≤ Δ`, wasted byte-steps are `≤ sA · Δ`,
-    and pinned live bytes always sit sandwiched between `sepLive` and `mergedLive`. -/
+theorem natLeB_false_of_lt {a b : Nat} (h : b < a) : natLeB a b = false := by
+  cases hc : natLeB a b with
+  | false => rfl
+  | true => exact absurd (Nat.lt_of_lt_of_le h (natLeB_sound a b hc)) (Nat.lt_irrefl _)
+
+/-- `sumUpTo f n = f 0 + f 1 + … + f (n − 1)` (byte-steps over the horizon `[0, n)`). -/
+def sumUpTo (f : Nat → Nat) : Nat → Nat
+  | 0 => 0
+  | n + 1 => sumUpTo f n + f n
+
+theorem pinned_eq_sep_outside (sA sB dA dB Δ : Nat) (hAB : dA < dB) (hle : dB - dA ≤ Δ)
+    (t : Nat) (ht : t ≤ dA ∨ dB < t) : pinnedLive sA sB dA dB Δ t = sepLive sA sB dA dB t := by
+  unfold pinnedLive mergedLive sepLive
+  rw [natLeB_complete (dB - dA) Δ hle, maxNat_eq_right (Nat.le_of_lt hAB)]
+  cases ht with
+  | inl htA =>
+    rw [natLeB_complete t dA htA, natLeB_complete t dB (Nat.le_trans htA (Nat.le_of_lt hAB))]
+  | inr htB =>
+    rw [natLeB_false_of_lt (Nat.lt_trans hAB htB), natLeB_false_of_lt htB]
+    rfl
+
+theorem pinned_eq_sep_add_inside (sA sB dA dB Δ : Nat) (hAB : dA < dB) (hle : dB - dA ≤ Δ)
+    (t : Nat) (htA : dA < t) (htB : t ≤ dB) :
+    pinnedLive sA sB dA dB Δ t = sepLive sA sB dA dB t + sA := by
+  unfold pinnedLive mergedLive sepLive
+  rw [natLeB_complete (dB - dA) Δ hle, maxNat_eq_right (Nat.le_of_lt hAB),
+      natLeB_false_of_lt htA, natLeB_complete t dB htB, natAddZeroLeft, Nat.add_comm sB sA]
+
+theorem sumUpTo_pinned_excess (sA sB dA dB Δ : Nat) (hAB : dA < dB) (hle : dB - dA ≤ Δ) :
+    ∀ n : Nat, sumUpTo (pinnedLive sA sB dA dB Δ) (dB + 1 + n)
+      = sumUpTo (sepLive sA sB dA dB) (dB + 1 + n) + sA * (dB - dA) := by
+  have step1 : ∀ n : Nat, n ≤ dA + 1 →
+      sumUpTo (pinnedLive sA sB dA dB Δ) n = sumUpTo (sepLive sA sB dA dB) n := by
+    intro n
+    induction n with
+    | zero => intro _; rfl
+    | succ n ih =>
+      intro hn
+      change sumUpTo (pinnedLive sA sB dA dB Δ) n + pinnedLive sA sB dA dB Δ n
+           = sumUpTo (sepLive sA sB dA dB) n + sepLive sA sB dA dB n
+      rw [ih (Nat.le_trans (Nat.le_succ n) hn),
+          pinned_eq_sep_outside sA sB dA dB Δ hAB hle n (Or.inl (Nat.le_of_succ_le_succ hn))]
+  have step2 : ∀ k : Nat, k ≤ dB - dA →
+      sumUpTo (pinnedLive sA sB dA dB Δ) (dA + 1 + k)
+        = sumUpTo (sepLive sA sB dA dB) (dA + 1 + k) + sA * k := by
+    intro k
+    induction k with
+    | zero => intro _; exact step1 (dA + 1) (Nat.le_refl _)
+    | succ k ih =>
+      intro hk
+      have ht : dA + 1 + k ≤ dB := by
+        have h1 := Nat.add_le_add_left hk dA
+        rw [Nat.add_comm dA (dB - dA), natSubAddCancel (Nat.le_of_lt hAB), ← Nat.add_assoc,
+            Nat.add_right_comm dA k 1] at h1
+        exact h1
+      have htA : dA < dA + 1 + k :=
+        Nat.lt_of_lt_of_le (Nat.lt_succ_self dA) (Nat.le_add_right (dA + 1) k)
+      change sumUpTo (pinnedLive sA sB dA dB Δ) (dA + 1 + k) + pinnedLive sA sB dA dB Δ (dA + 1 + k)
+           = (sumUpTo (sepLive sA sB dA dB) (dA + 1 + k) + sepLive sA sB dA dB (dA + 1 + k))
+             + (sA * k + sA)
+      rw [ih (Nat.le_trans (Nat.le_succ k) hk),
+          pinned_eq_sep_add_inside sA sB dA dB Δ hAB hle _ htA ht]
+      exact natAdd4Swap _ _ _ _
+  have e : dA + 1 + (dB - dA) = dB + 1 := by
+    rw [Nat.add_right_comm dA 1 (dB - dA), Nat.add_comm dA (dB - dA),
+        natSubAddCancel (Nat.le_of_lt hAB)]
+  have base : sumUpTo (pinnedLive sA sB dA dB Δ) (dB + 1)
+      = sumUpTo (sepLive sA sB dA dB) (dB + 1) + sA * (dB - dA) := by
+    rw [← e]; exact step2 (dB - dA) (Nat.le_refl _)
+  intro n
+  induction n with
+  | zero => exact base
+  | succ n ih =>
+    have htB : dB < dB + 1 + n :=
+      Nat.lt_of_lt_of_le (Nat.lt_succ_self dB) (Nat.le_add_right (dB + 1) n)
+    change sumUpTo (pinnedLive sA sB dA dB Δ) (dB + 1 + n) + pinnedLive sA sB dA dB Δ (dB + 1 + n)
+         = (sumUpTo (sepLive sA sB dA dB) (dB + 1 + n) + sepLive sA sB dA dB (dB + 1 + n))
+           + sA * (dB - dA)
+    rw [ih, pinned_eq_sep_outside sA sB dA dB Δ hAB hle _ (Or.inr htB)]
+    exact Nat.add_right_comm _ _ _
+
+/-- Theorem 1 (`Phase 18`): Lifetime-aware chunk pinning model generalizing `M35` (a pointwise
+    live-bytes model, not the full scheduler). If `dB − dA > Δ`, pinning is blocked and the
+    pinned profile equals `sepLive` at every `t`. If `dB − dA ≤ Δ`, the pinned profile is exactly
+    `sepLive + sA` on `(dA, dB]` and exactly `sepLive` outside it, so the summed byte-step excess
+    over any horizon `[0, dB + 1 + n)` is exactly `sA · (dB − dA) ≤ sA · Δ`. In all cases the
+    pinned profile is sandwiched between `sepLive` and `mergedLive`. -/
 theorem lifetime_pinning_gap_bound (sA sB dA dB Δ : Nat) (hAB : dA < dB) :
     (Δ < dB - dA → ∀ t : Nat, pinnedLive sA sB dA dB Δ t = sepLive sA sB dA dB t)
     ∧ (dB - dA ≤ Δ →
         (∀ t : Nat, dA < t → t ≤ dB → pinnedLive sA sB dA dB Δ t = sepLive sA sB dA dB t + sA)
+        ∧ (∀ t : Nat, (t ≤ dA ∨ dB < t) → pinnedLive sA sB dA dB Δ t = sepLive sA sB dA dB t)
+        ∧ (∀ n : Nat, sumUpTo (pinnedLive sA sB dA dB Δ) (dB + 1 + n)
+            = sumUpTo (sepLive sA sB dA dB) (dB + 1 + n) + sA * (dB - dA))
         ∧ sA * (dB - dA) ≤ sA * Δ)
     ∧ (∀ t : Nat, sepLive sA sB dA dB t ≤ pinnedLive sA sB dA dB Δ t)
     ∧ (∀ t : Nat, pinnedLive sA sB dA dB Δ t ≤ mergedLive sA sB dA dB t) := by
@@ -565,14 +684,10 @@ theorem lifetime_pinning_gap_bound (sA sB dA dB Δ : Nat) (hAB : dA < dB) :
     | false => rfl
     | true => exact absurd (Nat.lt_of_lt_of_le hgt (natLeB_sound _ _ hc)) (Nat.lt_irrefl _)
   · intro hle
-    refine ⟨?_, Nat.mul_le_mul_left sA hle⟩
-    intro t htA htB; unfold pinnedLive mergedLive sepLive
-    rw [natLeB_complete (dB - dA) Δ hle, maxNat_eq_right (Nat.le_of_lt hAB)]
-    have hfA : natLeB t dA = false := by
-      cases hc : natLeB t dA with
-      | false => rfl
-      | true => exact absurd (Nat.lt_of_lt_of_le htA (natLeB_sound _ _ hc)) (Nat.lt_irrefl _)
-    rw [hfA, natLeB_complete t dB htB, natAddZeroLeft, Nat.add_comm sB sA]
+    exact ⟨pinned_eq_sep_add_inside sA sB dA dB Δ hAB hle,
+      pinned_eq_sep_outside sA sB dA dB Δ hAB hle,
+      sumUpTo_pinned_excess sA sB dA dB Δ hAB hle,
+      Nat.mul_le_mul_left sA hle⟩
   · intro t; unfold pinnedLive
     cases natLeB (dB - dA) Δ with
     | true => exact hsep_le_merg t
@@ -673,16 +788,89 @@ theorem zSq_sub (a b : ZInt) :
     ((env 0 + env 5) + (env 5 + env 2)) + ((env 1 + env 3) + (env 4 + env 4))
     = ((env 0 + env 2) + (env 5 + env 5)) + ((env 1 + env 4) + (env 4 + env 3)))
 
-/-- Theorem 3 (`mathpy` `261.md` finite core): Discrete 1D/2D nearest-neighbor Anderson operator
-    with integer site potential `|V_i| ≤ h`: exact Gershgorin radius `d_deg + h` (`2 + h` on 1D,
-    `4 + h` on `ℤ²`), exact `ZInt` 1D dimer shifted quadratic identity, and exact `ZInt`
-    sum-of-squares positivity of the shifted quadratic form `⟨ψ, (H + (4+h)I)ψ⟩` on a 4-cycle
-    for ALL `h, v0..v3, x0..x3 : ZInt` with `h + v_i ≥ 0`. -/
+def cyc4Op (h v0 v1 v2 v3 x0 x1 x2 x3 : ZInt) : ZInt :=
+  zAdd
+    (zAdd (zAdd (zMul (zAdd (zOfNat 2) (zAdd h v0)) (zMul x0 x0))
+                (zMul (zAdd (zOfNat 2) (zAdd h v1)) (zMul x1 x1)))
+          (zAdd (zMul (zAdd (zOfNat 2) (zAdd h v2)) (zMul x2 x2))
+                (zMul (zAdd (zOfNat 2) (zAdd h v3)) (zMul x3 x3))))
+    (zAdd (zAdd (zMul (zOfNat 2) (zNeg (zMul x0 x1)))
+                (zMul (zOfNat 2) (zNeg (zMul x1 x2))))
+          (zAdd (zMul (zOfNat 2) (zNeg (zMul x2 x3)))
+                (zMul (zOfNat 2) (zNeg (zMul x3 x0)))))
+
+def cyc4SOS (h v0 v1 v2 v3 x0 x1 x2 x3 : ZInt) : ZInt :=
+  zAdd
+    (zAdd (zAdd (zMul (zSub x0 x1) (zSub x0 x1)) (zMul (zSub x1 x2) (zSub x1 x2)))
+          (zAdd (zMul (zSub x2 x3) (zSub x2 x3)) (zMul (zSub x3 x0) (zSub x3 x0))))
+    (zAdd (zAdd (zMul (zAdd h v0) (zMul x0 x0)) (zMul (zAdd h v1) (zMul x1 x1)))
+          (zAdd (zMul (zAdd h v2) (zMul x2 x2)) (zMul (zAdd h v3) (zMul x3 x3))))
+
+theorem cyc4_op_eq_sos (h v0 v1 v2 v3 x0 x1 x2 x3 : ZInt) :
+    zEq (cyc4Op h v0 v1 v2 v3 x0 x1 x2 x3) (cyc4SOS h v0 v1 v2 v3 x0 x1 x2 x3) := by
+  let X0 := zMul x0 x0; let X1 := zMul x1 x1; let X2 := zMul x2 x2; let X3 := zMul x3 x3
+  let H0 := zMul (zAdd h v0) X0; let H1 := zMul (zAdd h v1) X1
+  let H2 := zMul (zAdd h v2) X2; let H3 := zMul (zAdd h v3) X3
+  let C01 := zMul (zOfNat 2) (zNeg (zMul x0 x1)); let C12 := zMul (zOfNat 2) (zNeg (zMul x1 x2))
+  let C23 := zMul (zOfNat 2) (zNeg (zMul x2 x3)); let C30 := zMul (zOfNat 2) (zNeg (zMul x3 x0))
+  let env : Nat → ZInt := fun
+    | 0 => X0 | 1 => X1 | 2 => X2 | 3 => X3
+    | 4 => H0 | 5 => H1 | 6 => H2 | 7 => H3
+    | 8 => C01 | 9 => C12 | 10 => C23 | _ => C30
+  have hop : cyc4Op h v0 v1 v2 v3 x0 x1 x2 x3
+      = zEvalIds env [0, 0, 4, 1, 1, 5, 2, 2, 6, 3, 3, 7, 8, 9, 10, 11] := by
+    unfold cyc4Op
+    rw [zMul_add_l (zOfNat 2) (zAdd h v0), zMul_add_l (zOfNat 2) (zAdd h v1),
+        zMul_add_l (zOfNat 2) (zAdd h v2), zMul_add_l (zOfNat 2) (zAdd h v3),
+        zMul_two_l X0, zMul_two_l X1, zMul_two_l X2, zMul_two_l X3]
+    change zAdd (zAdd (zAdd (zAdd (zAdd (env 0) (env 0)) (env 4))
+                            (zAdd (zAdd (env 1) (env 1)) (env 5)))
+                      (zAdd (zAdd (zAdd (env 2) (env 2)) (env 6))
+                            (zAdd (zAdd (env 3) (env 3)) (env 7))))
+                (zAdd (zAdd (env 8) (env 9)) (zAdd (env 10) (env 11)))
+         = zAdd (env 0) (zAdd (env 0) (zAdd (env 4) (zAdd (env 1) (zAdd (env 1) (zAdd (env 5)
+           (zAdd (env 2) (zAdd (env 2) (zAdd (env 6) (zAdd (env 3) (zAdd (env 3) (zAdd (env 7)
+           (zAdd (env 8) (zAdd (env 9) (zAdd (env 10) (zAdd (env 11) zZero)))))))))))))))
+    rw [zAdd_zero_r]; repeat rw [zAdd_assoc]
+  have hsos_exp : zEq (cyc4SOS h v0 v1 v2 v3 x0 x1 x2 x3)
+      (zAdd (zAdd (zAdd (zAdd (zAdd X0 X1) C01) (zAdd (zAdd X1 X2) C12))
+                  (zAdd (zAdd (zAdd X2 X3) C23) (zAdd (zAdd X3 X0) C30)))
+            (zAdd (zAdd H0 H1) (zAdd H2 H3))) := by
+    unfold cyc4SOS zSub
+    exact zEq_add_l (zEq_add (zEq_add (zSq_sub x0 x1) (zSq_sub x1 x2))
+                             (zEq_add (zSq_sub x2 x3) (zSq_sub x3 x0)))
+  have hsos_list :
+      zAdd (zAdd (zAdd (zAdd (zAdd X0 X1) C01) (zAdd (zAdd X1 X2) C12))
+                 (zAdd (zAdd (zAdd X2 X3) C23) (zAdd (zAdd X3 X0) C30)))
+           (zAdd (zAdd H0 H1) (zAdd H2 H3))
+      = zEvalIds env [0, 1, 8, 1, 2, 9, 2, 3, 10, 3, 0, 11, 4, 5, 6, 7] := by
+    change zAdd (zAdd (zAdd (zAdd (zAdd (env 0) (env 1)) (env 8))
+                            (zAdd (zAdd (env 1) (env 2)) (env 9)))
+                      (zAdd (zAdd (zAdd (env 2) (env 3)) (env 10))
+                            (zAdd (zAdd (env 3) (env 0)) (env 11))))
+                (zAdd (zAdd (env 4) (env 5)) (zAdd (env 6) (env 7)))
+         = zAdd (env 0) (zAdd (env 1) (zAdd (env 8) (zAdd (env 1) (zAdd (env 2) (zAdd (env 9)
+           (zAdd (env 2) (zAdd (env 3) (zAdd (env 10) (zAdd (env 3) (zAdd (env 0) (zAdd (env 11)
+           (zAdd (env 4) (zAdd (env 5) (zAdd (env 6) (zAdd (env 7) zZero)))))))))))))))
+    rw [zAdd_zero_r]; repeat rw [zAdd_assoc]
+  rw [hop]
+  apply zEq_trans _ (zEq_symm hsos_exp)
+  rw [hsos_list]
+  exact zEvalIds_eq_of_sort env
+    [0, 0, 4, 1, 1, 5, 2, 2, 6, 3, 3, 7, 8, 9, 10, 11]
+    [0, 1, 8, 1, 2, 9, 2, 3, 10, 3, 0, 11, 4, 5, 6, 7] rfl
+
+/-- Theorem 3 (`mathpy` `261.md` finite core): Discrete 4-cycle and 1D dimer shifted Anderson
+    quadratic forms over `ZInt` with shift **`2 + h`** (NOT `4 + h`):
+    1. Exact operator-to-SOS identity `cyc4Op = cyc4SOS` for `⟨x, (−Δ_{C₄} + V + hI)x⟩` (diagonal `2+h+v_i`,
+       off-diagonal `-1` on each edge of `C₄`);
+    2. Exact 1D dimer over-shifted identity with shift `2 + h` (yielding `(x₀−x₁)² + (x₀²+x₁²) + ∑(h+v_i)x_i²`);
+    3. Both `cyc4SOS` and `cyc4Op` are nonnegative whenever `h + v_i ≥ 0` (a Gershgorin-type lower bound
+       for the degree-2 4-cycle; no general matrix Gershgorin theorem is formalized here). -/
 theorem mathpy_261_anderson_finite_disorder_gershgorin :
-    (∀ d h : Nat, ∀ v : ZInt, zNonneg (zAdd v (zOfNat h)) → zNonneg (zAdd (zOfNat h) (zNeg v)) →
-      ∀ r : Nat, r ≤ d → r + h ≤ d + h)
+    (∀ h v0 v1 v2 v3 x0 x1 x2 x3 : ZInt,
+        zEq (cyc4Op h v0 v1 v2 v3 x0 x1 x2 x3) (cyc4SOS h v0 v1 v2 v3 x0 x1 x2 x3))
     ∧ (∀ h v0 v1 x0 x1 : ZInt,
-        zNonneg (zAdd v0 h) → zNonneg (zAdd v1 h) →
         zEq (zAdd (zAdd (zMul (zAdd (zOfNat 2) (zAdd h v0)) (zMul x0 x0))
                         (zMul (zAdd (zOfNat 2) (zAdd h v1)) (zMul x1 x1)))
                   (zMul (zOfNat 2) (zNeg (zMul x0 x1))))
@@ -692,13 +880,10 @@ theorem mathpy_261_anderson_finite_disorder_gershgorin :
                         (zMul (zAdd h v1) (zMul x1 x1)))))
     ∧ (∀ h v0 v1 v2 v3 x0 x1 x2 x3 : ZInt,
         zNonneg (zAdd h v0) → zNonneg (zAdd h v1) → zNonneg (zAdd h v2) → zNonneg (zAdd h v3) →
-        zNonneg (zAdd (zAdd (zAdd (zMul (zSub x0 x1) (zSub x0 x1)) (zMul (zSub x1 x2) (zSub x1 x2)))
-                            (zAdd (zMul (zSub x2 x3) (zSub x2 x3)) (zMul (zSub x3 x0) (zSub x3 x0))))
-                      (zAdd (zAdd (zMul (zAdd h v0) (zMul x0 x0)) (zMul (zAdd h v1) (zMul x1 x1)))
-                            (zAdd (zMul (zAdd h v2) (zMul x2 x2)) (zMul (zAdd h v3) (zMul x3 x3))))))
-    ∧ (2 + 1 = 3 ∧ 4 + 1 = 5) := by
-  refine ⟨fun _ h _ _ _ r hr => Nat.add_le_add_right hr h, ?_, ?_, ⟨by decide, by decide⟩⟩
-  · intro h v0 v1 x0 x1 _ _
+        zNonneg (cyc4SOS h v0 v1 v2 v3 x0 x1 x2 x3)
+        ∧ zNonneg (cyc4Op h v0 v1 v2 v3 x0 x1 x2 x3)) := by
+  refine ⟨cyc4_op_eq_sos, ?_, ?_⟩
+  · intro h v0 v1 x0 x1
     rw [zMul_one_r, zMul_add_l (zOfNat 2) (zAdd h v0), zMul_add_l (zOfNat 2) (zAdd h v1)]
     let X0 := zMul x0 x0
     let X1 := zMul x1 x1
@@ -739,13 +924,16 @@ theorem mathpy_261_anderson_finite_disorder_gershgorin :
          + ((((env 1 + env 3) + env 5) + (env 1 + env 3)) + (env 7 + env 9))
     rw [hl, hr]; exact heq
   · intro h v0 v1 v2 v3 x0 x1 x2 x3 h0 h1 h2 h3
-    exact zNonneg_add
-      (zNonneg_add
-        (zNonneg_add (zSq_nonneg _) (zSq_nonneg _))
-        (zNonneg_add (zSq_nonneg _) (zSq_nonneg _)))
-      (zNonneg_add
-        (zNonneg_add (zNonneg_mul h0 (zSq_nonneg _)) (zNonneg_mul h1 (zSq_nonneg _)))
-        (zNonneg_add (zNonneg_mul h2 (zSq_nonneg _)) (zNonneg_mul h3 (zSq_nonneg _))))
+    have hsos : zNonneg (cyc4SOS h v0 v1 v2 v3 x0 x1 x2 x3) := by
+      unfold cyc4SOS
+      exact zNonneg_add
+        (zNonneg_add
+          (zNonneg_add (zSq_nonneg _) (zSq_nonneg _))
+          (zNonneg_add (zSq_nonneg _) (zSq_nonneg _)))
+        (zNonneg_add
+          (zNonneg_add (zNonneg_mul h0 (zSq_nonneg _)) (zNonneg_mul h1 (zSq_nonneg _)))
+          (zNonneg_add (zNonneg_mul h2 (zSq_nonneg _)) (zNonneg_mul h3 (zSq_nonneg _))))
+    exact ⟨hsos, zNonneg_of_eq (zEq_symm (cyc4_op_eq_sos h v0 v1 v2 v3 x0 x1 x2 x3)) hsos⟩
 
 /-! ### Section 4: `mathpy` `280.md` — VOA Energy, `SL(2,ℤ)` Möbius Closure & Unitary `c_m` -/
 
@@ -767,7 +955,6 @@ def m2Eq (X Y : Mat2Z) : Prop := zEq X.a Y.a ∧ zEq X.b Y.b ∧ zEq X.c Y.c ∧
 
 theorem zDet_mul_eq (X Y : Mat2Z) : zEq (m2Det (m2Mul X Y)) (zMul (m2Det X) (m2Det Y)) := by
   unfold m2Det m2Mul zEq zSub zAdd zNeg zMul; dsimp only
-  -- Verify using sorted Nat-sum normalizer on the 16 monomials! Or prove via zInt ring!
   have hL : zSub (zMul (zAdd (zMul X.a Y.a) (zMul X.b Y.c)) (zAdd (zMul X.c Y.b) (zMul X.d Y.d)))
                  (zMul (zAdd (zMul X.a Y.b) (zMul X.b Y.d)) (zAdd (zMul X.c Y.a) (zMul X.d Y.c)))
       = zAdd (zAdd (zAdd (zMul (zMul X.a Y.a) (zMul X.c Y.b)) (zMul (zMul X.a Y.a) (zMul X.d Y.d)))
@@ -810,16 +997,7 @@ theorem zDet_mul_eq (X Y : Mat2Z) : zEq (m2Det (m2Mul X Y)) (zMul (m2Det X) (m2D
   let C1 := zMul (zMul X.a Y.b) (zMul X.c Y.a)
   let C2 := zMul (zMul X.b Y.d) (zMul X.d Y.c)
   rw [zNeg_add, zNeg_add, zNeg_add]
-  -- Cancel C1 with -C1 and C2 with -C2 cleanly via zEq_trans on components!
   unfold zEq zAdd zNeg; dsimp only
-  let env : Nat → Nat := fun
-    | 0 => C1.p | 1 => P1.p | 2 => P2.p | 3 => C2.p | 4 => C1.n | 5 => N1.n | 6 => N2.n | 7 => C2.n
-    | 8 => P1.n | 9 => N1.p | 10 => N2.p | 11 => P2.n | 12 => C1.p | 13 => C2.p | _ => 0
-  have heq := evalIds_eq_of_sort env
-    [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
-    [1, 5, 6, 2, 8, 0, 3, 4, 9, 10, 7, 11] rfl
-  -- Direct 4-term cancellation using zEq_cancel lemmas!
-  -- Actually simpler: cancel (C1 + zNeg C1) and (C2 + zNeg C2) via zEq_add
   let envD : Nat → Nat := fun
     | 0 => C1.p | 1 => P1.p | 2 => P2.p | 3 => C2.p
     | 4 => C1.n | 5 => N1.n | 6 => N2.n | 7 => C2.n
@@ -847,9 +1025,10 @@ theorem zDet_mul_eq (X Y : Mat2Z) : zEq (m2Det (m2Mul X Y)) (zMul (m2Det X) (m2D
     = ((envD 1 + envD 5) + (envD 6 + envD 2))
     + (((envD 4 + envD 8) + (envD 11 + envD 7)) + ((envD 0 + envD 9) + (envD 10 + envD 3))))
 
-/-- Theorem 4 (`mathpy` `280.md` finite core): VOA polynomial energy monotonicity,
-    `SL(2,ℤ)` Möbius group closure (`det(M₁M₂) = 1`, `M · adj(M) = I`) over `ZInt`,
-    and unitary Virasoro discrete-series central charge `0 < c_m < 1` (`c_1=1/2, c_2=7/10, c_3=4/5`). -/
+/-- Theorem 4 (`mathpy` `280.md` finite core): Polynomial inequality `c·(n+1)^k ≤ c·(n+2)^k`,
+    `SL(2,ℤ)` closure (`det(XY) = 1`, `X · adj(X) = I`) over `ZInt`, and unitary Virasoro
+    discrete-series rational central-charge formula `c_m = 1 − 6/((m+2)(m+3)) ∈ (0,1)` (shifted
+    index `k = m + 2 ≥ 3`, standard `1 − 6/(k(k+1))`; spot checks `m = 1..3`: `1/2, 7/10, 4/5`). -/
 theorem mathpy_280_voa_conformal_mobius_sl2z_core :
     (∀ c n k : Nat, c * powNat (n + 1) k ≤ c * powNat (n + 2) k)
     ∧ (∀ X Y : Mat2Z, zEq (m2Det X) zOne → zEq (m2Det Y) zOne → zEq (m2Det (m2Mul X Y)) zOne)
@@ -940,9 +1119,9 @@ theorem f2Reduce_len_le : ∀ w : List F2Gen, (f2Reduce w).length ≤ w.length
   | x :: xs => Nat.le_trans (f2Cons_len_le x (f2Reduce xs)) (Nat.succ_le_succ (f2Reduce_len_le xs))
 
 /-- Theorem 5 (`mathpy` `287.md` finite core): Free group `F₂` generator involution,
-    non-increasing reduced-word length, faithful trace `τ(g·g⁻¹) = τ(g⁻¹·g) = 1` &
-    `τ(g₁·g₂) = τ(g₂·g₁)` for ALL `g, g₁, g₂ : F2Gen`, plus interpolated free-group
-    factor scaling `t·(r − 1) = s − 1` (`t > 0, r > 1 → s > 1`). -/
+    non-increasing reduced-word length, generator-level trace checks `τ(g·g⁻¹) = τ(g⁻¹·g) = 1` &
+    `τ(g₁·g₂) = τ(g₂·g₁)` for ALL `g, g₁, g₂ : F2Gen` (full faithfulness is not proved), plus
+    the elementary scaling arithmetic `t·(r − 1) = s − 1` (`t > 0, r > 1 → s > 1`). -/
 theorem mathpy_287_free_group_reduced_word_trace_core :
     (∀ g : F2Gen, f2Inv (f2Inv g) = g)
     ∧ (∀ w : List F2Gen, (f2Reduce w).length ≤ w.length)
@@ -1085,10 +1264,10 @@ def face2 (i : Nat) (t : Nat × Nat × Nat) : Nat × Nat :=
   | _ => (t.1, t.2.1)
 
 /-- Theorem 7 (`mathpy` `317.md` finite core): All 6 simplicial face identities
-    `∂_i ∂_j = ∂_{j-1} ∂_i` (`0 ≤ i < j ≤ 3`) on `Δ³` (Street-nerve skeleton), plus universal
-    **Eckmann–Hilton** interchange, coincidence, and commutativity over ANY carrier `α : Type`
-    with two unital binary operations sharing a unit `e : α` (including endo-2-cells of `id₁ x`
-    in any strict 2-category). -/
+    `∂_i ∂_j = ∂_{j-1} ∂_i` (`0 ≤ i < j ≤ 3`) on `Δ³`, plus universal abstract **Eckmann–Hilton**
+    coincidence and commutativity over ANY carrier `α : Type` with two unital binary operations
+    sharing a unit `e : α` and obeying interchange (strict 2-categories / Thomason model structure
+    are not formalized here). -/
 theorem mathpy_317_thomason_globular_nerve_core :
     (∀ (v0 v1 v2 v3 : Nat),
       let s := (v0, v1, v2, v3)
@@ -1241,7 +1420,9 @@ theorem divMod16_spec : ∀ n : Nat, 16 * (divMod16 n).1 + (divMod16 n).2 = n �
     - `24 ≤ m ≤ 31`: certified lower bracket `l/d ≤ 2^{(m-16)/16}` with `d^16 · 3^m < (4l + d)^16`;
     - `m = 32` (`p = 2`): **EXACT ZERO** `3^2 = 2 · 2^2 + 1` (`9 = 9`);
     - `m ≥ 33`: certified upper bracket `u/d ≥ 2^{r/16}` with `(8·2^k·u + d)^16 < d^16 · 3^m`
-      (for `r = 0, k ≥ 1`, `2 · 2^{3+k'} + 1 < 3^{3+k'}`). -/
+      (for `r = 0, k ≥ 1`, `2 · 2^{3+k'} + 1 < 3^{3+k'}`).
+    Real-root reading: because `x ↦ x^16` is strictly increasing on `ℝ_{>0}`, each integer
+    16th-power inequality certifies the corresponding inequality for `p = m/16`. -/
 theorem fsg_abel_sixteenth_int_exponent_sep :
     (∀ m : Nat, 1 ≤ m → m ≤ 15 → powNat 3 m < powNat 3 16)
     ∧ (∀ m : Nat, 16 ≤ m → m ≤ 23 → powNat 3 m < powNat 5 16)
@@ -1564,8 +1745,8 @@ theorem central_binom_recurrence (n : Nat) :
       rw [Nat.succ_mul 1, Nat.one_mul, Nat.add_assoc (k + 1) (k + 1) 1]
     rw [hc]
 
-/-- Theorem 9 (Mahler central-binomial universal sandwich & recurrence):
-    For ALL `n : Nat`, `C(2n, n) ≤ 4^n ≤ (2n + 1) · C(2n, n)` and exact Mahler step
+/-- Theorem 9 (Central-binomial universal sandwich & ratio recurrence):
+    For ALL `n : Nat`, `C(2n, n) ≤ 4^n ≤ (2n + 1) · C(2n, n)` and the exact ratio recurrence
     `(n + 1) · C(2n + 2, n + 1) = 2(2n + 1) · C(2n, n)`, plus `n = 0..5` spot-checks. -/
 theorem mahler_central_binom_and_product_bounds :
     (∀ n : Nat, binom (2 * n) n ≤ pow4 n ∧ pow4 n ≤ (2 * n + 1) * binom (2 * n) n)
@@ -1665,12 +1846,12 @@ theorem thorpApplyPairs_len_sum : ∀ (cs : List Bool) (xs ys : List Nat),
         change x + (y + listSum (thorpApplyPairs cs xs ys)) = (x + listSum xs) + (y + listSum ys)
         rw [ihs, natAdd4Swap x (listSum xs) y (listSum ys), ← Nat.add_assoc x y _]
 
-/-- Theorem 10 (Thorp `2^{r+1}`-card deck bit involution & conservation):
-    For ALL `n, j, c, top` (including `n = 2^r` for `2^{r+1}`-card decks):
+/-- Theorem 10 (Thorp pair routing, swap involution & length/sum conservation):
+    For ALL `n, j, c, top` (with `2 · 2^r = 2^{r+1}` as a deck-size spot check; mixing is out of scope):
     1. Pair routing is a bijection on `{2j, 2j+1}`, disjoint across `j1 ≠ j2`, and strictly in `< 2n`;
     2. Exact inverse decoding `(halfNat, thorpUnroute c ∘ parityB)` recovers `(j, top)`;
     3. `thorpPairSwap c` is an exact involution with sum conservation;
-    4. Full `thorpApplyPairs` conserves both deck length and total card-label sum. -/
+    4. Full `thorpApplyPairs` conserves list length and total card-label sum only (not full permutation). -/
 theorem thorp_2powr_deck_bit_involution_and_conservation :
     (∀ n j : Nat, ∀ c : Bool, j < n →
       thorpPos j c true ≠ thorpPos j c false
@@ -1769,12 +1950,6 @@ theorem vecSqNorm_iterScale (c : ZInt) : ∀ (t : Nat) (v : List ZInt),
     exact zEq_trans (vecSqNorm_scale c (iterScale c t v))
                     (zEq_mul_left (zMul c c) (vecSqNorm_iterScale c t v))
 
-theorem zNonneg_of_eq {a b : ZInt} (h : zEq a b) (ha : zNonneg a) : zNonneg b := by
-  unfold zEq at h; unfold zNonneg at ha ⊢
-  apply natLeOfAddLeLeft (c := a.n)
-  rw [Nat.add_comm a.n b.n, Nat.add_comm a.n b.p, ← h, Nat.add_comm b.n a.n]
-  exact Nat.add_le_add_right ha b.n
-
 theorem zNonneg_sub_of_le {a b c : ZInt} (h1 : zEq a b) (h2 : zNonneg (zSub c b)) :
     zNonneg (zSub c a) :=
   zNonneg_of_eq (zEq_sub (zEq_refl c) (zEq_symm h1)) h2
@@ -1850,10 +2025,10 @@ theorem runBudget_inv (init : Nat) : ∀ (st : Nat × Nat × Nat) (ops : List Bu
   | _, [], h => h
   | st, op :: ops, h => runBudget_inv init (stepBudget st op) ops (stepBudget_inv init st op h)
 
-/-- Theorem 11 (Arbitrary-dimension `VecN` Lyapunov contraction & `BudgetOp` trace invariant):
-    For ALL `v : List ZInt`, ALL `c d : ZInt` with `c² ≤ d²`, and ALL `T : Nat`:
+/-- Theorem 11 (`VecN` comparison envelope & `BudgetOp` trace invariant; "amortized" is the
+    historical name only): For ALL `v : List ZInt`, ALL `c d : ZInt` with `c² ≤ d²`, and ALL `T : Nat`:
     1. `‖v‖² ≥ 0` and `‖c^T · v‖² = (c²)^T · ‖v‖²`;
-    2. `‖c^T · v‖² ≤ (d²)^T · ‖v‖²` (universal arbitrary-dimension contractive envelope);
+    2. `‖c^T · v‖² ≤ (d²)^T · ‖v‖²` (comparison envelope; a contraction only when `d² ≤ 1`);
     3. Every guarded `BudgetOp` trace preserves `balance + spent = init + refunded` and `spent ≤ init + refunded`. -/
 theorem vec_n_lyapunov_amortized_budget_envelope :
     (∀ v : List ZInt, zNonneg (vecSqNorm v))
@@ -1890,14 +2065,7 @@ def tetV (i : Nat) : ZInt × ZInt × ZInt :=
   | 2 => (zNegOne, zOne, zNegOne)
   | _ => (zNegOne, zNegOne, zOne)
 
-/-- Theorem 12 (Welch tetrahedral exact tight frame, `N = 4, d = 3`):
-    For the 4 tetrahedral vectors `v₀=(1,1,1), v₁=(1,-1,-1), v₂=(-1,1,-1), v₃=(-1,-1,1)` in `ZInt³`:
-    1. All 4 norms satisfy `⟨v_i, v_i⟩ = 3`;
-    2. All 12 distinct pairs satisfy `⟨v_i, v_j⟩ = -1` and `⟨v_i, v_j⟩² = 1`;
-    3. Exact Welch equality `d · ∑_{i,j} ⟨v_i, v_j⟩² = N² · (‖v‖²)²` (`3 · 48 = 144 = 16 · 9`)
-       and off-diagonal equiangular bound `(N−1)·d·⟨v_i,v_j⟩² = (N−d)·‖v‖⁴` (`3·3·1 = 9 = 1·9`);
-    4. Exact **Parseval tight-frame identity** `∑_{i=0}^3 ⟨v_i, x⟩² = 4 · (x₁² + x₂² + x₃²)`
-       universally over ALL `x = (x₁, x₂, x₃) : ZInt³`! -/
+/-- Parallelogram identity over `ZInt` (helper for Theorem 12): `(a+b)² + (a−b)² = 2a² + 2b²`. -/
 theorem zParallelogram (a b : ZInt) :
     zEq (zAdd (zMul (zAdd a b) (zAdd a b)) (zMul (zAdd a (zNeg b)) (zAdd a (zNeg b))))
         (zAdd (zAdd (zMul a a) (zMul a a)) (zAdd (zMul b b) (zMul b b))) := by
@@ -1930,13 +2098,33 @@ theorem zParallelogram (a b : ZInt) :
     = ((env 0 + env 0) + (env 2 + env 2))
     + (((env 1 + env 5) + (env 5 + env 3)) + ((env 1 + env 4) + (env 4 + env 3))))
 
+def tetRow (i : Nat) : ZInt :=
+  zAdd (zAdd (zMul (dot3 (tetV i) (tetV 0)) (dot3 (tetV i) (tetV 0)))
+             (zMul (dot3 (tetV i) (tetV 1)) (dot3 (tetV i) (tetV 1))))
+       (zAdd (zMul (dot3 (tetV i) (tetV 2)) (dot3 (tetV i) (tetV 2)))
+             (zMul (dot3 (tetV i) (tetV 3)) (dot3 (tetV i) (tetV 3))))
+
+def tetGramSq : ZInt :=
+  zAdd (zAdd (tetRow 0) (tetRow 1)) (zAdd (tetRow 2) (tetRow 3))
+
+/-- Theorem 12 (Welch tetrahedral exact tight frame, `N = 4, d = 3`):
+    For the 4 tetrahedral vectors `v₀=(1,1,1), v₁=(1,-1,-1), v₂=(-1,1,-1), v₃=(-1,-1,1)` in `ZInt³`:
+    1. All 4 norms satisfy `⟨v_i, v_i⟩ = 3`;
+    2. All 6 unordered distinct pairs satisfy `⟨v_i, v_j⟩ = -1` (hence by symmetry all 12 ordered pairs);
+    3. Exact frame-tied Welch equality `d · ∑_{i,j} ⟨v_i, v_j⟩² = N² · ⟨v₀, v₀⟩²`
+       and off-diagonal equiangular bound `(N−1)·d·⟨v₀,v₁⟩² = (N−d)·⟨v₀,v₀⟩²`;
+    4. Exact **Parseval tight-frame identity** `∑_{i=0}^3 ⟨v_i, x⟩² = 4 · (x₁² + x₂² + x₃²)`
+       universally over ALL `x = (x₁, x₂, x₃) : ZInt³`. -/
 theorem welch_tetrahedral_exact_tight_frame :
     (zEq (dot3 (tetV 0) (tetV 0)) zThree ∧ zEq (dot3 (tetV 1) (tetV 1)) zThree
       ∧ zEq (dot3 (tetV 2) (tetV 2)) zThree ∧ zEq (dot3 (tetV 3) (tetV 3)) zThree)
     ∧ (zEq (dot3 (tetV 0) (tetV 1)) zNegOne ∧ zEq (dot3 (tetV 0) (tetV 2)) zNegOne
       ∧ zEq (dot3 (tetV 0) (tetV 3)) zNegOne ∧ zEq (dot3 (tetV 1) (tetV 2)) zNegOne
       ∧ zEq (dot3 (tetV 1) (tetV 3)) zNegOne ∧ zEq (dot3 (tetV 2) (tetV 3)) zNegOne)
-    ∧ (3 * (4 * 9 + 12 * 1) = 16 * 9 ∧ 3 * 3 * 1 = (4 - 3) * 9)
+    ∧ (zEq (zMul zThree tetGramSq)
+           (zMul (zOfNat 16) (zMul (dot3 (tetV 0) (tetV 0)) (dot3 (tetV 0) (tetV 0))))
+      ∧ zEq (zMul (zOfNat 9) (zMul (dot3 (tetV 0) (tetV 1)) (dot3 (tetV 0) (tetV 1))))
+            (zMul (dot3 (tetV 0) (tetV 0)) (dot3 (tetV 0) (tetV 0))))
     ∧ (∀ x0 x1 x2 : ZInt,
         let x := (x0, x1, x2)
         zEq (zAdd (zAdd (zMul (dot3 (tetV 0) x) (dot3 (tetV 0) x))
@@ -1944,7 +2132,7 @@ theorem welch_tetrahedral_exact_tight_frame :
                   (zAdd (zMul (dot3 (tetV 2) x) (dot3 (tetV 2) x))
                         (zMul (dot3 (tetV 3) x) (dot3 (tetV 3) x))))
             (zMul zFour (dot3 x x))) := by
-  refine ⟨⟨rfl, rfl, rfl, rfl⟩, ⟨rfl, rfl, rfl, rfl, rfl, rfl⟩, ⟨by decide, by decide⟩, ?_⟩
+  refine ⟨⟨rfl, rfl, rfl, rfl⟩, ⟨rfl, rfl, rfl, rfl, rfl, rfl⟩, ⟨rfl, rfl⟩, ?_⟩
   intro x0 x1 x2
   have hneg1 : ∀ t : ZInt, zMul zNegOne t = zNeg t := fun t => by
     change zMul (zNeg zOne) t = zNeg t; rw [zMul_neg_l, zMul_one_l]

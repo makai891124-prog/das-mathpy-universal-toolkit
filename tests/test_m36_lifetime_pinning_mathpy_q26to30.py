@@ -57,16 +57,20 @@ class TestM36LifetimePinningMathpyQ26To30(unittest.TestCase):
 
     def test_mathpy_q26to30_five_finite_cores(self) -> None:
         m261 = verify_mathpy_261_anderson_finite_disorder_gershgorin(3)
-        self.assertEqual((m261["d1_r_at_h1"], m261["d2_r_at_h1"]), (3, 5))
+        self.assertEqual(m261["shift_formula"], "deg + h")
         m280 = verify_mathpy_280_voa_conformal_mobius_sl2z_core(8)
         self.assertEqual(m280["c_1_to_3"], ["1/2", "7/10", "4/5"])
         self.assertEqual(verify_mathpy_287_free_group_reduced_word_trace_core()["pairs_checked"], 16)
         self.assertTrue(verify_mathpy_295_kadison_ringrose_hochschild_m2_core()["passed"])
-        self.assertEqual(verify_mathpy_317_thomason_globular_nerve_core()["simplicial_identities_checked"], 6)
+        m317 = verify_mathpy_317_thomason_globular_nerve_core()
+        self.assertEqual(m317["simplicial_identities_checked"], 6)
+        self.assertGreater(m317["interchange_pairs"], 0)
+        self.assertGreater(m317["non_interchange_negative_controls"], 0)
         for fn, args in (
             (verify_mathpy_261_anderson_finite_disorder_gershgorin, (99,)),
             (verify_mathpy_261_anderson_finite_disorder_gershgorin, (True,)),
             (verify_mathpy_280_voa_conformal_mobius_sl2z_core, (0,)),
+            (verify_mathpy_280_voa_conformal_mobius_sl2z_core, (2,)),
         ):
             with self.assertRaises(ValueError):
                 fn(*args)  # type: ignore[arg-type]
@@ -96,6 +100,7 @@ class TestM36LifetimePinningMathpyQ26To30(unittest.TestCase):
             (verify_vec_n_lyapunov_amortized_budget_envelope, ([1, 2], 5, 4, 2, 10)),
             (verify_vec_n_lyapunov_amortized_budget_envelope, ([1, True], 2, 4, 2, 10)),
             (verify_vec_n_lyapunov_amortized_budget_envelope, ([1] * 300, 2, 4, 2, 10)),
+            (verify_vec_n_lyapunov_amortized_budget_envelope, ([10**6 + 1], 2, 4, 2, 10)),
         ):
             with self.assertRaises(ValueError):
                 fn(*args)  # type: ignore[arg-type]

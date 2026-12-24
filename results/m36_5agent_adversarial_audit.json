@@ -1,13 +1,117 @@
 {
   "cycle": 9,
-  "five_agent_block_reason": "All 5 R1 auditor subagents (and 5 replacement alternates) failed to start: LLM 'Individual quota reached' (resource_exhausted). No R1 verdicts were produced; 5/5 PASS is NOT claimed.",
-  "five_agent_status": "BLOCKED_PENDING",
-  "interim_verification": "mechanical_self_audit_by_author_agent_not_independent",
-  "mechanical_self_audit": {
+  "final_verdict": "5/5 PASS (0 Critical, 0 Moderate)",
+  "five_agent_status": "PASS",
+  "hash_convention": "sha256(json.dumps(payload_without_receipt_sha256, sort_keys=True))",
+  "key_r1_fixes": [
+    "Theorem 1: added sumUpTo_pinned_excess and pinned_eq_sep_outside (exact summed byte-step excess sA*(dB-dA)).",
+    "Theorem 3: added cyc4Op, cyc4SOS, cyc4_op_eq_sos (shift 2+h, not 4+h); removed tautological conjuncts and unused hypotheses; proved zNonneg cyc4SOS and zNonneg cyc4Op.",
+    "Theorem 12: moved docstring off zParallelogram onto welch_tetrahedral_exact_tight_frame; tied Welch equalities directly to tetGramSq and dot3 via rfl.",
+    "Cleaned dead code in zDet_mul_eq and duplicate zNonneg_of_eq; aligned header (*.injEq exclusion) and docstrings on Theorems 4/5/7/8/9/10/11.",
+    "Python: added hi=10**6 to _req_seq_ints, exact byte-step sum excess check, real Anderson row-sum & op_form==qform>=0 checks, max_m>=3, exhaustive 81x81=6,561 unital op pairs Eckmann-Hilton sweep (9 interchange, 6,552 negative controls); updated structural_morphism_mapper.py M36+ -> M37+.",
+    "Fixed 63-char copy typo of universal_toolkit_v0140_benchmarks.json receipt in README.md and M36 report to exact 64-char digest."
+  ],
+  "module": "M36_LifetimePinningMathpyQ26To30Core",
+  "non_blocking_r2_minor_notes": [
+    "M36:877 redundant zOne factor in dimer identity; M36:377 unused natMulPairAdd and several unused helpers; M36:957 redundant unfold in zDet_mul_eq.",
+    "M36:1908 / m36.py:443 comment says Lyapunov contraction without inline d^2<=1 qualifier (Theorem 11 docstring and report carry the qualifier).",
+    "m36.py:237 error string says 'interpolated factor scaling' for Schreier subgroup-index formula t*(r-1)=s-1 (L(F_r)^t obeys s-1=t^{-2}(r-1)); Lean and report frame it honestly as arithmetic scaling.",
+    "m36.py:17 unused constant MAX_STEPS=64; README:23 Family 032 sentence is brief compared to PHASE18:56; M34/M35 README rows omit inline d^2<=1 qualifier."
+  ],
+  "points_weight": 0.0,
+  "r1_agents": [
+    {
+      "agent_id": "10c994b7fa4493230be31f753be2b4e4",
+      "critical": 0,
+      "minor": 5,
+      "moderate": 1,
+      "role": "C9 Lean Kernel Auditor",
+      "verdict": "FAIL"
+    },
+    {
+      "agent_id": "37bf0f0881a1a01fc92218ddb7a881b0",
+      "critical": 0,
+      "minor": 9,
+      "moderate": 3,
+      "role": "C9 Pure Math Breaker",
+      "verdict": "FAIL"
+    },
+    {
+      "agent_id": "5685bf5f522f059d52beeab17cc3d876",
+      "critical": 0,
+      "minor": 4,
+      "moderate": 2,
+      "role": "C9 Python Guards Auditor",
+      "verdict": "FAIL"
+    },
+    {
+      "agent_id": "255c9c421f5e828b6d85847613595c22",
+      "critical": 0,
+      "minor": 8,
+      "moderate": 3,
+      "role": "C9 Epistemic Auditor",
+      "verdict": "FAIL"
+    },
+    {
+      "agent_id": "f1537be9f4f4691d5242b757de949fe3",
+      "critical": 0,
+      "minor": 3,
+      "moderate": 0,
+      "role": "C9 Hygiene Release Auditor",
+      "verdict": "PASS"
+    }
+  ],
+  "r2_agents": [
+    {
+      "agent_id": "2525a52e5c0d765ba6cb80db13774f4c",
+      "critical": 0,
+      "minor": 4,
+      "moderate": 0,
+      "role": "C9 R2 Lean Kernel Auditor",
+      "verdict": "PASS"
+    },
+    {
+      "agent_id": "3778a349823e5ad418fbb65bf0d0d8b9",
+      "critical": 0,
+      "minor": 5,
+      "moderate": 0,
+      "role": "C9 R2 Pure Math Breaker",
+      "verdict": "PASS"
+    },
+    {
+      "agent_id": "f81e2a3385747363c0d8cd04b9219eb7",
+      "critical": 0,
+      "minor": 4,
+      "moderate": 0,
+      "role": "C9 R2 Python Guards Auditor",
+      "verdict": "PASS"
+    },
+    {
+      "agent_id": "4e4f33c764ea75921b43affc38285f78",
+      "critical": 0,
+      "minor": 5,
+      "moderate": 0,
+      "role": "C9 R2 Epistemic Auditor",
+      "verdict": "PASS"
+    },
+    {
+      "agent_id": "80b50a5234d99c854e5e7c7b342972c3",
+      "critical": 0,
+      "minor": 2,
+      "moderate": 0,
+      "role": "C9 R2 Hygiene Release Auditor",
+      "verdict": "PASS"
+    }
+  ],
+  "receipt_sha256": "129a46f5b530eb96b960458108081520171447cb4e1582146bb283cc1dd8978f",
+  "review_type": "automated_same_model_5agent_adversarial_review_not_external_human_peer_review",
+  "schema": "das.m36_5agent_adversarial_audit.v1",
+  "verified_evidence": {
     "lake_build_exit": 0,
-    "lake_build_jobs": 67,
+    "lean_lines": 2205,
     "leanchecker_fresh_M08_exit": 0,
     "leanchecker_fresh_M19_exit": 0,
+    "leanchecker_fresh_M36_exit": 0,
     "m19_counts": {
       "files": 32,
       "literal_empty_M24_M36": 160,
@@ -15,23 +119,13 @@
       "m08_theorems": 35,
       "m19_theorems": 238
     },
-    "m36_decls_literal_no_axioms": "199/199 (126 theorem + 69 def + structures/inductives), stdin #print axioms",
-    "m36_forbidden_tokens": "none (sorry/admit/native_decide/axiom/Mathlib/Quot/Int./unsafe/implemented_by/extern)",
-    "m36_imports": [],
-    "m36_receipt": "3dbba5a7cc9e058a9f1886e22722199ca9f0cd0578acda8f43a1d5ae0a925d0d",
-    "pinned_M35_receipt_updated_to_upstream": "a6125f8fd52845ce2e812af1983ae249be26f3f4410d8cbe0334cb69e72d5bb7",
+    "m36_decls_literal_no_axioms": "213/213 (134 theorem + 75 def + 2 structure + 2 inductive; 506/510 .olean constants #[], only 4 auto-generated *.injEq carry propext and are unused)",
+    "m36_receipt_sha256": "807df0a0d298114a1d128c34c3bea82068298f30d2056faf894cf8051fc6b4b6",
     "pyc_count": 0,
-    "python_O_mode_receipt": "3dbba5a7cc9e058a9f1886e22722199ca9f0cd0578acda8f43a1d5ae0a925d0d (identical under -O)",
-    "python_unittests": "84/84 OK (python3 -B -m unittest discover -s tests)",
-    "rebased_onto_origin_main": "9ebbc1c (PR #9 merged, incl. Wave 7/8 M34/M35 fixes)",
+    "python_unittests_O_mode": "84/84 OK",
+    "python_unittests_normal": "84/84 OK",
     "scan_repo_hygiene_clean": true,
-    "v0140_receipt": "d2fe564ecda75c41f755a8aa518be7e0c46b4f3e9343c22a51ab0acd4af00b61 (regenerated after rebase: upstream Wave 8 changed M35 receipt to a6125f8f...)",
-    "version_consistency_0_14_0": true
+    "v0140_receipt_sha256": "cfb729264a012190562b12e294e94e8bc614d57ebb09eabce7eb0a945b417211"
   },
-  "module": "M36_LifetimePinningMathpyQ26To30Core",
-  "points_weight": 0.0,
-  "receipt_sha256": "28900ce5559e2d203f0fedabe0a76adcb9c784e307fe432ae1ce8997a0aab2e4",
-  "review_type": "automated_same_model_5agent_adversarial_review_not_external_human_peer_review",
-  "schema": "das.m36_5agent_adversarial_audit.v1",
   "version": "0.14.0"
 }

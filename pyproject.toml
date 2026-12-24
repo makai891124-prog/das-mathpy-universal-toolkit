@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "das-mathpy-universal-toolkit"
-version = "0.15.0"
-description = "Full-spectrum 17-discipline + M20-M37 Cognitive-Core (incl. Adaptive Scale-Aware Selector, Disjoint Held-Out Split, mathpy #31-#40 Cores 020/137/173/003/049, Thirty-Second-Int FSG Abel, Sharp Mahler Sandwich, Thorp 2^{r+1} Orbit Count, VecN Seq Lyapunov+Budget & Z[√3] Mercedes-Benz Welch ETF): 33 zero-import Lean 4.36.0 files (250 headline theorems, 172 literal [] in M24-M37, 183 overall) + 36 Python/CUDA engines"
+version = "0.16.0"
+description = "Full-spectrum 17-discipline + M20-M38 Cognitive-Core (incl. Power Sweep Disjoint 3-Split, Dynamic Consumer Proxy, mathpy #41-#50 Cores 383/005/013/021/024, Constructive Crypto DH/RSA N=55, Quantum Pauli/IQP Parseval, General FSG Rational Bracket & 1/64, Contractive VecN + k-Round Thorp & Pythagorean Welch Tight vs Gap): 34 zero-import Lean 4.36.0 files (262 headline theorems, 184 literal [] in M24-M38, 195 overall) + 37 Python/CUDA engines"
 readme = "README.md"
 license = {text = "MIT"}
 requires-python = ">=3.10"

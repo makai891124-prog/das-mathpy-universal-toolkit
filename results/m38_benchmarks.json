@@ -1,0 +1,101 @@
+{
+  "module": "M38_PowerSweepDynamicProxyCryptoQuantumAndMathpyQ41To50Core",
+  "version": "0.16.0",
+  "hash_convention": "sha256(json.dumps(checks, sort_keys=True))",
+  "checks_count": 12,
+  "all_passed": true,
+  "passed": true,
+  "checks": {
+    "three_split_disjoint_and_paired_sign_mono": {
+      "passed": true,
+      "sizes": [
+        10,
+        10,
+        50
+      ],
+      "total": 70
+    },
+    "consumer_zero_eviction_peak_drop": {
+      "passed": true,
+      "evicted": 1000,
+      "retained": 1250,
+      "dec_sum": 4
+    },
+    "mathpy_383_diophantine_mod4_mod8_obstruction_core": {
+      "passed": true,
+      "max_coord_2d": 25,
+      "max_coord_3d": 11,
+      "pairs_checked": 676,
+      "triples_checked": 1728
+    },
+    "mathpy_005_catalan_alternating_rational_bracket_core": {
+      "passed": true,
+      "G4": "91369/99225",
+      "G5": "10956424/12006225"
+    },
+    "mathpy_013_ostmann_finite_non_sumset_core": {
+      "passed": true,
+      "ordered_pairs_checked": 12
+    },
+    "mathpy_021_jacobsthal_primorial_gap_core": {
+      "passed": true,
+      "exact_primorial_g": {
+        "2": 2,
+        "6": 4,
+        "30": 6
+      },
+      "max_m": 120
+    },
+    "mathpy_024_totient_and_crypto_dh_rsa_core": {
+      "passed": true,
+      "dh_checked": 96,
+      "rsa_mod55_checked": 55,
+      "phi55": 40,
+      "phi_eq4": [
+        5,
+        8,
+        10,
+        12
+      ],
+      "phi_eq14_count": 0
+    },
+    "quantum_pauli_symplectic_clifford_invariance_core": {
+      "passed": true,
+      "pairs_2q_checked": 256
+    },
+    "quantum_iqp_z4_histogram_and_vertex_cover_sep_core": {
+      "passed": true,
+      "iqp_tables_checked": 256,
+      "greedy_size": 3,
+      "optimal_size": 2
+    },
+    "fsg_abel_general_rational_bracket_soundness_and_64th_core": {
+      "passed": true,
+      "m127_bracket": [
+        53,
+        27
+      ],
+      "m129_bracket": [
+        53,
+        52
+      ]
+    },
+    "vec_n_contractive_lyapunov_and_thorp_kround_core": {
+      "passed": true,
+      "norm0": 54,
+      "norm_end": 54,
+      "prod_d_sq": 1,
+      "scaled_check_prod_d_sq": 36,
+      "deck_len": 16,
+      "all_false_orbits": 16,
+      "all_true_orbits": 8
+    },
+    "welch_2d_frame_sos_and_pythagorean_tight_vs_gap_core": {
+      "passed": true,
+      "tight_2gsum": 10000,
+      "tight_excess": 0,
+      "unbal_excess": 4804
+    }
+  },
+  "receipt_sha256": "3a4eba5a230b11d4f184599509a09543c0750df7ff42e42e8536c2fd39040da5"
+}

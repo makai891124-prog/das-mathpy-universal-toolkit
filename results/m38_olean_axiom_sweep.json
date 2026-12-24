@@ -1,0 +1,20 @@
+{
+  "counts": {
+    "clean": 483,
+    "def": 342,
+    "nonempty_injEq_count": 1,
+    "nonempty_user": 0,
+    "other": 9,
+    "thm": 133,
+    "total": 484
+  },
+  "hash_convention": "sha256(json.dumps(payload_without_receipt_sha256, sort_keys=True))",
+  "module": "M38_PowerSweepDynamicProxyCryptoQuantumAndMathpyQ41To50Core",
+  "namespace_prefix": "DAS.MathToolkit.M38",
+  "nonempty_compiler_injEq": [
+    "DAS.MathToolkit.M38.ZInt.mk.injEq => [propext]"
+  ],
+  "nonempty_user_constants": [],
+  "receipt_sha256": "12e8b115702e615579cf143b67cb2e9b5794ad807ef30a4f840cc023832d38c3",
+  "schema": "das.m38_olean_axiom_sweep.v1"
+}

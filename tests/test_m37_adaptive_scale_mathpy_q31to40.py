@@ -2,7 +2,11 @@
 
 from __future__ import annotations
 
+import ast
+import hashlib
 import json
+import subprocess
+import sys
 import unittest
 from pathlib import Path
 from unittest import mock
@@ -104,13 +108,28 @@ class TestM37AdaptiveScaleMathpyQ31To40(unittest.TestCase):
             out = agi_meta_orchestrator.run_all_toolkit_verifications()
             self.assertEqual(out["total_engines"], 36)
             self.assertFalse(out["all_36_engines_passed"])
-            self.assertTrue(out["all_35_engines_passed"])
+            for k in (
+                "all_35_engines_passed",
+                "all_34_engines_passed",
+                "all_33_engines_passed",
+                "all_32_engines_passed",
+                "all_31_engines_passed",
+                "all_30_engines_passed",
+                "all_29_engines_passed",
+                "all_28_engines_passed",
+                "all_27_engines_passed",
+                "all_26_engines_passed",
+                "all_25_engines_passed",
+                "all_21_engines_passed",
+                "all_17_engines_passed",
+            ):
+                self.assertTrue(out[k], f"Expected {k}=True when only M37 fails")
 
     def test_m37_receipt_determinism_mapper_and_m28_to_m36_preservation(self) -> None:
-        src = (ROOT / "das_math_toolkit" / "m37_adaptive_scale_mathpy_q31to40.py").read_text(encoding="utf-8")
-        import ast
-        tree = ast.parse(src)
-        self.assertEqual([n.lineno for n in ast.walk(tree) if isinstance(n, ast.Assert)], [])
+        m37_path = ROOT / "das_math_toolkit" / "m37_adaptive_scale_mathpy_q31to40.py"
+        for py_path in (m37_path, Path(__file__).resolve()):
+            tree = ast.parse(py_path.read_text(encoding="utf-8"), filename=str(py_path))
+            self.assertEqual([n.lineno for n in ast.walk(tree) if isinstance(n, ast.Assert)], [], f"Bare assert in {py_path.name}")
 
         for bad_val in (float("nan"), float("inf"), float("-inf"), 1.0, "12000"):
             with self.assertRaises(ValueError):
@@ -129,8 +148,23 @@ class TestM37AdaptiveScaleMathpyQ31To40(unittest.TestCase):
         self.assertEqual(PROFILE_BY_ID["M37"].lean_module, "M37_AdaptiveScaleMathpyQ31To40Core")
 
         archived_m37 = ROOT / "results" / "m37_benchmarks.json"
-        if archived_m37.exists():
-            self.assertEqual(r1, json.loads(archived_m37.read_text(encoding="utf-8")))
+        self.assertTrue(archived_m37.exists(), "Archived results/m37_benchmarks.json must exist")
+        self.assertEqual(r1, json.loads(archived_m37.read_text(encoding="utf-8")))
+
+        archived_v0150 = ROOT / "results" / "universal_toolkit_v0150_benchmarks.json"
+        self.assertTrue(archived_v0150.exists(), "Archived results/universal_toolkit_v0150_benchmarks.json must exist")
+        v0150 = json.loads(archived_v0150.read_text(encoding="utf-8"))
+        self.assertEqual(v0150["total_engines"], 36)
+        self.assertTrue(v0150["all_36_engines_passed"])
+        self.assertEqual(
+            hashlib.sha256(json.dumps(v0150["modules"], sort_keys=True).encode("utf-8")).hexdigest(),
+            v0150["receipt_sha256"],
+        )
+        self.assertEqual(v0150["modules"]["M37_adaptive_scale_mathpy_q31to40"], r1)
+        self.assertEqual(
+            v0150["modules"]["M36_lifetime_pinning_mathpy_q26to30"]["receipt_sha256"],
+            "807df0a0d298114a1d128c34c3bea82068298f30d2056faf894cf8051fc6b4b6",
+        )
 
         self.assertEqual(
             benchmark_dual_envelope_potential_connection()["receipt_sha256"],
@@ -168,6 +202,74 @@ class TestM37AdaptiveScaleMathpyQ31To40(unittest.TestCase):
             benchmark_m36_lifetime_pinning_mathpy_q26to30()["receipt_sha256"],
             "807df0a0d298114a1d128c34c3bea82068298f30d2056faf894cf8051fc6b4b6",
         )
+
+    def test_w9_opt_safety_thorp_noop_dos_and_exact_types(self) -> None:
+        class IntSub(int):
+            pass
+
+        self.assertEqual(verify_adaptive_scale_selector_monotone(1)["pairs_checked"], 1092)
+        bad_calls = [
+            (verify_adaptive_scale_selector_monotone, (IntSub(100),)),
+            (verify_adaptive_scale_selector_monotone, (10**9 + 1,)),
+            (verify_held_out_split_disjoint, (IntSub(10), 20)),
+            (verify_mathpy_020_quartic_local_squarefree_core, (IntSub(30),)),
+            (verify_mathpy_137_onetape_crossing_exponent_core, (IntSub(5),)),
+            (verify_mathpy_003_dirichlet_euler_factor_core, (IntSub(5),)),
+            (verify_fsg_abel_thirtysecond_int_exponent_sep, (IntSub(96),)),
+            (verify_mahler_central_binom_sharp_sqrt_sandwich, (IntSub(5),)),
+            (verify_mahler_central_binom_sharp_sqrt_sandwich, (33,)),
+            (verify_thorp_2powr_deck_orbit_count_identity, (IntSub(2),)),
+            (verify_thorp_2powr_deck_orbit_count_identity, (7,)),
+            (verify_vec_n_lyapunov_inhom_seq_and_budget_mono, (range(10**12), [1], [2], 10)),
+            (verify_vec_n_lyapunov_inhom_seq_and_budget_mono, ((x for x in (1, 2)), [1], [2], 10)),
+            (verify_vec_n_lyapunov_inhom_seq_and_budget_mono, ([1] * 257, [1], [2], 10)),
+            (verify_vec_n_lyapunov_inhom_seq_and_budget_mono, ([1], [1] * 33, [2] * 33, 10)),
+            (verify_vec_n_lyapunov_inhom_seq_and_budget_mono, ([IntSub(1)], [1], [2], 10)),
+            (verify_vec_n_lyapunov_inhom_seq_and_budget_mono, ([1], [IntSub(1)], [2], 10)),
+            (verify_vec_n_lyapunov_inhom_seq_and_budget_mono, ([1], [1], [2], IntSub(10))),
+        ]
+        for fn, args in bad_calls:
+            with self.assertRaises(ValueError):
+                fn(*args)  # type: ignore[arg-type]
+
+        try:
+            import numpy as np  # type: ignore
+
+            with self.assertRaises(ValueError):
+                verify_vec_n_lyapunov_inhom_seq_and_budget_mono([np.int64(1)], [1], [2], 10)  # type: ignore[list-item]
+        except ImportError:
+            pass
+
+        script = (
+            "from unittest import mock\n"
+            "import das_math_toolkit.m37_adaptive_scale_mathpy_q31to40 as m37\n"
+            "assert False, 'sanity: -O must strip asserts'\n"
+            "res = m37.benchmark_m37_adaptive_scale_mathpy_q31to40()\n"
+            "if not res['passed']:\n"
+            "    raise SystemExit(2)\n"
+            "with mock.patch.object(m37, '_thorp_apply_pairs', lambda cs, xs, ys: [v for pair in zip(xs, ys) for v in pair]):\n"
+            "    try:\n"
+            "        m37.verify_thorp_2powr_deck_orbit_count_identity(4)\n"
+            "    except ValueError:\n"
+            "        pass\n"
+            "    else:\n"
+            "        raise SystemExit(3)\n"
+            "with mock.patch.object(m37, '_select_theta4', lambda n: (1, 4) if n <= 150 else (1, 1)):\n"
+            "    try:\n"
+            "        m37.verify_adaptive_scale_selector_monotone(12000)\n"
+            "    except ValueError:\n"
+            "        pass\n"
+            "    else:\n"
+            "        raise SystemExit(4)\n"
+        )
+        proc = subprocess.run(
+            [sys.executable, "-B", "-O", "-c", script],
+            cwd=str(ROOT),
+            capture_output=True,
+            text=True,
+            timeout=30,
+        )
+        self.assertEqual(proc.returncode, 0, f"-O subprocess failed: {proc.stdout}\n{proc.stderr}")
 
 
 if __name__ == "__main__":

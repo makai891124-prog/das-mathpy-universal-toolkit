@@ -570,7 +570,7 @@ theorem jointFlush_mono {cur cap p1 q1 g1 p2 q2 g2 span : Nat} (hq1 : 0 < q1)
 
 /-- Theorem 1 (`Phase 19`): Monotonicity of the pre-registered scale-aware selectors
     `selectTheta4` (weakly decreasing `θ`: `1/1 ≥ 1/1 ≥ 1/4 ≥ 3/20`) and `selectJoint`
-    (weakly decreasing `θ` AND `Δ`: `(1/1, ∞) ≥ (1/1, 2) ≥ (1/4, 0)`). Monotonicity of the
+    (weakly decreasing `θ` AND `Δ`: `(1/1, gapInf) ≥ (1/1, 2) ≥ (1/4, 0)`, `gapInf = 1000000`). Monotonicity of the
     rule table does NOT guarantee empirical generalization (Phase 19 held-out failed). -/
 theorem adaptive_scale_selector_monotone :
     ∀ n1 n2 cur cap span : Nat, n1 ≤ n2 →

@@ -2,7 +2,11 @@
 
 from __future__ import annotations
 
+import ast
+import hashlib
 import json
+import subprocess
+import sys
 import unittest
 from pathlib import Path
 from unittest import mock
@@ -132,9 +136,11 @@ class TestM36LifetimePinningMathpyQ26To30(unittest.TestCase):
                 self.assertTrue(out[k], f"Expected {k}=True when only M36 fails")
 
     def test_m36_receipt_determinism_mapper_and_m28_to_m35_preservation(self) -> None:
-        src = (ROOT / "das_math_toolkit" / "m36_lifetime_pinning_mathpy_q26to30.py").read_text(encoding="utf-8")
-        self.assertNotIn("\n    assert ", src)
-        self.assertNotIn("\n        assert ", src)
+        m36_path = ROOT / "das_math_toolkit" / "m36_lifetime_pinning_mathpy_q26to30.py"
+        for py_path in (m36_path, Path(__file__).resolve()):
+            tree = ast.parse(py_path.read_text(encoding="utf-8"), filename=str(py_path))
+            asserts = [n.lineno for n in ast.walk(tree) if isinstance(n, ast.Assert)]
+            self.assertEqual(asserts, [], f"Bare assert found in {py_path.name}: {asserts}")
 
         r1 = benchmark_m36_lifetime_pinning_mathpy_q26to30()
         r2 = benchmark_m36_lifetime_pinning_mathpy_q26to30()
@@ -147,8 +153,23 @@ class TestM36LifetimePinningMathpyQ26To30(unittest.TestCase):
         self.assertEqual(PROFILE_BY_ID["M36"].lean_module, "M36_LifetimePinningMathpyQ26To30Core")
 
         archived_m36 = ROOT / "results" / "m36_benchmarks.json"
-        if archived_m36.exists():
-            self.assertEqual(r1, json.loads(archived_m36.read_text(encoding="utf-8")))
+        self.assertTrue(archived_m36.exists(), "Archived results/m36_benchmarks.json must exist")
+        self.assertEqual(r1, json.loads(archived_m36.read_text(encoding="utf-8")))
+
+        archived_v0140 = ROOT / "results" / "universal_toolkit_v0140_benchmarks.json"
+        self.assertTrue(archived_v0140.exists(), "Archived results/universal_toolkit_v0140_benchmarks.json must exist")
+        v0140 = json.loads(archived_v0140.read_text(encoding="utf-8"))
+        self.assertEqual(v0140["total_engines"], 35)
+        self.assertTrue(v0140["all_35_engines_passed"])
+        self.assertEqual(
+            hashlib.sha256(json.dumps(v0140["modules"], sort_keys=True).encode("utf-8")).hexdigest(),
+            v0140["receipt_sha256"],
+        )
+        self.assertEqual(v0140["modules"]["M36_lifetime_pinning_mathpy_q26to30"], r1)
+        self.assertEqual(
+            v0140["modules"]["M35_false_sharing_adaptive_mathpy_q16to25"]["receipt_sha256"],
+            "a6125f8fd52845ce2e812af1983ae249be26f3f4410d8cbe0334cb69e72d5bb7",
+        )
 
         self.assertEqual(
             benchmark_dual_envelope_potential_connection()["receipt_sha256"],
@@ -182,6 +203,82 @@ class TestM36LifetimePinningMathpyQ26To30(unittest.TestCase):
             benchmark_m35_false_sharing_adaptive_mathpy_q16to25()["receipt_sha256"],
             "a6125f8fd52845ce2e812af1983ae249be26f3f4410d8cbe0334cb69e72d5bb7",
         )
+
+    def test_w9_opt_safety_dos_and_exact_types(self) -> None:
+        class IntSub(int):
+            pass
+
+        # Boundary checks incl. cap=1, max_h=0, max_n=0..4
+        self.assertTrue(verify_fine_theta_monotone_interpolation(1)["passed"])
+        self.assertEqual(verify_mathpy_261_anderson_finite_disorder_gershgorin(0)["cases_checked"], 58)
+        for n in range(5):
+            mb = verify_mahler_central_binom_and_product_bounds(n)
+            self.assertEqual(mb["spots_0_to_5"], [1, 2, 6, 20, 70, 252][: n + 1])
+
+        # Exact-type / subclass / DoS / range / generator matrix
+        bad_calls = [
+            (verify_lifetime_pinning_gap_bound, (IntSub(10), 20, 1, 3, 2)),
+            (verify_lifetime_pinning_gap_bound, (10**12 + 1, 20, 1, 3, 2)),
+            (verify_fine_theta_monotone_interpolation, (IntSub(100),)),
+            (verify_fine_theta_monotone_interpolation, (True,)),
+            (verify_mathpy_261_anderson_finite_disorder_gershgorin, (IntSub(1),)),
+            (verify_mathpy_261_anderson_finite_disorder_gershgorin, (-1,)),
+            (verify_mathpy_280_voa_conformal_mobius_sl2z_core, (IntSub(4),)),
+            (verify_mathpy_280_voa_conformal_mobius_sl2z_core, (33,)),
+            (verify_fsg_abel_sixteenth_int_exponent_sep, (IntSub(48),)),
+            (verify_mahler_central_binom_and_product_bounds, (IntSub(4),)),
+            (verify_thorp_2powr_deck_bit_involution_and_conservation, (IntSub(2),)),
+            (verify_vec_n_lyapunov_amortized_budget_envelope, (range(10**12), 1, 2, 1, 10)),
+            (verify_vec_n_lyapunov_amortized_budget_envelope, ((x for x in (1, 2)), 1, 2, 1, 10)),
+            (verify_vec_n_lyapunov_amortized_budget_envelope, ([IntSub(1), 2], 1, 2, 1, 10)),
+            (verify_vec_n_lyapunov_amortized_budget_envelope, ([1, 2], IntSub(1), 2, 1, 10)),
+            (verify_vec_n_lyapunov_amortized_budget_envelope, ([1, 2], 1, 2, 21, 10)),
+        ]
+        for fn, args in bad_calls:
+            with self.assertRaises(ValueError):
+                fn(*args)  # type: ignore[arg-type]
+
+        try:
+            import numpy as np  # type: ignore
+
+            with self.assertRaises(ValueError):
+                verify_vec_n_lyapunov_amortized_budget_envelope([np.int64(1), 2], 1, 2, 1, 10)  # type: ignore[list-item]
+        except ImportError:
+            pass
+
+        # Real python -B -O subprocess ensuring zero asserts are stripped & tampering fails loudly
+        script = (
+            "from unittest import mock\n"
+            "import das_math_toolkit.m36_lifetime_pinning_mathpy_q26to30 as m36\n"
+            "assert False, 'sanity: -O must strip asserts'\n"
+            "res = m36.benchmark_m36_lifetime_pinning_mathpy_q26to30()\n"
+            "if not res['passed']:\n"
+            "    raise SystemExit(2)\n"
+            "def bad_flush(cur, cap, p, q):\n"
+            "    return p == 1 and q == 1 and cur == cap + 1\n"
+            "with mock.patch.object(m36, '_should_flush', bad_flush):\n"
+            "    try:\n"
+            "        m36.verify_fine_theta_monotone_interpolation(12000)\n"
+            "    except ValueError:\n"
+            "        pass\n"
+            "    else:\n"
+            "        raise SystemExit(3)\n"
+            "with mock.patch.object(m36, '_thorp_apply_pairs', lambda cs, xs, ys: [v for pair in zip(xs, ys) for v in pair]):\n"
+            "    try:\n"
+            "        m36.verify_thorp_2powr_deck_bit_involution_and_conservation(4)\n"
+            "    except ValueError:\n"
+            "        pass\n"
+            "    else:\n"
+            "        raise SystemExit(4)\n"
+        )
+        proc = subprocess.run(
+            [sys.executable, "-B", "-O", "-c", script],
+            cwd=str(ROOT),
+            capture_output=True,
+            text=True,
+            timeout=30,
+        )
+        self.assertEqual(proc.returncode, 0, f"-O subprocess failed: {proc.stdout}\n{proc.stderr}")
 
 
 if __name__ == "__main__":

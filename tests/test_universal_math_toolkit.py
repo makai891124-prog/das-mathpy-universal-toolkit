@@ -1,4 +1,4 @@
-"""Comprehensive unit, adversarial, regression, 238-theorem Lean-4-receipt, and secret-hygiene tests (v0.14.0)."""
+"""Comprehensive unit, adversarial, regression, 250-theorem Lean-4-receipt, and secret-hygiene tests (v0.15.0)."""
 
 from __future__ import annotations
 

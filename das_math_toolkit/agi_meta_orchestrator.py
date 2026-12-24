@@ -5,13 +5,15 @@ adelic, obstruction-forcing, arithmetic-LTE, dual-envelope skyline, multi-dim no
 holonomy, general odd-cycle strong duality, all-order Abel dichotomy, octonion Degen 8-square,
 universal CD3 alternativity/flexibility/Moufang identities, sedenion Moufang failure,
 non-commutative Mat2Z/Mat3Z/∀n Vec_n/Mat_n delta/fold, T-step homogeneous/inhomogeneous
-speculative Markov drift, mathpy top-30 finite cores (140/238/227/376, 134/113/157/266/281,
-126/229/017/218/260 & 261/280/287/295/317), lifetime-aware chunk pinning & fine rational θ chain,
-universal two-sided 2^R Thorp bijection & deck-level 2^{r+1} involution, Mahler polar-dual,
-strict submultiplicativity & central-binomial sandwich, half-/quarter-/eighth-/sixteenth-int
-FSG Abel, tetrahedral Welch ETF, Bloch/QEC, 29/29 GitHub account synergy invariants, and
-cognitive-core structural mapping engines (`M01`–`M07`, `M09`–`M18`, `M20`–`M37` +
-`StructuralMorphismMapper`) with deterministic SHA-256 receipts.
+speculative Markov drift, 24 finite cores from mathpy top-40 queue (140/238/227/376,
+134/113/157/266/281, 126/229/017/218/260, 261/280/287/295/317 & 020/137/173/003/049),
+lifetime-aware chunk pinning, fine rational θ chain, adaptive scale-aware selector & disjoint
+held-out split, universal two-sided 2^R Thorp bijection, deck-level 2^{r+1} involution & orbit
+count, Mahler polar-dual, strict submultiplicativity, central-binomial & sharp sqrt sandwiches,
+half-/quarter-/eighth-/sixteenth-/thirty-second-int FSG Abel, tetrahedral & Z[√3] Mercedes-Benz
+Welch ETFs, inhom VecN sequence Lyapunov + BudgetOp mono, Bloch/QEC, 29/29 GitHub account
+synergy invariants, and cognitive-core structural mapping engines (`M01`–`M07`, `M09`–`M18`,
+`M20`–`M37` + `StructuralMorphismMapper`) with deterministic SHA-256 receipts.
 """
 
 from __future__ import annotations

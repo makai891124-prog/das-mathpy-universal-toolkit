@@ -53,11 +53,11 @@ Polar-Dual Pair & Submultiplicativity, `mathpy` `#6–#15` Finite Cores `134/113
 Quarter-Int `FSG` Abel, `T`-Step `Vec_n` Contraction & No-Flush Dominance,
 `M35` False-Sharing Chunk Lifetime Coupling & Adaptive Flush Threshold `θ`, Grothendieck-`ZInt`
 `mathpy` `#16–#25` Finite Cores `126/229/017/218/260`, Two-Sided `2^R` Thorp Bijection,
-Strict Mahler Submultiplicativity & Simplex Ratio, All-`m ≥ 1` Eighth-Int `FSG` Abel Separation,
+Strict Mahler Submultiplicativity, All-`m ≥ 1` Eighth-Int `FSG` Abel Separation,
 Inhomogeneous `T`-Step `Vec_n` Contraction & List Cauchy–Schwarz / Welch Bound,
 `M36` Lifetime-Aware Chunk Pinning Gap Bound & Fine Rational `θ` Chain, `mathpy` `#26–#30`
 Finite Cores `261/280/287/295/317`, All-`m ≥ 1` Sixteenth-Int `FSG` Abel Separation (`m=32` exact 0),
-Universal Mahler Central-Binomial Sandwich & Recurrence, Deck-Level `2^{r+1}` Thorp Involution,
+Universal Mahler Central-Binomial Sandwich & Recurrence, `2^{r+1}` Thorp Pair Involution & Conservation,
 Arbitrary-Dim `VecN` Lyapunov + `BudgetOp` Trace & Tetrahedral Welch Tight Frame,
 `M37` Adaptive Scale-Aware Selector Monotonicity & Disjoint Held-Out Index Split, `mathpy` `#31–#40`
 Finite Cores `020/137/173/003/049`, All-`m ≥ 1` Thirty-Second-Int `FSG` Abel Separation (`m=64` exact 0),

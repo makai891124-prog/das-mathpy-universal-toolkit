@@ -163,7 +163,7 @@ class TestM31NonCommDeltaMoufangBlochBudget(unittest.TestCase):
         with self.assertRaises(ValueError):
             verify_qec_bloch_and_trace_ambiguity(np.int64(10), 3, 4)  # type: ignore[arg-type]
 
-        # Orchestrator historical flags must exclude M34/M33/M32/M31 (and M30..M27_morph) properly
+        # Orchestrator historical flags must exclude M37/M36/M35/M34/M33/M32/M31 (and M30..M27_morph) properly
         def _fail() -> dict:
             return {"passed": False}
 

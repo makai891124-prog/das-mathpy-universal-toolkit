@@ -14,7 +14,6 @@ import math
 from typing import Any, Dict, List, Sequence, Tuple
 
 MAX_LIST = 256
-MAX_STEPS = 64
 MAX_BINOM_N = 32
 MAX_ABEL_M = 128
 MAX_THORP_R = 6
@@ -118,6 +117,12 @@ def verify_fine_theta_monotone_interpolation(cap: int = 12000) -> Dict[str, Any]
             if _should_flush(cur, cap, p2, q2):
                 _require(_should_flush(cur, cap, p1, q1), "monotonicity violated")
             checked += 1
+    # Verify boundary cur = cap + 1 preserves monotonicity without altering checked count.
+    for i in range(len(chain) - 1):
+        p1, q1 = chain[i]
+        p2, q2 = chain[i + 1]
+        if _should_flush(cap + 1, cap, p2, q2):
+            _require(_should_flush(cap + 1, cap, p1, q1), "monotonicity violated at cap + 1")
     return {
         "passed": True,
         "cap": cap,
@@ -131,6 +136,7 @@ def verify_mathpy_261_anderson_finite_disorder_gershgorin(max_h: int = 3) -> Dic
     max_h = _req_int(max_h, "max_h", 0, 10)
     checked = 0
     for h in range(max_h + 1):
+        # Note: at h = 0, (-h, 0, h) and (-h, h) intentionally repeat 0 (keeping cases_checked=256 frozen).
         # Gershgorin row-sum check: |v| + deg <= deg + h for all |v| <= h
         for deg in (2, 4):
             for v in range(-h, h + 1):
@@ -234,7 +240,7 @@ def verify_mathpy_287_free_group_reduced_word_trace_core() -> Dict[str, Any]:
     for t in (1, 2, 5):
         for r in (2, 3, 4):
             s = t * (r - 1) + 1
-            _require(s > 1 and t * (r - 1) == s - 1, "interpolated factor scaling violated")
+            _require(s > 1 and t * (r - 1) == s - 1, "Schreier arithmetic scaling violated")
     return {"passed": True, "gens": list(gens), "pairs_checked": 16}
 
 
@@ -392,7 +398,7 @@ def verify_mahler_central_binom_and_product_bounds(max_n: int = 12) -> Dict[str,
         _require((n + 1) * c_next == 2 * (2 * n + 1) * c, f"recurrence failed at n={n}")
         if n <= 5:
             spots.append(c)
-    _require(spots == [1, 2, 6, 20, 70, 252] or max_n < 5, "spot values mismatch")
+    _require(spots == [1, 2, 6, 20, 70, 252][:max_n + 1], "spot values mismatch")
     return {"passed": True, "max_n": max_n, "spots_0_to_5": spots}
 
 
@@ -430,6 +436,10 @@ def verify_thorp_2powr_deck_bit_involution_and_conservation(r: int = 4) -> Dict[
     ys = list(range(n, 2 * n))
     out = _thorp_apply_pairs(cs, xs, ys)
     _require(len(out) == 2 * n and sum(out) == sum(xs) + sum(ys), "deck conservation failed")
+    _require(sorted(out) == list(range(2 * n)), "deck permutation conservation failed")
+    for j in range(n):
+        exp_pair = [ys[j], xs[j]] if cs[j] else [xs[j], ys[j]]
+        _require(out[2 * j : 2 * j + 2] == exp_pair, f"pair swap mismatch at j={j}")
     return {"passed": True, "r": r, "deck_size": 2 * n, "total_card_sum": sum(out)}
 
 
@@ -494,7 +504,12 @@ def verify_welch_tetrahedral_exact_tight_frame() -> Dict[str, Any]:
             if i != j:
                 _require(ip == -1, f"off-diag ip failed i={i},j={j}")
             sum_sq += ip * ip
-    _require(3 * sum_sq == 16 * 9 and 3 * 3 * 1 == (4 - 3) * 9, "Welch equality failed")
+    d00 = dot3(verts[0], verts[0])
+    d01 = dot3(verts[0], verts[1])
+    _require(
+        3 * sum_sq == 16 * (d00 ** 2) and 3 * 3 * (d01 ** 2) == (4 - 3) * (d00 ** 2),
+        "Welch equality failed",
+    )
     checked = 0
     for x0 in (-4, -1, 0, 3):
         for x1 in (-2, 1, 5):

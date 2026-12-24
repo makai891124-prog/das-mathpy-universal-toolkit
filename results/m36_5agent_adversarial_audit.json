@@ -1,5 +1,6 @@
 {
   "cycle": 9,
+  "external_human_peer_review": false,
   "final_verdict": "5/5 PASS (0 Critical, 0 Moderate)",
   "five_agent_status": "PASS",
   "hash_convention": "sha256(json.dumps(payload_without_receipt_sha256, sort_keys=True))",
@@ -103,9 +104,10 @@
       "verdict": "PASS"
     }
   ],
-  "receipt_sha256": "129a46f5b530eb96b960458108081520171447cb4e1582146bb283cc1dd8978f",
+  "receipt_sha256": "2610e0f0d1b5617279f9ae7ab3b41b13b6f22051bd6355a437ec354a9a79e34b",
   "review_type": "automated_same_model_5agent_adversarial_review_not_external_human_peer_review",
   "schema": "das.m36_5agent_adversarial_audit.v1",
+  "scope_note": "Joint cross-repo Cycle 9 / Phase 18 5-agent audit record covering M36 v0.14.0 (das-mathpy-universal-toolkit) and Phase 18 scheduler/audits (das-self-evolving-orchestrator).",
   "verified_evidence": {
     "lake_build_exit": 0,
     "lean_lines": 2205,
@@ -122,10 +124,25 @@
     "m36_decls_literal_no_axioms": "213/213 (134 theorem + 75 def + 2 structure + 2 inductive; 506/510 .olean constants #[], only 4 auto-generated *.injEq carry propext and are unused)",
     "m36_receipt_sha256": "807df0a0d298114a1d128c34c3bea82068298f30d2056faf894cf8051fc6b4b6",
     "pyc_count": 0,
-    "python_unittests_O_mode": "84/84 OK",
-    "python_unittests_normal": "84/84 OK",
+    "python_unittests_O_mode": "85/85 OK",
+    "python_unittests_normal": "85/85 OK",
     "scan_repo_hygiene_clean": true,
     "v0140_receipt_sha256": "cfb729264a012190562b12e294e94e8bc614d57ebb09eabce7eb0a945b417211"
   },
-  "version": "0.14.0"
+  "version": "0.14.0",
+  "wave9_pr_review": {
+    "external_human_peer_review": false,
+    "fixes_applied": [
+      "M19 header comment aligned (dropped Simplex Ratio on M35; changed Deck-Level 2^{r+1} Thorp Involution on M36 to 2^{r+1} Thorp Pair Involution & Conservation, 0 line-count change).",
+      "m36.py: removed unused MAX_STEPS=64, added cur=cap+1 boundary monotonicity check, documented h=0 repeated samples (cases_checked=256 frozen), fixed Schreier arithmetic scaling error string, tightened spots prefix check, strengthened Thorp deck permutation & per-pair swap checks, derived Welch equality from dot3(verts[0],verts[1])**2 & dot3(verts[0],verts[0])**2.",
+      "structural_morphism_mapper.py:552 docstring updated M01-M35 -> M01-M36.",
+      "test_m36: AST 0-assert check on m36 & test_m36, strict assertTrue on archived m36_benchmarks.json & universal_toolkit_v0140_benchmarks.json parity (incl. M35=a6125f8f...), added test_w9_opt_safety_dos_and_exact_types with real python -B -O subprocess tampering checks.",
+      "README.md: restored dropped M35 bullet (replacing orphaned v0.13.0 header) and prefixed das-self-evolving-orchestrator/ on phase18_mathpy_q31to40_scope_audit.json."
+    ],
+    "non_blocking_notes": [
+      "M36:377 unused helper natMulPairAdd left untouched to preserve Lean theorem line anchors.",
+      "verify_mathpy_261 at h=0 intentionally repeats 0 across (-h,0,h)/(-h,h) to preserve frozen cases_checked=256 receipt."
+    ],
+    "review_type": "automated_same_model_5agent_adversarial_review_not_external_human_peer_review"
+  }
 }

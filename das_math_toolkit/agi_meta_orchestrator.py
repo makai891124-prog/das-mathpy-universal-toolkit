@@ -1,19 +1,22 @@
-"""Unified AGI Mathematical Meta-Orchestrator & CLI Entrypoint (v0.15.0 — Cognitive Core).
+"""Unified AGI Mathematical Meta-Orchestrator & CLI Entrypoint (v0.16.0 — Cognitive Core).
 
-Orchestrates ALL 36 unconditionally Lean 4.36.0 / first-principles mathematical, holographic,
+Orchestrates ALL 37 unconditionally Lean 4.36.0 / first-principles mathematical, holographic,
 adelic, obstruction-forcing, arithmetic-LTE, dual-envelope skyline, multi-dim non-abelian Q8
 holonomy, general odd-cycle strong duality, all-order Abel dichotomy, octonion Degen 8-square,
 universal CD3 alternativity/flexibility/Moufang identities, sedenion Moufang failure,
 non-commutative Mat2Z/Mat3Z/∀n Vec_n/Mat_n delta/fold, T-step homogeneous/inhomogeneous
-speculative Markov drift, 24 finite cores from mathpy top-40 queue (140/238/227/376,
-134/113/157/266/281, 126/229/017/218/260, 261/280/287/295/317 & 020/137/173/003/049),
-lifetime-aware chunk pinning, fine rational θ chain, adaptive scale-aware selector & disjoint
-held-out split, universal two-sided 2^R Thorp bijection, deck-level 2^{r+1} involution & orbit
-count, Mahler polar-dual, strict submultiplicativity, central-binomial & sharp sqrt sandwiches,
-half-/quarter-/eighth-/sixteenth-/thirty-second-int FSG Abel, tetrahedral & Z[√3] Mercedes-Benz
-Welch ETFs, inhom VecN sequence Lyapunov + BudgetOp mono, Bloch/QEC, 29/29 GitHub account
-synergy invariants, and cognitive-core structural mapping engines (`M01`–`M07`, `M09`–`M18`,
-`M20`–`M37` + `StructuralMorphismMapper`) with deterministic SHA-256 receipts.
+speculative Markov drift, 29 finite cores from mathpy top-50 queue (140/238/227/376,
+134/113/157/266/281, 126/229/017/218/260, 261/280/287/295/317, 020/137/173/003/049 &
+383/005/013/021/024), lifetime-aware chunk pinning, fine rational θ chain, adaptive scale-aware
+selector & disjoint held-out split, power-sweep 3-split & dynamic consumer proxy, constructive
+finite DH/RSA (N=55), unsigned Pauli symplectic & 2-qubit IQP Parseval, general FSG rational
+bracket soundness & 1/64, universal two-sided 2^R Thorp bijection, deck-level 2^{r+1} involution,
+orbit count & k-round Thorp, Mahler polar-dual, strict submultiplicativity, central-binomial &
+sharp sqrt sandwiches, half-/quarter-/eighth-/sixteenth-/thirty-second-int FSG Abel, tetrahedral,
+Z[√3] Mercedes-Benz & Pythagorean 2D Welch ETF/SOS, inhom/contractive VecN Lyapunov + BudgetOp
+mono, Bloch/QEC, 29/29 GitHub account synergy invariants, and cognitive-core structural mapping
+engines (`M01`–`M07`, `M09`–`M18`, `M20`–`M38` + `StructuralMorphismMapper`) with deterministic
+SHA-256 receipts.
 """
 
 from __future__ import annotations
@@ -51,6 +54,7 @@ from .m34_thorp8_mahler_dual_mathpy_q6to15 import benchmark_m34_thorp8_mahler_du
 from .m35_false_sharing_adaptive_mathpy_q16to25 import benchmark_m35_false_sharing_adaptive_mathpy_q16to25
 from .m36_lifetime_pinning_mathpy_q26to30 import benchmark_m36_lifetime_pinning_mathpy_q26to30
 from .m37_adaptive_scale_mathpy_q31to40 import benchmark_m37_adaptive_scale_mathpy_q31to40
+from .m38_power_crypto_quantum_mathpy_q41to50 import benchmark_m38_power_crypto_quantum_mathpy_q41to50
 from .meta_unification import benchmark_meta_unification_engine
 from .number_theory import benchmark_number_theory_engine
 from .operator_algebras import benchmark_operator_algebras_engine
@@ -69,7 +73,7 @@ from .wavefront_ci_dag import benchmark_wavefront_ci_engine
 
 
 def run_all_toolkit_verifications() -> Dict[str, Any]:
-    """Execute all 36 cognitive-core mathematical structure engines and emit a deterministic SHA-256 receipt."""
+    """Execute all 37 cognitive-core mathematical structure engines and emit a deterministic SHA-256 receipt."""
     t0 = time.perf_counter()
     results: Dict[str, Any] = {
         "M01_tensor_bilinear_rank": benchmark_tensor_rank_engine(),
@@ -113,6 +117,7 @@ def run_all_toolkit_verifications() -> Dict[str, Any]:
         "M35_false_sharing_adaptive_mathpy_q16to25": benchmark_m35_false_sharing_adaptive_mathpy_q16to25(),
         "M36_lifetime_pinning_mathpy_q26to30": benchmark_m36_lifetime_pinning_mathpy_q26to30(),
         "M37_adaptive_scale_mathpy_q31to40": benchmark_m37_adaptive_scale_mathpy_q31to40(),
+        "M38_power_sweep_dynamic_proxy_crypto_quantum_mathpy_q41to50": benchmark_m38_power_crypto_quantum_mathpy_q41to50(),
     }
     m2 = results["M02_coboundary_and_ramanujan"]
     m2["passed"] = all(
@@ -121,7 +126,8 @@ def run_all_toolkit_verifications() -> Dict[str, Any]:
     )
 
     all_passed = all(v["passed"] for v in results.values())
-    core_35_keys = [k for k in results.keys() if k != "M37_adaptive_scale_mathpy_q31to40"]
+    core_36_keys = [k for k in results.keys() if k != "M38_power_sweep_dynamic_proxy_crypto_quantum_mathpy_q41to50"]
+    core_35_keys = [k for k in core_36_keys if k != "M37_adaptive_scale_mathpy_q31to40"]
     core_34_keys = [k for k in core_35_keys if k != "M36_lifetime_pinning_mathpy_q26to30"]
     core_33_keys = [k for k in core_34_keys if k != "M35_false_sharing_adaptive_mathpy_q16to25"]
     core_32_keys = [k for k in core_33_keys if k != "M34_thorp8_mahler_dual_mathpy_q6to15"]
@@ -143,18 +149,19 @@ def run_all_toolkit_verifications() -> Dict[str, Any]:
     ]
     core_17_keys = [
         k for k in results.keys()
-        if not k.startswith(("M20_", "M21_", "M22_", "M23_", "M24_", "M25_", "M26_", "M27_", "M28_", "M29_", "M30_", "M31_", "M32_", "M33_", "M34_", "M35_", "M36_", "M37_"))
+        if not k.startswith(("M20_", "M21_", "M22_", "M23_", "M24_", "M25_", "M26_", "M27_", "M28_", "M29_", "M30_", "M31_", "M32_", "M33_", "M34_", "M35_", "M36_", "M37_", "M38_"))
     ]
     core_21_keys = [
         k for k in results.keys()
-        if not k.startswith(("M24_", "M25_", "M26_", "M27_", "M28_", "M29_", "M30_", "M31_", "M32_", "M33_", "M34_", "M35_", "M36_", "M37_"))
+        if not k.startswith(("M24_", "M25_", "M26_", "M27_", "M28_", "M29_", "M30_", "M31_", "M32_", "M33_", "M34_", "M35_", "M36_", "M37_", "M38_"))
     ]
     payload = json.dumps(results, sort_keys=True).encode("utf-8")
     return {
-        "toolkit_version": "0.15.0",
+        "toolkit_version": "0.16.0",
         "generated_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
         "total_engines": len(results),
-        "all_36_engines_passed": all_passed,
+        "all_37_engines_passed": all_passed,
+        "all_36_engines_passed": all(results[k]["passed"] for k in core_36_keys),
         "all_35_engines_passed": all(results[k]["passed"] for k in core_35_keys),
         "all_34_engines_passed": all(results[k]["passed"] for k in core_34_keys),
         "all_33_engines_passed": all(results[k]["passed"] for k in core_33_keys),
@@ -181,6 +188,7 @@ def run_all_toolkit_verifications() -> Dict[str, Any]:
             )
         ),
         "elapsed_s": round(time.perf_counter() - t0, 3),
+        "hash_convention": "sha256(json.dumps(modules, sort_keys=True))",
         "receipt_sha256": hashlib.sha256(payload).hexdigest(),
         "modules": results,
     }
@@ -189,11 +197,11 @@ def run_all_toolkit_verifications() -> Dict[str, Any]:
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(
         prog="das_math_toolkit",
-        description="DAS-MathPy Full-Spectrum Cognitive-Core Mathematical Structure Toolkit v0.15.0",
+        description="DAS-MathPy Full-Spectrum Cognitive-Core Mathematical Structure Toolkit v0.16.0",
     )
     sub = parser.add_subparsers(dest="cmd", required=True)
-    sub.add_parser("bench-all", help="Run all 36 verified mathematical structure engines and print JSON receipt")
-    sub.add_parser("audit-lean", help="Build and leanchecker --fresh verify all 33 Lean 4.36.0 toolkit modules (250 theorems)")
+    sub.add_parser("bench-all", help="Run all 37 verified mathematical structure engines and print JSON receipt")
+    sub.add_parser("audit-lean", help="Build and leanchecker --fresh verify all 34 Lean 4.36.0 toolkit modules (262 theorems)")
     map_p = sub.add_parser("map-problem", help="Map a math or physics problem statement onto cognitive-core modules")
     map_p.add_argument("--id", default="adhoc_query")
     map_p.add_argument("--text", required=True)
@@ -202,7 +210,7 @@ def main(argv=None) -> int:
     if args.cmd == "bench-all":
         res = run_all_toolkit_verifications()
         print(json.dumps(res, indent=2, ensure_ascii=False))
-        return 0 if res["all_36_engines_passed"] else 1
+        return 0 if res["all_37_engines_passed"] else 1
     if args.cmd == "map-problem":
         mapped = map_problem_to_core_modules(problem_id=args.id, description=args.text)
         print(json.dumps(mapped, indent=2, ensure_ascii=False))

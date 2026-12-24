@@ -106,7 +106,8 @@ class TestM37AdaptiveScaleMathpyQ31To40(unittest.TestCase):
             lambda: {"passed": False},
         ):
             out = agi_meta_orchestrator.run_all_toolkit_verifications()
-            self.assertEqual(out["total_engines"], 36)
+            self.assertEqual(out["total_engines"], 37)
+            self.assertFalse(out["all_37_engines_passed"])
             self.assertFalse(out["all_36_engines_passed"])
             for k in (
                 "all_35_engines_passed",
@@ -143,7 +144,7 @@ class TestM37AdaptiveScaleMathpyQ31To40(unittest.TestCase):
         self.assertEqual(r1["checks_count"], 12)
         self.assertEqual(r1["receipt_sha256"], r2["receipt_sha256"])
         self.assertEqual(json.dumps(r1, sort_keys=True), json.dumps(r2, sort_keys=True))
-        self.assertEqual(len(CORE_MODULE_PROFILES), 35)
+        self.assertEqual(len(CORE_MODULE_PROFILES), 36)
         self.assertIn("M37", PROFILE_BY_ID)
         self.assertEqual(PROFILE_BY_ID["M37"].lean_module, "M37_AdaptiveScaleMathpyQ31To40Core")
 

@@ -163,13 +163,14 @@ class TestM31NonCommDeltaMoufangBlochBudget(unittest.TestCase):
         with self.assertRaises(ValueError):
             verify_qec_bloch_and_trace_ambiguity(np.int64(10), 3, 4)  # type: ignore[arg-type]
 
-        # Orchestrator historical flags must exclude M37/M36/M35/M34/M33/M32/M31 (and M30..M27_morph) properly
+        # Orchestrator historical flags must exclude M38/M37/M36/M35/M34/M33/M32/M31 (and M30..M27_morph) properly
         def _fail() -> dict:
             return {"passed": False}
 
         with mock.patch.object(agi_meta_orchestrator, "benchmark_m31_noncomm_delta_moufang_bloch_budget", _fail):
             r = agi_meta_orchestrator.run_all_toolkit_verifications()
-            self.assertEqual(r["total_engines"], 36)
+            self.assertEqual(r["total_engines"], 37)
+            self.assertFalse(r["all_37_engines_passed"])
             self.assertFalse(r["all_36_engines_passed"])
             self.assertFalse(r["all_35_engines_passed"])
             self.assertFalse(r["all_34_engines_passed"])
@@ -184,10 +185,10 @@ class TestM31NonCommDeltaMoufangBlochBudget(unittest.TestCase):
             self.assertTrue(r["all_25_engines_passed"])
 
         # Version consistency across package metadata and docs
-        self.assertEqual(__version__, "0.15.0")
-        self.assertIn('version = "0.15.0"', (ROOT / "pyproject.toml").read_text(encoding="utf-8"))
-        self.assertIn('version = "0.15.0"', (ROOT / "lean" / "lakefile.toml").read_text(encoding="utf-8"))
-        self.assertIn("(v0.15.0)", structural_morphism_mapper.__doc__ or "")
+        self.assertEqual(__version__, "0.16.0")
+        self.assertIn('version = "0.16.0"', (ROOT / "pyproject.toml").read_text(encoding="utf-8"))
+        self.assertIn('version = "0.16.0"', (ROOT / "lean" / "lakefile.toml").read_text(encoding="utf-8"))
+        self.assertIn("(v0.16.0)", structural_morphism_mapper.__doc__ or "")
 
 
 if __name__ == "__main__":

@@ -1,4 +1,4 @@
-"""Comprehensive unit, adversarial, regression, 250-theorem Lean-4-receipt, and secret-hygiene tests (v0.15.0)."""
+"""Comprehensive unit, adversarial, regression, 262-theorem Lean-4-receipt, and secret-hygiene tests (v0.16.0)."""
 
 from __future__ import annotations
 
@@ -278,11 +278,11 @@ class TestExpandedDisciplinesM09ToM18(unittest.TestCase):
 
 
 class TestFullSpectrumOrchestrationLeanAndHygiene(unittest.TestCase):
-    def test_36_engines_deterministic_roundtrip_sha256(self) -> None:
+    def test_37_engines_deterministic_roundtrip_sha256(self) -> None:
         r1 = run_all_toolkit_verifications()
         r2 = run_all_toolkit_verifications()
-        self.assertEqual(r1["toolkit_version"], "0.15.0")
-        self.assertEqual(r1["total_engines"], 36)
+        self.assertEqual(r1["toolkit_version"], "0.16.0")
+        self.assertEqual(r1["total_engines"], 37)
         self.assertTrue(r1["all_17_engines_passed"])
         self.assertTrue(r1["all_21_engines_passed"])
         self.assertTrue(r1["all_25_engines_passed"])
@@ -297,6 +297,7 @@ class TestFullSpectrumOrchestrationLeanAndHygiene(unittest.TestCase):
         self.assertTrue(r1["all_34_engines_passed"])
         self.assertTrue(r1["all_35_engines_passed"])
         self.assertTrue(r1["all_36_engines_passed"])
+        self.assertTrue(r1["all_37_engines_passed"])
         self.assertEqual(r1["receipt_sha256"], r2["receipt_sha256"])
         reloaded = json.loads(json.dumps(r1))
         rehash = hashlib.sha256(json.dumps(reloaded["modules"], sort_keys=True).encode("utf-8")).hexdigest()
@@ -323,12 +324,13 @@ class TestFullSpectrumOrchestrationLeanAndHygiene(unittest.TestCase):
                 i += 1
         return "".join(out)
 
-    def test_lean4_full_250_theorems_zero_sorry_zero_custom_axioms(self) -> None:
+    def test_lean4_full_262_theorems_zero_sorry_zero_custom_axioms(self) -> None:
         audit_path = ROOT / "results" / "lean4_universal_toolkit_audit.txt"
         self.assertTrue(audit_path.exists())
         txt = audit_path.read_text(encoding="utf-8")
         self.assertIn("leanchecker --fresh M08_UnifiedMetaAudit exit code: 0", txt)
         self.assertIn("leanchecker --fresh M19_UnifiedFullMetaAudit exit code: 0", txt)
+        self.assertIn("leanchecker --fresh M38_PowerSweepDynamicProxyCryptoQuantumAndMathpyQ41To50Core exit code: 0", txt)
         self.assertNotIn("sorryAx", txt)
         allowed = {"propext", "Classical.choice", "Quot.sound"}
         m19_matches = list(
@@ -338,8 +340,8 @@ class TestFullSpectrumOrchestrationLeanAndHygiene(unittest.TestCase):
                 re.S,
             )
         )
-        self.assertEqual(len(m19_matches), 250, f"Expected 250 headline theorems in M19, found {len(m19_matches)}")
-        m24_to_m37 = [
+        self.assertEqual(len(m19_matches), 262, f"Expected 262 headline theorems in M19, found {len(m19_matches)}")
+        m24_to_m38 = [
             m for m in m19_matches
             if any(
                 m.group(1).startswith(pfx)
@@ -358,24 +360,25 @@ class TestFullSpectrumOrchestrationLeanAndHygiene(unittest.TestCase):
                     "DAS.MathToolkit.M35.",
                     "DAS.MathToolkit.M36.",
                     "DAS.MathToolkit.M37.",
+                    "DAS.MathToolkit.M38.",
                 )
             )
         ]
-        self.assertEqual(len(m24_to_m37), 172, f"Expected 172 literal zero-axiom M24-M37 theorems, found {len(m24_to_m37)}")
-        for m in m24_to_m37:
+        self.assertEqual(len(m24_to_m38), 184, f"Expected 184 literal zero-axiom M24-M38 theorems, found {len(m24_to_m38)}")
+        for m in m24_to_m38:
             self.assertEqual(
                 m.group(2),
                 "does not depend on any axioms",
-                f"M24-M37 theorem must be literal zero-axiom: {m.group(1)} ({m.group(2)})",
+                f"M24-M38 theorem must be literal zero-axiom: {m.group(1)} ({m.group(2)})",
             )
         lit_zero_all = [m for m in m19_matches if m.group(2) == "does not depend on any axioms"]
-        self.assertEqual(len(lit_zero_all), 183, f"Expected 183 overall literal zero-axiom theorems, found {len(lit_zero_all)}")
+        self.assertEqual(len(lit_zero_all), 195, f"Expected 195 overall literal zero-axiom theorems, found {len(lit_zero_all)}")
         for m in m19_matches:
             if m.group(3) is not None:
                 used = {a.strip() for a in m.group(3).split(",") if a.strip()}
                 self.assertTrue(used.issubset(allowed), f"Unexpected axiom in {m.group(1)}: {used}")
         lean_files = sorted((ROOT / "lean").glob("*.lean"))
-        self.assertEqual(len(lean_files), 33, f"Expected 33 Lean modules, found {len(lean_files)}")
+        self.assertEqual(len(lean_files), 34, f"Expected 34 Lean modules, found {len(lean_files)}")
         forbidden_lean = (
             ("sorry", r"\bsorry\b"),
             ("admit", r"\badmit\b"),

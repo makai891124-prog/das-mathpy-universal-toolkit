@@ -1,9 +1,9 @@
-"""DAS-MathPy Universal Mathematical Structure Toolkit v0.15.0 (Cognitive Core).
+"""DAS-MathPy Universal Mathematical Structure Toolkit v0.16.0 (Cognitive Core).
 
-Full-spectrum 17-discipline + Meta-Unification + Formal Engineering + Phase 8-19 Cognitive-Core Engines:
-- 33 zero-import Lean 4.36.0 files (`M01`–`M19`, `M24`–`M37`: 250 unconditionally verified headline theorems,
-  including 172 literal zero-axiom `[]` theorems in `M24`–`M37`, 183 literal `[]` overall);
-- 36 executable Python/CUDA engines (`M01`–`M07`, `M09`–`M18`, `M20`–`M37` + `StructuralMorphismMapper` cognitive-core router).
+Full-spectrum 17-discipline + Meta-Unification + Formal Engineering + Phase 8-20 Cognitive-Core Engines:
+- 34 zero-import Lean 4.36.0 files (`M01`–`M19`, `M24`–`M38`: 262 unconditionally verified headline theorems,
+  including 184 literal zero-axiom `[]` theorems in `M24`–`M38`, 195 literal `[]` overall);
+- 37 executable Python/CUDA engines (`M01`–`M07`, `M09`–`M18`, `M20`–`M38` + `StructuralMorphismMapper` cognitive-core router).
 """
 
 from .agi_meta_orchestrator import run_all_toolkit_verifications
@@ -15,7 +15,7 @@ from .structural_morphism_mapper import (
     synthesize_expansion_blueprint,
 )
 
-__version__ = "0.15.0"
+__version__ = "0.16.0"
 __all__ = [
     "STRUCTURAL_AXES",
     "detect_cross_domain_transfers",

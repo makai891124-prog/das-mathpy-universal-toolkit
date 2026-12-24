@@ -1,15 +1,15 @@
-"""M27-Meta / Cognitive-Core Structural Morphism Mapper & Cross-Domain Transfer Engine (v0.14.0).
+"""M27-Meta / Cognitive-Core Structural Morphism Mapper & Cross-Domain Transfer Engine (v0.15.0).
 
 Turns `das-mathpy-universal-toolkit` from a static library into an active mathematical
 cognitive core capable of:
   1. Extracting a deterministic 7-dimensional Canonical Structural Signature from any
      formal Lean statement, mathematical conjecture, or theoretical physics theorem;
-  2. Mapping problems to optimal core modules (`M01`–`M18`, `M20`–`M36`) via functorial
+  2. Mapping problems to optimal core modules (`M01`–`M18`, `M20`–`M37`) via functorial
      resonance and computing explicit per-axis Structural Gap Vectors;
   3. Discovering cross-domain transfer hypotheses (Math <-> Theoretical Physics,
      Number Theory <-> Gauge/QFT, Hat Quasicrystal Holography <-> HQEC/Spin Glass)
      from BOTH successful proofs AND diagnosed obstruction/failure contours;
-  4. Synthesizing next-generation tool expansion blueprints (`M37+`) directly from
+  4. Synthesizing next-generation tool expansion blueprints (`M38+`) directly from
      empirical failure/gap contours.
 
 Zero external dependencies (Python standard library only); deterministic SHA-256 receipts.
@@ -51,7 +51,7 @@ class CoreModuleProfile:
     lean_module: str
 
 
-# All 34 module profiles covering 35 verified engines (`M01`–`M07`, `M09`–`M18`, `M20`–`M36`; `M27` maps to 2 engines, `M08` legacy excluded).
+# All 35 module profiles covering 36 verified engines (`M01`–`M07`, `M09`–`M18`, `M20`–`M37`; `M27` maps to 2 engines, `M08` legacy excluded).
 CORE_MODULE_PROFILES: Tuple[CoreModuleProfile, ...] = (
     CoreModuleProfile(
         module_id="M01",
@@ -427,6 +427,17 @@ CORE_MODULE_PROFILES: Tuple[CoreModuleProfile, ...] = (
         transfer_domains=("lifetime_aware_dag_pinning", "discrete_anderson_gershgorin", "sl2z_mobius_and_hochschild", "eckmann_hilton_nerve_algebra", "equiangular_tight_frame_parseval"),
         lean_module="M36_LifetimePinningMathpyQ26To30Core",
     ),
+    CoreModuleProfile(
+        module_id="M37",
+        name="AdaptiveScaleMathpyQ31To40Core",
+        discipline="AdaptiveScale_HeldOut_MathpyQ31To40_ThirtySecondAbel_SharpBinom_ThorpOrbit_And_MercedesETF",
+        signature=(0.98, 0.94, 0.88, 0.86, 0.99, 0.99, 1.00),
+        input_premises=("adaptive_scale_rule_table", "disjoint_index_split", "quartic_local_squarefree", "onetape_crossing_exponent", "oriented_graph_seymour", "geometric_euler_factor", "triangular_jacobian", "thirtysecond_int_abel_brackets", "central_binom_sq_sandwich", "thorp_burnside_orbit", "inhom_vecn_budget_mono", "zsqrt3_mercedes_etf"),
+        output_invariants=("selector_theta4_and_joint_mono", "interval_split_disjoint_10_10", "quartic_4_9_25_nondiv_core", "t4_lt_t5_and_crossing_sum_bound", "seymour_all27_3v_and_c5sq_witness", "euler_factor_id_and_n4_n7_n8", "triangular_inv_and_unitri_det1", "fsg_thirtysecond_int_m64_zero_all_m", "sharp_2n1_4n1_binom_sq_sandwich", "thorp_orbit_count_and_deck_roundtrip", "inhom_vecn_env_and_budget_mono", "mercedes_zsqrt3_welch_parseval_6x"),
+        obstruction_boundaries=("static_10seed_selectors_fail_heldout_phase19", "full_powerfree_sieve_out_of_scope", "full_onetape_turing_sim_out_of_scope", "general_seymour_conjecture_out_of_scope", "analytic_zero_free_strip_out_of_scope", "noncoordinate_c4_counterexample_out_of_scope"),
+        transfer_domains=("heldout_adaptive_dag_scheduling", "local_obstruction_sieve_arith", "oriented_graph_second_neighborhood", "burnside_involution_orbits", "algebraic_extension_tight_frames"),
+        lean_module="M37_AdaptiveScaleMathpyQ31To40Core",
+    ),
 )
 
 PROFILE_BY_ID: Dict[str, CoreModuleProfile] = {p.module_id: p for p in CORE_MODULE_PROFILES}
@@ -549,7 +560,7 @@ def map_problem_to_core_modules(
     lean_statement: str = "",
     top_k: int = 5,
 ) -> Dict[str, Any]:
-    """Map a mathematical or physical problem to the cognitive core (`M01`–`M36`) and compute Gap Vector."""
+    """Map a mathematical or physical problem to the cognitive core (`M01`–`M37`) and compute Gap Vector."""
     sig = extract_structural_signature(description, tags=tags, lean_statement=lean_statement)
     q_vec = sig["vector"]
     combined_lower = f"{description} {' '.join(tags or ())} {lean_statement}".lower()
@@ -716,7 +727,7 @@ def detect_cross_domain_transfers(
 
 
 def synthesize_expansion_blueprint(gap_records: Sequence[Mapping[str, Any]]) -> Dict[str, Any]:
-    """Aggregate empirical gap vectors (successes + failures) to propose next core module M37+."""
+    """Aggregate empirical gap vectors (successes + failures) to propose next core module M38+."""
     axis_pressure = {axis: 0.0 for axis in STRUCTURAL_AXES}
     outcome_counts: Dict[str, int] = {}
     contributing_ids: List[str] = []

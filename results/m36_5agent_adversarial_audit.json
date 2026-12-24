@@ -1,0 +1,148 @@
+{
+  "cycle": 9,
+  "external_human_peer_review": false,
+  "final_verdict": "5/5 PASS (0 Critical, 0 Moderate)",
+  "five_agent_status": "PASS",
+  "hash_convention": "sha256(json.dumps(payload_without_receipt_sha256, sort_keys=True))",
+  "key_r1_fixes": [
+    "Theorem 1: added sumUpTo_pinned_excess and pinned_eq_sep_outside (exact summed byte-step excess sA*(dB-dA)).",
+    "Theorem 3: added cyc4Op, cyc4SOS, cyc4_op_eq_sos (shift 2+h, not 4+h); removed tautological conjuncts and unused hypotheses; proved zNonneg cyc4SOS and zNonneg cyc4Op.",
+    "Theorem 12: moved docstring off zParallelogram onto welch_tetrahedral_exact_tight_frame; tied Welch equalities directly to tetGramSq and dot3 via rfl.",
+    "Cleaned dead code in zDet_mul_eq and duplicate zNonneg_of_eq; aligned header (*.injEq exclusion) and docstrings on Theorems 4/5/7/8/9/10/11.",
+    "Python: added hi=10**6 to _req_seq_ints, exact byte-step sum excess check, real Anderson row-sum & op_form==qform>=0 checks, max_m>=3, exhaustive 81x81=6,561 unital op pairs Eckmann-Hilton sweep (9 interchange, 6,552 negative controls); updated structural_morphism_mapper.py M36+ -> M37+.",
+    "Fixed 63-char copy typo of universal_toolkit_v0140_benchmarks.json receipt in README.md and M36 report to exact 64-char digest."
+  ],
+  "module": "M36_LifetimePinningMathpyQ26To30Core",
+  "non_blocking_r2_minor_notes": [
+    "M36:877 redundant zOne factor in dimer identity; M36:377 unused natMulPairAdd and several unused helpers; M36:957 redundant unfold in zDet_mul_eq.",
+    "M36:1908 / m36.py:443 comment says Lyapunov contraction without inline d^2<=1 qualifier (Theorem 11 docstring and report carry the qualifier).",
+    "m36.py:237 error string says 'interpolated factor scaling' for Schreier subgroup-index formula t*(r-1)=s-1 (L(F_r)^t obeys s-1=t^{-2}(r-1)); Lean and report frame it honestly as arithmetic scaling.",
+    "m36.py:17 unused constant MAX_STEPS=64; README:23 Family 032 sentence is brief compared to PHASE18:56; M34/M35 README rows omit inline d^2<=1 qualifier."
+  ],
+  "points_weight": 0.0,
+  "r1_agents": [
+    {
+      "agent_id": "10c994b7fa4493230be31f753be2b4e4",
+      "critical": 0,
+      "minor": 5,
+      "moderate": 1,
+      "role": "C9 Lean Kernel Auditor",
+      "verdict": "FAIL"
+    },
+    {
+      "agent_id": "37bf0f0881a1a01fc92218ddb7a881b0",
+      "critical": 0,
+      "minor": 9,
+      "moderate": 3,
+      "role": "C9 Pure Math Breaker",
+      "verdict": "FAIL"
+    },
+    {
+      "agent_id": "5685bf5f522f059d52beeab17cc3d876",
+      "critical": 0,
+      "minor": 4,
+      "moderate": 2,
+      "role": "C9 Python Guards Auditor",
+      "verdict": "FAIL"
+    },
+    {
+      "agent_id": "255c9c421f5e828b6d85847613595c22",
+      "critical": 0,
+      "minor": 8,
+      "moderate": 3,
+      "role": "C9 Epistemic Auditor",
+      "verdict": "FAIL"
+    },
+    {
+      "agent_id": "f1537be9f4f4691d5242b757de949fe3",
+      "critical": 0,
+      "minor": 3,
+      "moderate": 0,
+      "role": "C9 Hygiene Release Auditor",
+      "verdict": "PASS"
+    }
+  ],
+  "r2_agents": [
+    {
+      "agent_id": "2525a52e5c0d765ba6cb80db13774f4c",
+      "critical": 0,
+      "minor": 4,
+      "moderate": 0,
+      "role": "C9 R2 Lean Kernel Auditor",
+      "verdict": "PASS"
+    },
+    {
+      "agent_id": "3778a349823e5ad418fbb65bf0d0d8b9",
+      "critical": 0,
+      "minor": 5,
+      "moderate": 0,
+      "role": "C9 R2 Pure Math Breaker",
+      "verdict": "PASS"
+    },
+    {
+      "agent_id": "f81e2a3385747363c0d8cd04b9219eb7",
+      "critical": 0,
+      "minor": 4,
+      "moderate": 0,
+      "role": "C9 R2 Python Guards Auditor",
+      "verdict": "PASS"
+    },
+    {
+      "agent_id": "4e4f33c764ea75921b43affc38285f78",
+      "critical": 0,
+      "minor": 5,
+      "moderate": 0,
+      "role": "C9 R2 Epistemic Auditor",
+      "verdict": "PASS"
+    },
+    {
+      "agent_id": "80b50a5234d99c854e5e7c7b342972c3",
+      "critical": 0,
+      "minor": 2,
+      "moderate": 0,
+      "role": "C9 R2 Hygiene Release Auditor",
+      "verdict": "PASS"
+    }
+  ],
+  "receipt_sha256": "2610e0f0d1b5617279f9ae7ab3b41b13b6f22051bd6355a437ec354a9a79e34b",
+  "review_type": "automated_same_model_5agent_adversarial_review_not_external_human_peer_review",
+  "schema": "das.m36_5agent_adversarial_audit.v1",
+  "scope_note": "Joint cross-repo Cycle 9 / Phase 18 5-agent audit record covering M36 v0.14.0 (das-mathpy-universal-toolkit) and Phase 18 scheduler/audits (das-self-evolving-orchestrator).",
+  "verified_evidence": {
+    "lake_build_exit": 0,
+    "lean_lines": 2205,
+    "leanchecker_fresh_M08_exit": 0,
+    "leanchecker_fresh_M19_exit": 0,
+    "leanchecker_fresh_M36_exit": 0,
+    "m19_counts": {
+      "files": 32,
+      "literal_empty_M24_M36": 160,
+      "literal_empty_overall": 171,
+      "m08_theorems": 35,
+      "m19_theorems": 238
+    },
+    "m36_decls_literal_no_axioms": "213/213 (134 theorem + 75 def + 2 structure + 2 inductive; 506/510 .olean constants #[], only 4 auto-generated *.injEq carry propext and are unused)",
+    "m36_receipt_sha256": "807df0a0d298114a1d128c34c3bea82068298f30d2056faf894cf8051fc6b4b6",
+    "pyc_count": 0,
+    "python_unittests_O_mode": "85/85 OK",
+    "python_unittests_normal": "85/85 OK",
+    "scan_repo_hygiene_clean": true,
+    "v0140_receipt_sha256": "cfb729264a012190562b12e294e94e8bc614d57ebb09eabce7eb0a945b417211"
+  },
+  "version": "0.14.0",
+  "wave9_pr_review": {
+    "external_human_peer_review": false,
+    "fixes_applied": [
+      "M19 header comment aligned (dropped Simplex Ratio on M35; changed Deck-Level 2^{r+1} Thorp Involution on M36 to 2^{r+1} Thorp Pair Involution & Conservation, 0 line-count change).",
+      "m36.py: removed unused MAX_STEPS=64, added cur=cap+1 boundary monotonicity check, documented h=0 repeated samples (cases_checked=256 frozen), fixed Schreier arithmetic scaling error string, tightened spots prefix check, strengthened Thorp deck permutation & per-pair swap checks, derived Welch equality from dot3(verts[0],verts[1])**2 & dot3(verts[0],verts[0])**2.",
+      "structural_morphism_mapper.py:552 docstring updated M01-M35 -> M01-M36.",
+      "test_m36: AST 0-assert check on m36 & test_m36, strict assertTrue on archived m36_benchmarks.json & universal_toolkit_v0140_benchmarks.json parity (incl. M35=a6125f8f...), added test_w9_opt_safety_dos_and_exact_types with real python -B -O subprocess tampering checks.",
+      "README.md: restored dropped M35 bullet (replacing orphaned v0.13.0 header) and prefixed das-self-evolving-orchestrator/ on phase18_mathpy_q31to40_scope_audit.json."
+    ],
+    "non_blocking_notes": [
+      "M36:377 unused helper natMulPairAdd left untouched to preserve Lean theorem line anchors.",
+      "verify_mathpy_261 at h=0 intentionally repeats 0 across (-h,0,h)/(-h,h) to preserve frozen cases_checked=256 receipt."
+    ],
+    "review_type": "automated_same_model_5agent_adversarial_review_not_external_human_peer_review"
+  }
+}

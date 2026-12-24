@@ -99,7 +99,7 @@ class TestM35FalseSharingAdaptiveMathpyQ16To25(unittest.TestCase):
             lambda: {"passed": False},
         ):
             out = agi_meta_orchestrator.run_all_toolkit_verifications()
-            self.assertEqual(out["total_engines"], 34)
+            self.assertGreaterEqual(out["total_engines"], 34)
             self.assertFalse(out["all_34_engines_passed"])
             for k in (
                 "all_33_engines_passed",

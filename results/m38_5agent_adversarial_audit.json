@@ -18,7 +18,7 @@
   "lean_module": "M38_PowerSweepDynamicProxyCryptoQuantumAndMathpyQ41To50Core",
   "phase": 20,
   "points_weight": 0.0,
-  "receipt_sha256": "631ca055174cc3d39227387531bbae48efab51f27bcee995ed65977f697b0e6d",
+  "receipt_sha256": "d80c837aef6f19e4d54f7b62266a90ea909d4cbf84864411ac08d89d60eda96e",
   "review_type": "automated_same_model_5agent_adversarial_review_not_external_human_peer_review",
   "rounds": {
     "R1": {
@@ -95,5 +95,43 @@
     }
   },
   "schema": "das.m38_5agent_adversarial_audit.v1",
-  "toolkit_version": "0.16.0"
+  "scope_note": "Automated same-model 5-agent adversarial review of M38 v0.16.0 and PR #12 merge onto Wave 9 main; not external human peer review. Frozen receipts (m38_benchmarks, m38_olean_axiom_sweep, v0160, M28-M37) preserved bit-for-bit.",
+  "toolkit_version": "0.16.0",
+  "verified_evidence": {
+    "lake_build_jobs": 72,
+    "lean_files": 34,
+    "leanchecker_fresh": [
+      "M08_UnifiedMetaAudit",
+      "M19_UnifiedFullMetaAudit",
+      "M38_PowerSweepDynamicProxyCryptoQuantumAndMathpyQ41To50Core"
+    ],
+    "m08_theorems": 35,
+    "m19_theorems": 262,
+    "m24_to_m38_zero_axiom": 184,
+    "m38_olean_private_clean": "39/39",
+    "overall_zero_axiom": 195,
+    "python_unittests_O_mode": "97/97 OK",
+    "python_unittests_normal": "97/97 OK"
+  },
+  "wave10_pr_review": {
+    "base_retargeted_to": "main (b3b31ff52dcca9c8278117a510e96516b1b2b4dd)",
+    "lean_comment_fixes_line_preserving": [
+      "M38 kept strictly at 1,888 lines (M19=403, M37=2,207); 39/39 _private.* consts confirmed #[] (522/523 module-wide)",
+      "Tightened comments at L25,31,592,657,1339,1581,1583; unused helper lemmas left untouched for line-anchor stability"
+    ],
+    "merged_wave9_fixes": [
+      "Preserved Wave 9 M19:57,61 and M37:573; bumped M19:39 comment to Phase 8-20",
+      "Resolved README.md and agi_meta_orchestrator.py conflicts with 29-core docstring (M01-M07, M09-M18, M20-M38)"
+    ],
+    "python_fixes_receipt_preserving": [
+      "CRITICAL-1: Thorp verifier rejects no-op identity, [0]*n bypass, and uncoupled Burnside",
+      "CRITICAL-2: Pauli verifier rejects all-4-gate identity, constant-zero symp1 bypass, and checks 3Q layer",
+      "MEDIUM-1: IQP verifier rejects constant-4 norm_sq bypass, checks size-1 optimality, removes hardcoded sizes",
+      "MEDIUM-2: _run_bound enforces n_end == pc * n0, k > 1, and zero-contraction check",
+      "MEDIUM-3: Verifier 10 adds k-th-power soundness checks",
+      "MEDIUM-4: _req_int / _fmt_int prevent int_max_str_digits crash on extreme integers",
+      "MEDIUM-5: structural_morphism_mapper.py adds math.isfinite guards on cosine similarity (L510, L704)",
+      "LOW-1..5: removed dead MAX_MOD_N, tightened Verifiers 1/2/4/7, added __main__ SystemExit"
+    ]
+  }
 }

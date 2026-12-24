@@ -76,7 +76,7 @@ def verify_adaptive_scale_selector_monotone(cap: int = 12000) -> Dict[str, Any]:
     """Verify monotonicity of selectTheta4 (θ-slice of sel_fitted_4tier) and selectJoint in N (M37 Theorem 1; GAP_INF=1000000 is a finite sentinel, and sel_mono_theta is tested in Phase 19)."""
     cap = _req_int(cap, "cap", 1, 10**9)
     ns = (0, 100, 150, 151, 200, 350, 351, 500, 750, 751, 1000, 2000)
-    curs = (0, 1, 1800, 1801, 3000, 3001, 6000, cap)
+    curs = tuple(sorted({0, 1, (3 * cap) // 20, (3 * cap) // 20 + 1, cap // 4, cap // 4 + 1, cap // 2, cap}))
     spans = (0, 1, 2, 3, 5, GAP_INF, GAP_INF + 1)
     checked = 0
     for i in range(len(ns)):
@@ -96,6 +96,12 @@ def verify_adaptive_scale_selector_monotone(cap: int = 12000) -> Dict[str, Any]:
                     if _joint_flush(cur, cap, jp1, jq1, jg1, span):
                         _require(_joint_flush(cur, cap, jp2, jq2, jg2, span), "jointFlush monotonicity violated")
                     checked += 1
+            # Verify cur = cap + 1 boundary preserves monotonicity without changing checked count.
+            if _should_flush(cap + 1, cap, p1, q1):
+                _require(_should_flush(cap + 1, cap, p2, q2), "shouldFlush monotonicity violated at cap + 1")
+            for span in spans:
+                if _joint_flush(cap + 1, cap, jp1, jq1, jg1, span):
+                    _require(_joint_flush(cap + 1, cap, jp2, jq2, jg2, span), "jointFlush monotonicity violated at cap + 1")
     return {"passed": True, "cap": cap, "pairs_checked": checked}
 
 
@@ -304,11 +310,21 @@ def verify_thorp_2powr_deck_orbit_count_identity(r: int = 4) -> Dict[str, Any]:
     xs = list(range(n))
     ys = list(range(n, 2 * n))
     once = _thorp_apply_pairs(cs, xs, ys)
+    once_fixed = 0
+    for j in range(n):
+        exp_pair = [ys[j], xs[j]] if cs[j] else [xs[j], ys[j]]
+        _require(once[2 * j : 2 * j + 2] == exp_pair, f"Thorp pair action mismatch at j={j}")
+        if not cs[j]:
+            once_fixed += 2
+    _require(once_fixed == fixed and sorted(once) == list(range(2 * n)), "Thorp fixed/perm mismatch")
     twice = _thorp_apply_pairs(cs, once[0::2], once[1::2])
     interleaved = [val for pair in zip(xs, ys) for val in pair]
     _require(twice == interleaved, "deck round-trip involution failed")
     for bmask in ([False] * n, [True] * n):
         b_once = _thorp_apply_pairs(bmask, xs, ys)
+        for j in range(n):
+            exp_b = [ys[j], xs[j]] if bmask[j] else [xs[j], ys[j]]
+            _require(b_once[2 * j : 2 * j + 2] == exp_b, "boundary Thorp mask action mismatch")
         b_twice = _thorp_apply_pairs(bmask, b_once[0::2], b_once[1::2])
         _require(b_twice == interleaved, "boundary Thorp mask round-trip failed")
     return {"passed": True, "r": r, "deck_size": 2 * n, "fixed": fixed, "swaps": swaps, "orbits": orbits}

@@ -507,7 +507,7 @@ def _l2_norm(vec: Sequence[float]) -> float:
 def _cosine_similarity(a: Sequence[float], b: Sequence[float]) -> float:
     na = _l2_norm(a)
     nb = _l2_norm(b)
-    if na <= 1e-12 or nb <= 1e-12:
+    if not math.isfinite(na) or not math.isfinite(nb) or na <= 1e-12 or nb <= 1e-12:
         return 0.0
     return sum(x * y for x, y in zip(a, b)) / (na * nb)
 
@@ -701,7 +701,7 @@ def detect_cross_domain_transfers(
             )["vector"]
 
         sim = _cosine_similarity(src_vec, cand_vec)
-        if sim < min_similarity:
+        if not math.isfinite(sim) or sim < min_similarity:
             continue
 
         # Identify shared load-bearing structural axes

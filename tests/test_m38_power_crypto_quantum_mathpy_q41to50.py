@@ -5,6 +5,8 @@ from __future__ import annotations
 import ast
 import hashlib
 import json
+import subprocess
+import sys
 import unittest
 from pathlib import Path
 from unittest import mock
@@ -124,13 +126,29 @@ class TestM38PowerCryptoQuantumMathpyQ41To50(unittest.TestCase):
             out = agi_meta_orchestrator.run_all_toolkit_verifications()
             self.assertEqual(out["total_engines"], 37)
             self.assertFalse(out["all_37_engines_passed"])
-            self.assertTrue(out["all_36_engines_passed"])
-            self.assertTrue(out["all_35_engines_passed"])
+            for k in (
+                "all_36_engines_passed",
+                "all_35_engines_passed",
+                "all_34_engines_passed",
+                "all_33_engines_passed",
+                "all_32_engines_passed",
+                "all_31_engines_passed",
+                "all_30_engines_passed",
+                "all_29_engines_passed",
+                "all_28_engines_passed",
+                "all_27_engines_passed",
+                "all_26_engines_passed",
+                "all_25_engines_passed",
+                "all_21_engines_passed",
+                "all_17_engines_passed",
+            ):
+                self.assertTrue(out[k], f"Expected {k}=True when only M38 fails")
 
     def test_m38_ast_zero_assert_determinism_mapper_and_m28_to_m37_preservation(self) -> None:
-        src = (ROOT / "das_math_toolkit" / "m38_power_crypto_quantum_mathpy_q41to50.py").read_text(encoding="utf-8")
-        tree = ast.parse(src)
-        self.assertEqual([n.lineno for n in ast.walk(tree) if isinstance(n, ast.Assert)], [])
+        m38_path = ROOT / "das_math_toolkit" / "m38_power_crypto_quantum_mathpy_q41to50.py"
+        for py_path in (m38_path, Path(__file__).resolve()):
+            tree = ast.parse(py_path.read_text(encoding="utf-8"), filename=str(py_path))
+            self.assertEqual([n.lineno for n in ast.walk(tree) if isinstance(n, ast.Assert)], [], f"Bare assert in {py_path.name}")
 
         r1 = benchmark_m38_power_crypto_quantum_mathpy_q41to50()
         r2 = benchmark_m38_power_crypto_quantum_mathpy_q41to50()
@@ -150,20 +168,54 @@ class TestM38PowerCryptoQuantumMathpyQ41To50(unittest.TestCase):
         )
 
         archived_m38 = ROOT / "results" / "m38_benchmarks.json"
-        if archived_m38.exists():
-            self.assertEqual(r1, json.loads(archived_m38.read_text(encoding="utf-8")))
+        self.assertTrue(archived_m38.exists(), "Archived results/m38_benchmarks.json must exist")
+        self.assertEqual(r1, json.loads(archived_m38.read_text(encoding="utf-8")))
 
         olean_path = ROOT / "results" / "m38_olean_axiom_sweep.json"
-        if olean_path.exists():
-            ol = json.loads(olean_path.read_text(encoding="utf-8"))
-            ol_payload = {k: v for k, v in ol.items() if k != "receipt_sha256"}
-            self.assertEqual(
-                hashlib.sha256(json.dumps(ol_payload, sort_keys=True).encode("utf-8")).hexdigest(),
-                ol["receipt_sha256"],
-            )
-            self.assertEqual(ol["counts"]["nonempty_user"], 0)
-            self.assertEqual(ol["counts"]["total"], 484)
-            self.assertEqual(ol["counts"]["clean"], 483)
+        self.assertTrue(olean_path.exists(), "Archived results/m38_olean_axiom_sweep.json must exist")
+        ol = json.loads(olean_path.read_text(encoding="utf-8"))
+        ol_payload = {k: v for k, v in ol.items() if k != "receipt_sha256"}
+        self.assertEqual(
+            hashlib.sha256(json.dumps(ol_payload, sort_keys=True).encode("utf-8")).hexdigest(),
+            ol["receipt_sha256"],
+        )
+        self.assertEqual(ol["counts"]["nonempty_user"], 0)
+        self.assertEqual(ol["counts"]["total"], 484)
+        self.assertEqual(ol["counts"]["clean"], 483)
+
+        v0160_path = ROOT / "results" / "universal_toolkit_v0160_benchmarks.json"
+        self.assertTrue(v0160_path.exists(), "Archived results/universal_toolkit_v0160_benchmarks.json must exist")
+        v0160 = json.loads(v0160_path.read_text(encoding="utf-8"))
+        self.assertEqual(v0160["total_engines"], 37)
+        self.assertTrue(v0160["all_37_engines_passed"])
+        self.assertTrue(v0160["all_36_engines_passed"])
+        self.assertEqual(
+            hashlib.sha256(json.dumps(v0160["modules"], sort_keys=True).encode("utf-8")).hexdigest(),
+            v0160["receipt_sha256"],
+        )
+        self.assertEqual(v0160["modules"]["M38_power_sweep_dynamic_proxy_crypto_quantum_mathpy_q41to50"], r1)
+        self.assertEqual(
+            v0160["modules"]["M37_adaptive_scale_mathpy_q31to40"]["receipt_sha256"],
+            "a78f0c413fe98033c56cdacfdac82f28d1c82b507b58200cd4434b971c5c54f5",
+        )
+
+        aud_path = ROOT / "results" / "m38_5agent_adversarial_audit.json"
+        self.assertTrue(aud_path.exists(), "Archived results/m38_5agent_adversarial_audit.json must exist")
+        aud = json.loads(aud_path.read_text(encoding="utf-8"))
+        aud_payload = {k: v for k, v in aud.items() if k != "receipt_sha256"}
+        self.assertEqual(
+            hashlib.sha256(json.dumps(aud_payload, sort_keys=True).encode("utf-8")).hexdigest(),
+            aud["receipt_sha256"],
+        )
+        self.assertIs(aud["external_human_peer_review"], False)
+        self.assertEqual(aud["final_verdict"], "5/5 PASS")
+        self.assertEqual(aud["artifacts"]["m38_benchmarks_sha256"], r1["receipt_sha256"])
+        self.assertEqual(aud["artifacts"]["m38_olean_axiom_sweep_sha256"], ol["receipt_sha256"])
+        self.assertEqual(aud["artifacts"]["universal_toolkit_v0160_sha256"], v0160["receipt_sha256"])
+        self.assertEqual(
+            aud["artifacts"]["m37_benchmarks_preserved_sha256"],
+            "a78f0c413fe98033c56cdacfdac82f28d1c82b507b58200cd4434b971c5c54f5",
+        )
 
         self.assertEqual(
             benchmark_dual_envelope_potential_connection()["receipt_sha256"],
@@ -205,6 +257,100 @@ class TestM38PowerCryptoQuantumMathpyQ41To50(unittest.TestCase):
             benchmark_m37_adaptive_scale_mathpy_q31to40()["receipt_sha256"],
             "a78f0c413fe98033c56cdacfdac82f28d1c82b507b58200cd4434b971c5c54f5",
         )
+
+    def test_w10_opt_safety_bypasses_dos_and_exact_types(self) -> None:
+        from das_math_toolkit.structural_morphism_mapper import detect_cross_domain_transfers
+
+        class IntSub(int):
+            pass
+
+        class ListSub(list):
+            pass
+
+        # Valid boundaries: rounds=0, n_pairs=0, vec=[]
+        vb = verify_vec_n_contractive_lyapunov_and_thorp_kround_core([], [], [], 0, 0, 1, 1)
+        self.assertTrue(vb["passed"])
+        self.assertEqual((vb["norm0"], vb["deck_len"], vb["all_false_orbits"], vb["all_true_orbits"]), (0, 0, 0, 0))
+
+        # Bigint error-path safety (+-10**10000 must raise clean bounds ValueError, not int_max_str_digits)
+        for big in (10**10000, -(10**10000)):
+            with self.assertRaises(ValueError) as ctx:
+                verify_three_split_disjoint_and_paired_sign_mono(big, 20, 70)
+            msg = str(ctx.exception)
+            self.assertIn("must be", msg)
+            self.assertNotIn("int_max_str_digits", msg)
+
+        # Subclass, DoS, generator, range(10**12) rejection matrix
+        bad_calls = [
+            (verify_three_split_disjoint_and_paired_sign_mono, (IntSub(10), 20, 70)),
+            (verify_consumer_zero_eviction_peak_drop, (IntSub(100), 10, 10)),
+            (verify_mathpy_383_diophantine_mod4_mod8_obstruction_core, (IntSub(12),)),
+            (verify_mathpy_021_jacobsthal_primorial_gap_core, (IntSub(30),)),
+            (verify_mathpy_021_jacobsthal_primorial_gap_core, (1001,)),
+            (verify_mathpy_024_totient_and_crypto_dh_rsa_core, (IntSub(3),)),
+            (verify_vec_n_contractive_lyapunov_and_thorp_kround_core, (ListSub([1, 2]), [1], [1], 1, 2)),
+            (verify_vec_n_contractive_lyapunov_and_thorp_kround_core, (range(10**12), [1], [1], 1, 2)),
+            (verify_vec_n_contractive_lyapunov_and_thorp_kround_core, ((x for x in (1, 2)), [1], [1], 1, 2)),
+            (verify_vec_n_contractive_lyapunov_and_thorp_kround_core, ([IntSub(1)], [1], [1], 1, 2)),
+            (verify_vec_n_contractive_lyapunov_and_thorp_kround_core, ([1] * 257, [1], [1], 1, 2)),
+            (verify_vec_n_contractive_lyapunov_and_thorp_kround_core, ([1], [1] * 33, [1] * 33, 1, 2)),
+            (verify_vec_n_contractive_lyapunov_and_thorp_kround_core, ([1], [1], [1], 1, 65)),
+            (verify_vec_n_contractive_lyapunov_and_thorp_kround_core, ([1], [1], [1], -1, 2)),
+            (verify_vec_n_contractive_lyapunov_and_thorp_kround_core, ([1], [1], [1], 1, 2, 0, 1)),
+            (verify_vec_n_contractive_lyapunov_and_thorp_kround_core, ([1], [1], [1], 1, 2, 1, 10**12 + 1)),
+        ]
+        for fn, args in bad_calls:
+            with self.assertRaises(ValueError):
+                fn(*args)  # type: ignore[arg-type]
+
+        try:
+            import numpy as np  # type: ignore
+
+            with self.assertRaises(ValueError):
+                verify_vec_n_contractive_lyapunov_and_thorp_kround_core([np.int64(1)], [1], [1], 1, 2)  # type: ignore[list-item]
+        except ImportError:
+            pass
+
+        # structural_morphism_mapper must reject NaN/Inf signature vectors
+        for bad_sig in ([float("nan")] * 7, [float("inf")] * 7):
+            transfers = detect_cross_domain_transfers(
+                {"problem_id": "src", "domain": "math", "signature_vector": [1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]},
+                [{"problem_id": "cand", "domain": "physics", "signature_vector": bad_sig}],
+                min_similarity=0.48,
+            )
+            self.assertEqual(transfers, [])
+
+        # Real python -B -O subprocess checking asserts stripped AND verifier tampering blocked
+        script = (
+            "from unittest import mock\n"
+            "import das_math_toolkit.m38_power_crypto_quantum_mathpy_q41to50 as m38\n"
+            "assert False, 'sanity: -O must strip asserts'\n"
+            "if not m38.benchmark_m38_power_crypto_quantum_mathpy_q41to50()['passed']:\n"
+            "    raise SystemExit(2)\n"
+            "cases = [\n"
+            "    ('_thorp_round', lambda d, m: list(d), m38.verify_vec_n_contractive_lyapunov_and_thorp_kround_core),\n"
+            "    ('_thorp_round', lambda d, m: [0] * len(d), m38.verify_vec_n_contractive_lyapunov_and_thorp_kround_core),\n"
+            "    ('_pauli_symp1', lambda p, q: False, m38.verify_quantum_pauli_symplectic_clifford_invariance_core),\n"
+            "    ('_pauli_gate_h', lambda p: p, m38.verify_quantum_pauli_symplectic_clifford_invariance_core),\n"
+            "    ('_iqp_norm_sq', lambda a, b, c, d: 4, m38.verify_quantum_iqp_z4_histogram_and_vertex_cover_sep_core),\n"
+            "]\n"
+            "for attr, repl, fn in cases:\n"
+            "    with mock.patch.object(m38, attr, repl):\n"
+            "        try:\n"
+            "            fn()\n"
+            "        except ValueError:\n"
+            "            pass\n"
+            "        else:\n"
+            "            raise SystemExit(f'Bypass not caught for {attr}')\n"
+        )
+        proc = subprocess.run(
+            [sys.executable, "-B", "-O", "-c", script],
+            cwd=str(ROOT),
+            capture_output=True,
+            text=True,
+            timeout=30,
+        )
+        self.assertEqual(proc.returncode, 0, f"-O subprocess failed: {proc.stdout}\n{proc.stderr}")
 
 
 if __name__ == "__main__":

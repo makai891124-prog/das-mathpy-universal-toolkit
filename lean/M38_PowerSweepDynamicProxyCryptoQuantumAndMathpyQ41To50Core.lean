@@ -22,13 +22,13 @@ NOT the full open conjecture or asymptotic security theorem):
    primorial bounds `g(2)=2`, `g(6)=4`, `g(30)=6` with sharp coprime-free witness runs;
 7. `mathpy_024_totient_and_crypto_dh_rsa_core` — `mathpy #50` + constructive algebra:
    universal DH exponent commutativity, pure-`Nat` Bézout CRT RSA round-trip mod `55`
-   (`e=3, d=27, ∀ m : Nat`), `φ(55)=40`, `#{m ≤ 30 : φ(m)=4}=4`, and `∀ m ≤ 60, φ(m) ≠ 14`;
+   (`e=3, d=27, ∀ m : Nat`), `φ(55)=40`, `#{m ≤ 30 : φ(m)=4}=4`, and `countTotient 60 14 = 0`;
 8. `quantum_pauli_symplectic_clifford_invariance_core` — harvested from
    `hyperssm-massive-qsim`: arbitrary-`n` unsigned Pauli symplectic inner product
    preserved by `H`, `S` layers and 2-qubit `CNOT`, `CZ` involutions;
 9. `quantum_iqp_z4_histogram_and_vertex_cover_sep_core` — harvested from
    `das-quantum-advantage`: `ℤ/4ℤ` histogram amplitude Parseval `= 16` across ALL `256`
-   2-qubit phase tables and 9-vertex 3-hypergraph greedy (`3`) vs optimal (`2`) cover;
+   2-qubit phase tables and 9-vertex 3-hypergraph greedy (`3`) vs size-2 cover `[1, 2]`;
 10. `fsg_abel_general_rational_bracket_soundness_and_64th_core` — parameterized `k`-th-power
     rational bracket soundness theorem + tight `1/64`-grid witnesses at `m=127` & `m=129`;
 11. `vec_n_contractive_lyapunov_and_thorp_kround_core` — contractive inhomogeneous `VecN`
@@ -589,7 +589,7 @@ theorem pairedSumSnd_append : ∀ ps qs : List (Nat × Nat),
 /-- Theorem 1 (Three-way disjoint splits & paired-difference sign monotonicity):
     Establishes strict disjointness of Phase 18 (`[1..10]`), Phase 19 (`[11..20]`), and
     Phase 20 (`[21..70]`) seed index intervals, plus exact sum-sign monotonicity for
-    paired integer differences (and append preservation for bootstrap resamples).
+    paired Nat sum monotonicity (and append preservation for bootstrap resamples).
     Scope: index-set disjointness and sum monotonicity; not a distributional theorem. -/
 theorem three_split_disjoint_and_paired_sign_mono :
     (∀ a1 b1 a2 b2 a3 b3 x : Nat, b1 < a2 → a2 ≤ b2 → b2 < a3 →
@@ -654,7 +654,7 @@ theorem decOne_sum_lt : ∀ xs : List Nat, hasPos xs → sumNat (decOne xs) < su
 /-- Theorem 2 (Consumer-zero chunk eviction drops peak resident bytes strictly):
     Closing a positive-byte chunk whose remaining external consumers hit `0` drops
     resident bytes from `live + s` to `live < live + s`, while keeping an active
-    consumer (`remConsumers > 0`) retains `live + s`. Decrementing any positive
+    consumer (`remConsumers > 0`) retains `live + s`. Decrementing the first positive
     remaining consumer count strictly reduces total pending consumer demand.
     Scope: single-step liveness accounting model; not a full DAG global optimum bound. -/
 theorem consumer_zero_eviction_peak_drop :
@@ -1336,7 +1336,7 @@ def daEdges9 : List (Nat × Nat × Nat) :=
     harvested from `das-quantum-advantage`):
     1. Across ALL `4⁴ = 256` 2-qubit `ℤ/4ℤ` phase tables, unnormalized Hadamard-IQP squared
        amplitude sum `∑_z |∑_x (-1)^{⟨x,z⟩} i^{φ(x)}|² = 16` (`4²`);
-    2. On the 9-vertex 3-hypergraph `daEdges9`, greedy cover `[0, 6, 8]` (size `3`) and optimal
+    2. On the 9-vertex 3-hypergraph `daEdges9`, greedy cover `[0, 6, 8]` (size `3`) and size-2
        cover `[1, 2]` (size `2 < 3`) both hit every hyperedge.
     Scope: 2-qubit Parseval & finite 9-vertex separation only; general IQP hardness out of scope. -/
 theorem quantum_iqp_z4_histogram_and_vertex_cover_sep_core :
@@ -1578,9 +1578,9 @@ theorem swap_allTrue : ∀ n : Nat, swapCount (allTrue n) = n
     rw [swap_allTrue n, Nat.add_comm]
 
 /-- Theorem 11 (Contractive `VecN` Lyapunov envelope & `k`-round Thorp boundary masks):
-    1. If `c_i² ≤ d_i²` and `∏ d_i² ≤ 1`, then `‖iterScaleSeq cs v‖² ≤ ‖v‖²` (true contraction);
+    1. If `c_i² ≤ d_i²` and `∏ d_i² ≤ 1`, then `‖iterScaleSeq cs v‖² ≤ ‖v‖²` (unit/zero integer scaling; fractional contraction via Conjunct 2);
     2. Scaled contraction: if `c_i² ≤ d_i²` and `k · ∏ d_i² ≤ s`, then `k · ‖iterScaleSeq cs v‖² ≤ s · ‖v‖²`;
-    3. `k`-round Thorp composition preserves deck length identically;
+    3. `k`-round adjacent-pair Thorp swap layer preserves deck length identically;
     4. Exact Burnside partitions on `allFalse n` (`fixed=2n, swaps=0, orbits=2n`) and
        `allTrue n` (`fixed=0, swaps=n, orbits=n`) for ALL `n : Nat`. -/
 theorem vec_n_contractive_lyapunov_and_thorp_kround_core :
